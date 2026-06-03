@@ -1,0 +1,2434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Domestic Blitz</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+<style>
+:root {
+  --bg:#FFFFFF; --card:#F7F5FF; --card-hover:#EEE9FF;
+  --border:rgba(100,60,160,0.12); --border-hi:rgba(100,60,160,0.28);
+  --text:#1A0A2E; --muted:rgba(26,10,46,0.50); --dim:rgba(26,10,46,0.30);
+  --grape:#773CA6; --magenta:#A42095; --tele:#CA3973; --tomato:#F66942; --sandy:#FEA545;
+  --r:16px; --rsm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* screens */
+.screen{display:none;position:relative;z-index:1;max-width:420px;margin:0 auto;padding:0 0 90px;min-height:100vh}
+.screen.active{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* onboarding */
+.ob-wrap{padding:56px 26px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ob-logo{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:800;letter-spacing:2px;text-transform:uppercase;line-height:1;color:var(--text);margin-bottom:6px}
+.ob-logo span{color:var(--sandy)}
+.ob-sub{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
+.ob-stripe{width:100%;height:2px;border-radius:1px;margin-bottom:28px;background:linear-gradient(90deg,transparent,var(--tele),var(--sandy),transparent)}
+.ob-section{width:100%;text-align:left}
+.ob-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ob-input{width:100%;padding:14px 16px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:var(--text);outline:none;transition:border-color .18s;margin-bottom:10px}
+.ob-input::placeholder{color:var(--dim)}
+.ob-input:focus{border-color:var(--sandy)}
+.ob-code-input{text-transform:uppercase;letter-spacing:6px;font-size:22px;text-align:center}
+.ob-btn{width:100%;padding:14px;border:none;border-radius:var(--rsm);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .18s;margin-bottom:8px}
+.ob-primary{background:var(--tomato);color:#fff}
+.ob-primary:hover{background:var(--sandy)}
+.ob-secondary{background:#fff;color:var(--muted);border:1px solid var(--border)}
+.ob-secondary:hover{border-color:var(--magenta);color:var(--magenta)}
+.ob-or{font-size:11px;color:var(--dim);text-align:center;margin:6px 0;letter-spacing:.08em;text-transform:uppercase}
+.ob-divider{height:1px;background:var(--border);margin:20px 0}
+
+/* created code display */
+.ob-code-box{background:var(--card);border:1px solid rgba(254,165,69,.35);border-radius:var(--rsm);padding:18px;text-align:center;margin-bottom:12px}
+.ob-code-big{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:38px;letter-spacing:8px;color:var(--sandy);line-height:1}
+.ob-code-hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+/* setup quiz */
+.quiz-wrap{padding:40px 26px 0}
+.quiz-progress{display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.quiz-prog-track{flex:1;height:3px;background:rgba(26,10,46,.12);border-radius:2px;overflow:hidden}
+.quiz-prog-fill{height:3px;background:linear-gradient(90deg,var(--sandy),var(--tomato));border-radius:2px;transition:width .3s ease}
+.quiz-prog-label{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;letter-spacing:.06em}
+.quiz-q{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;color:var(--text);line-height:1.2;margin-bottom:6px}
+.quiz-hint{font-size:12px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.quiz-options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.quiz-opt{padding:13px 16px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px;font-weight:500;color:var(--text);transition:all .15s;text-align:left;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:10px}
+.quiz-opt:hover{border-color:var(--border-hi);background:var(--card-hover)}
+.quiz-opt.selected{border-color:var(--sandy);background:rgba(254,165,69,.1);color:var(--sandy)}
+.quiz-opt .opt-check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border-hi);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.quiz-opt.selected .opt-check{background:var(--sandy);border-color:var(--sandy)}
+.quiz-opt.selected .opt-check::after{content:'✓';font-size:11px;color:#fff;font-weight:700}
+.quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.quiz-tile{padding:13px 12px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13px;font-weight:500;color:var(--text);transition:all .15s;text-align:center;font-family:'Inter',sans-serif}
+.quiz-tile:hover{border-color:var(--border-hi);background:var(--card-hover)}
+.quiz-tile.selected{border-color:var(--tele);background:rgba(202,57,115,.1);color:var(--tele)}
+.quiz-followup{margin-bottom:16px;padding:14px;background:var(--card);border-radius:var(--rsm);border:1px solid var(--border)}
+.quiz-followup-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.quiz-followup-opts{display:flex;gap:8px;flex-wrap:wrap}
+.quiz-pill{padding:8px 14px;border-radius:99px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
+.quiz-pill:hover{border-color:var(--border-hi);color:var(--text)}
+.quiz-pill.selected{border-color:var(--sandy);background:rgba(254,165,69,.12);color:var(--sandy)}
+.quiz-days-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
+.quiz-day-btn{padding:10px 4px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);transition:all .15s;text-align:center;font-family:'Inter',sans-serif}
+.quiz-day-btn:hover{border-color:var(--border-hi);color:var(--text)}
+.quiz-day-btn.selected{border-color:var(--tomato);background:rgba(246,105,66,.12);color:var(--tomato)}
+.quiz-nav{display:flex;gap:8px}
+.quiz-back{flex:0 0 auto;padding:13px 16px;border:1px solid var(--border);border-radius:var(--rsm);background:transparent;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;transition:all .15s}
+.quiz-back:hover{color:var(--text);border-color:var(--border-hi)}
+.quiz-next{flex:1;padding:13px;border:none;border-radius:var(--rsm);background:var(--tomato);color:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:all .15s}
+.quiz-next:hover{background:var(--sandy)}
+.quiz-next:disabled{opacity:.4;cursor:not-allowed}
+
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(26,10,46,.2);border-top-color:var(--tomato);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* error msg */
+.ob-error{font-size:12px;color:var(--tomato);margin:-4px 0 8px;min-height:16px}
+
+/* ── HOME ── */
+.home-hero{padding:44px 22px 0}
+
+.hw-wordmark{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:2px;color:var(--text);display:inline-block;white-space:nowrap}
+.hw-wars-inline{color:var(--tomato);text-shadow:none}
+.hero-stripe{margin:14px 22px 0;height:3px;background:linear-gradient(90deg,var(--tomato) 0%,var(--sandy) 40%,var(--tele) 70%,transparent 100%);border-radius:2px}
+.home-date{padding:10px 22px 0;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* player bar */
+.player-bar{margin:14px 22px 0;background:#fff;border:1px solid var(--border);box-shadow:0 1px 6px rgba(26,10,46,.06);border-radius:var(--rsm);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.player-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;flex-shrink:0}
+.player-info{flex:1}
+.player-name{font-size:14px;font-weight:600;color:var(--text)}
+.player-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.player-pts{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;color:var(--sandy)}
+
+/* home cards */
+.home-cards{padding:14px 22px 0;display:flex;flex-direction:column;gap:11px}
+.hcard{border-radius:var(--r);padding:20px 18px;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 12px rgba(26,10,46,.07)}
+.hcard:hover{transform:translateY(-3px)}
+.hcard-weekly{background:var(--card);border-color:rgba(254,165,69,.2)}
+.hcard-weekly:hover{border-color:rgba(254,165,69,.5);box-shadow:0 8px 32px rgba(254,165,69,.12)}
+.hcard-weekly::before{content:'';position:absolute;top:-40px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(254,165,69,.2) 0%,transparent 70%);pointer-events:none}
+.hcard-lb{background:var(--card);border-color:rgba(202,57,115,.2)}
+.hcard-lb:hover{border-color:rgba(202,57,115,.45);box-shadow:0 8px 32px rgba(202,57,115,.12)}
+.hcard-lb::before{content:'';position:absolute;top:-40px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(202,57,115,.2) 0%,transparent 70%);pointer-events:none}
+.hcard-proj{background:var(--card);border-color:rgba(164,32,149,.2)}
+.hcard-proj:hover{border-color:rgba(164,32,149,.45);box-shadow:0 8px 32px rgba(164,32,149,.12)}
+.hcard-proj::before{content:'';position:absolute;top:-40px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(164,32,149,.18) 0%,transparent 70%);pointer-events:none}
+.hcard-inner{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.hcard-icon{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:21px}
+.icon-sandy{background:rgba(254,165,69,.13);color:var(--sandy)}
+.icon-tele{background:rgba(202,57,115,.13);color:var(--tele)}
+.icon-mag{background:rgba(164,32,149,.13);color:var(--magenta)}
+.hcard-text{flex:1}
+.hcard-label{font-family:'Inter',sans-serif;font-size:17px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.hcard-weekly .hcard-label{color:var(--sandy)}
+.hcard-lb .hcard-label{color:var(--tele)}
+.hcard-proj .hcard-label{color:var(--magenta)}
+.hcard-desc{font-size:12px;color:var(--muted);line-height:1.4;font-weight:400}
+.hcard-prog-row{margin-top:12px;display:flex;align-items:center;gap:10px}
+.hcard-prog-track{flex:1;height:3px;background:rgba(26,10,46,.10);border-radius:99px;overflow:hidden}
+.hcard-prog-fill{height:3px;border-radius:99px;transition:width .4s ease}
+.hcard-prog-label{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
+
+/* global nav bar */
+.global-nav{position:fixed;top:0;left:0;right:0;z-index:200;max-width:420px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--border);pointer-events:none}
+.global-nav.show{pointer-events:all}
+.global-nav-left{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);opacity:0;transition:opacity .15s;display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer}
+.global-nav-left.show{opacity:1}
+.global-nav-left i{font-size:15px}
+.global-menu-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 1px 4px rgba(26,10,46,.06);transition:all .15s;position:relative}
+.global-menu-btn:hover{border-color:var(--border-hi)}
+.global-menu-btn span{display:block;width:14px;height:1.5px;background:var(--text);border-radius:2px}
+.global-dropdown{position:absolute;top:42px;right:0;background:#fff;border:1px solid var(--border);border-radius:var(--r);box-shadow:0 12px 40px rgba(26,10,46,.14);overflow:hidden;display:none;min-width:200px;animation:fadeUp .15s ease}
+.global-dropdown.open{display:block}
+.gmenu-section-label{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:10px 16px 4px;display:block}
+.global-menu-item{width:100%;padding:10px 16px;border:none;background:transparent;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .12s;text-align:left;position:relative}
+.global-menu-item:hover{background:var(--card)}
+.global-menu-item.active-item{color:var(--tomato);font-weight:600}
+.global-menu-item.active-item::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:3px;background:var(--tomato);border-radius:0 2px 2px 0}
+.global-menu-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.global-menu-icon svg{pointer-events:none}
+.gmenu-divider{height:1px;background:var(--border);margin:4px 0}
+/* all screens push down below fixed nav */
+.screen{padding-top:58px}
+.home-hero{padding:20px 22px 0}
+.screen-wm{padding:20px 22px 0}
+/* page-header no longer needed for spacing since .screen handles it */
+.page-header{padding:20px 22px 0;display:flex;align-items:center;gap:12px}
+
+.back-btn{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;transition:color .15s;font-family:'Inter',sans-serif}
+.back-btn:hover{color:var(--text)}
+.back-btn i{font-size:15px}
+.screen-wm{font-family:'Inter',sans-serif;font-size:22px;font-weight:600;color:var(--text);letter-spacing:.1em;text-transform:uppercase;padding:14px 22px 0;line-height:1}
+.screen-wm span{color:var(--sandy)}
+.screen-stripe{margin:10px 22px 0;height:2px;border-radius:1px}
+.st-sandy{background:linear-gradient(90deg,var(--sandy),var(--tomato),transparent)}
+.st-tele{background:linear-gradient(90deg,var(--tele),var(--magenta),transparent)}
+.st-purple{background:linear-gradient(90deg,var(--magenta),var(--grape),transparent)}
+
+/* leaderboard */
+.lb-week{margin:10px 22px 0;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lb-list{padding:12px 22px 0;display:flex;flex-direction:column;gap:7px}
+.lb-row{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(26,10,46,.05)}
+.lb-row.lb-me{border-color:rgba(254,165,69,.4)}
+.lb-rank{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--dim);min-width:26px;text-align:center;flex-shrink:0}
+.lb-rank.gold{color:#FFD700}.lb-rank.silver{color:#C0C0C0}.lb-rank.bronze{color:#CD7F32}
+.lb-av{flex-shrink:0}
+.lb-info{flex:1;min-width:0}
+.lb-name{font-size:14px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-you-badge{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--sandy);margin-left:5px}
+.lb-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.lb-score{text-align:right;flex-shrink:0}
+.lb-pts-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;color:var(--sandy);line-height:1}
+.lb-pts-lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.lb-bars-wrap{margin:12px 22px 0;background:#fff;border:1px solid var(--border);box-shadow:0 1px 6px rgba(26,10,46,.05);border-radius:var(--rsm);padding:14px 16px}
+.lb-bars-title{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.lb-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.lb-bar-name{font-size:12px;font-weight:500;color:var(--text);min-width:70px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-bar-track{flex:1;height:5px;background:rgba(26,10,46,.07);border-radius:3px;overflow:hidden}
+.lb-bar-fill{height:5px;border-radius:3px;transition:width .5s ease}
+.lb-bar-num{font-size:12px;font-weight:600;color:var(--muted);min-width:22px;text-align:right}
+.lb-loading{padding:30px 22px;text-align:center;color:var(--muted);font-size:13px}
+.lb-refresh{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin:8px 22px 0}
+.lb-refresh-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;font-weight:500;display:flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;transition:color .15s}
+.lb-refresh-btn:hover{color:var(--text)}
+.lb-refresh-btn i{font-size:14px}
+
+/* weekly */
+.week-sum{margin:8px 22px 0;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.days-list{padding:16px 22px 0;display:flex;flex-direction:column;gap:6px}
+.day-row{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .16s;position:relative;overflow:hidden;box-shadow:0 1px 6px rgba(26,10,46,.06)}
+.day-row:hover{background:var(--card);border-color:var(--border-hi);transform:translateX(3px);box-shadow:0 4px 12px rgba(26,10,46,.08)}
+.day-row.today{border-color:rgba(164,32,149,.55)}
+.day-row.today::after{content:'TODAY';position:absolute;right:50px;top:50%;transform:translateY(-50%);font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--magenta);opacity:.8}
+.day-row.alldone{border-color:rgba(246,105,66,.35)}
+.day-row-left{flex:1}
+.day-row-name{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text)}
+.day-row.today .day-row-name{color:var(--magenta)}
+.day-row.alldone .day-row-name{color:var(--tomato)}
+.day-row-status{font-size:11px;color:var(--muted);margin-top:3px}
+.s-done{color:var(--tomato);font-weight:600}.s-empty{color:var(--dim);font-style:italic}
+.day-icon{flex-shrink:0;font-size:18px;color:var(--dim)}
+.day-icon.done{color:var(--tomato)}.day-icon.today{color:var(--magenta)}
+
+/* day detail */
+.detail-head{padding:16px 22px 0}
+.detail-title{font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text);margin-bottom:2px}
+.detail-date{font-size:12px;color:var(--muted)}
+.detail-prog{margin:16px 22px 0;background:#fff;border:1px solid var(--border);box-shadow:0 1px 6px rgba(26,10,46,.06);border-radius:var(--rsm);padding:14px 16px;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
+.detail-prog::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(254,165,69,.08) 0%,transparent 60%);pointer-events:none}
+.dp-nums{flex-shrink:0;text-align:center;min-width:36px}
+.dp-big{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;color:var(--sandy);line-height:1}
+.dp-of{font-size:10px;color:var(--muted);font-weight:500;margin-top:1px;text-transform:uppercase;letter-spacing:.08em}
+.dp-right{flex:1}
+.dp-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.dp-track{height:6px;background:rgba(26,10,46,.07);border-radius:3px;overflow:hidden;position:relative}
+.dp-track::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 19px,rgba(26,10,46,.08) 19px,rgba(26,10,46,.08) 20px)}
+.dp-fill{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sandy),var(--tomato));transition:width .4s ease;position:relative;z-index:1}
+.dp-fill.cp{background:linear-gradient(90deg,var(--tomato),var(--tele))}
+
+/* toast */
+.toast{margin:10px 22px 0;padding:9px 14px;border-radius:var(--rsm);background:rgba(254,165,69,.15);border:1px solid rgba(254,165,69,.4);font-size:12px;font-weight:600;color:var(--sandy);display:none;align-items:center;gap:8px}
+.toast.show{display:flex;animation:fadeUp .3s ease}
+
+/* tasks */
+.task-sec{padding:18px 22px 0}
+.task-sec-lbl{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.task-sec-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+.task-items{display:flex;flex-direction:column;gap:5px}
+.task-item{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:12px 12px 12px 14px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(26,10,46,.06)}
+.task-item::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2px;border-radius:0 2px 2px 0;background:var(--ic,var(--border))}
+.task-item:hover{background:var(--card-hover);border-color:var(--border-hi)}
+.task-item.done{opacity:.35}
+.task-item.done .ti-title{text-decoration:line-through}
+.ti-cb{width:20px;height:20px;min-width:20px;border-radius:5px;border:1.5px solid var(--border-hi);display:flex;align-items:center;justify-content:center;transition:all .14s;flex-shrink:0}
+.ti-cb i{font-size:11px;color:#fff;opacity:0;transition:opacity .12s}
+.task-item:hover .ti-cb{border-color:var(--sandy)}
+.ti-cb.ck{background:var(--tomato);border-color:var(--tomato)}
+.ti-cb.ck i{opacity:1}
+.ti-body{flex:1;min-width:0}
+.ti-title{font-size:13px;font-weight:500;color:var(--text);line-height:1.35}
+.ti-sub{margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.room-tag{font-size:10px;font-weight:600;letter-spacing:.06em;padding:2px 7px;border-radius:4px;display:inline-block;text-transform:uppercase}
+.done-by{font-size:10px;color:var(--dim);font-style:italic}
+.ti-del{width:26px;height:26px;border-radius:6px;border:none;background:transparent;color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .12s;flex-shrink:0}
+.task-item:hover .ti-del{opacity:1}
+.ti-del:hover{background:rgba(202,57,115,.15);color:var(--tele)}
+.ti-del i{font-size:13px}
+.add-wrap{margin:14px 22px 0;background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:3px 3px 3px 14px;display:flex;align-items:center;gap:8px;transition:border-color .18s}
+.add-wrap:focus-within{border-color:rgba(254,165,69,.5)}
+.add-inp{flex:1;border:none;outline:none;background:transparent;font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:var(--text);padding:10px 0}
+.add-inp::placeholder{color:var(--dim)}
+.add-btn{width:36px;height:36px;border-radius:8px;border:none;background:var(--tomato);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .14s;flex-shrink:0;font-size:18px}
+.add-btn:hover{background:var(--sandy);transform:scale(1.06)}
+.ai-nudge{width:calc(100% - 44px);margin:10px 22px 0;padding:11px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px dashed rgba(202,57,115,.35);border-radius:var(--rsm);background:transparent;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s}
+.ai-nudge:hover{border-color:var(--tele);color:var(--tele);background:rgba(202,57,115,.08);border-style:solid}
+.ai-nudge i{font-size:14px}
+.add-task-page-btn{width:100%;padding:14px;border:1.5px dashed rgba(254,165,69,.4);border-radius:var(--r);background:transparent;color:var(--sandy);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s}
+.add-task-page-btn:hover{background:rgba(254,165,69,.08);border-color:var(--sandy);border-style:solid}
+.add-task-page-btn i{font-size:16px}
+.at-wrap{padding:20px 22px 0;display:flex;flex-direction:column;gap:20px}
+.at-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.at-input{width:100%;padding:14px 16px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:500;color:var(--text);outline:none;transition:border-color .18s}
+.at-input::placeholder{color:var(--dim)}
+.at-input:focus{border-color:var(--sandy)}
+.at-days{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.at-day-btn{padding:11px 4px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);transition:all .15s;text-align:center}
+.at-day-btn:hover{border-color:var(--border-hi);color:var(--text)}
+.at-day-btn.selected{border-color:var(--sandy);background:rgba(254,165,69,.12);color:var(--sandy)}
+.at-rooms{display:flex;flex-wrap:wrap;gap:7px}
+.at-room-btn{padding:8px 13px;border-radius:99px;border:1px solid var(--border);background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;color:var(--muted);transition:all .15s}
+.at-room-btn:hover{border-color:var(--border-hi);color:var(--text)}
+.at-room-btn.selected{border-color:var(--tele);background:rgba(202,57,115,.1);color:var(--tele)}
+.at-pts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.at-pt-btn{padding:14px 8px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .15s}
+.at-pt-btn:hover{border-color:var(--border-hi)}
+.at-pt-btn.selected{border-color:var(--tomato);background:rgba(246,105,66,.1)}
+.at-pt-btn.selected .at-pt-num{color:var(--tomato)}
+.at-pt-num{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;color:var(--muted);line-height:1;transition:color .15s}
+.at-pt-desc{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.at-error{font-size:12px;color:var(--tomato);min-height:16px;margin-top:-8px}
+.at-submit{width:100%;padding:15px;border:none;border-radius:var(--rsm);background:var(--tomato);color:#fff;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .18s}
+/* ── PROJECTS ── */
+.proj-sub{margin:8px 22px 0;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.proj-room-list{padding:14px 22px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.proj-room-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:0;cursor:pointer;transition:all .16s;position:relative;overflow:hidden;box-shadow:0 1px 6px rgba(26,10,46,.07)}
+.proj-room-card:hover{border-color:var(--border-hi);transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,10,46,.1)}
+.proj-room-card::before{content:'';position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;pointer-events:none}
+.proj-room-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.proj-room-info{flex:1;min-width:0}
+.proj-room-name{font-size:14px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.06em}
+.proj-room-status{font-size:11px;color:var(--muted);margin-top:3px}
+.proj-room-chevron{color:var(--dim);font-size:16px;flex-shrink:0}
+.proj-room-prog{margin-top:8px;height:3px;background:rgba(26,10,46,.08);border-radius:2px;overflow:hidden}
+.proj-room-prog-fill{height:3px;border-radius:2px;transition:width .4s ease}
+
+/* project room detail */
+.pr-header{display:flex;align-items:center;gap:14px;padding:16px 22px 0}
+.pr-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.pr-subtitle{font-size:11px;color:var(--muted);margin-top:3px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.pr-tiers{padding:14px 22px 0;display:flex;flex-direction:column;gap:10px}
+
+/* tier cards */
+.pr-tier-card{border-radius:var(--r);overflow:hidden;border:1px solid var(--border)}
+.pr-tier-header{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .15s}
+.pr-tier-header:hover{background:var(--card-hover)}
+.pr-tier-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;font-weight:700;flex-shrink:0}
+.badge-good{background:rgba(110,231,183,.15);color:#6EE7B7}
+.badge-better{background:rgba(254,165,69,.15);color:var(--sandy)}
+.badge-best{background:rgba(202,57,115,.15);color:var(--tele)}
+.pr-tier-info{flex:1}
+.pr-tier-title{font-size:13px;font-weight:600;color:var(--text);letter-spacing:.04em}
+.pr-tier-count{font-size:11px;color:var(--muted);margin-top:2px}
+.pr-tier-prog-mini{margin-top:6px;height:3px;background:rgba(26,10,46,.08);border-radius:2px;overflow:hidden}
+.pr-tier-prog-fill{height:3px;border-radius:2px;transition:width .4s ease}
+.pr-tier-chevron{font-size:16px;color:var(--dim);transition:transform .2s}
+.pr-tier-card.open .pr-tier-chevron{transform:rotate(90deg)}
+
+/* project tier task list */
+.pt-header{padding:14px 22px 0}
+.pt-tier-badge{display:inline-flex;align-items:center;padding:5px 14px;border-radius:99px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;margin-bottom:6px}
+.pt-room-name{font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text)}
+.pt-tier-desc{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.pt-progress-row{display:flex;align-items:center;gap:12px;margin:14px 22px 0}
+.pt-prog-track{flex:1;height:4px;background:rgba(26,10,46,.08);border-radius:2px;overflow:hidden}
+.pt-prog-fill{height:4px;border-radius:2px;transition:width .4s ease}
+.pt-prog-label{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.pt-task-list{padding:12px 22px 0;display:flex;flex-direction:column;gap:5px}
+.pt-task{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .15s;box-shadow:0 1px 4px rgba(26,10,46,.05)}
+.pt-task:hover{background:var(--card-hover);border-color:var(--border-hi)}
+.pt-task.done{opacity:.38}
+.pt-task.done .pt-task-title{text-decoration:line-through}
+.pt-cb{width:20px;height:20px;min-width:20px;border-radius:5px;border:1.5px solid var(--border-hi);display:flex;align-items:center;justify-content:center;transition:all .14s;flex-shrink:0}
+.pt-cb i{font-size:11px;color:#fff;opacity:0;transition:opacity .12s}
+.pt-task:hover .pt-cb{border-color:var(--magenta)}
+.pt-cb.ck{border-color:var(--magenta)}
+.pt-task.done .pt-cb.ck{background:var(--magenta)}
+.pt-task.done .pt-cb.ck i{opacity:1}
+.pt-task-title{font-size:13px;font-weight:500;color:var(--text);flex:1;line-height:1.3}
+.pt-del{width:26px;height:26px;border-radius:6px;border:none;background:transparent;color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .12s;flex-shrink:0}
+.pt-task:hover .pt-del{opacity:1}
+.pt-del:hover{background:rgba(202,57,115,.15);color:var(--tele)}
+.pt-del i{font-size:13px}
+.pt-empty{text-align:center;padding:28px 20px;color:var(--dim);font-size:13px;line-height:1.7}
+
+/* project card hover actions */
+.proj-room-card{position:relative}
+.proj-card-actions{display:flex;gap:4px;opacity:0;transition:opacity .15s;flex-shrink:0}
+.proj-room-card:hover .proj-card-actions{opacity:1!important}
+.proj-action-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.proj-action-btn i{font-size:14px;pointer-events:none}
+.proj-action-btn.edit-btn{color:var(--muted)}
+.proj-action-btn.edit-btn:hover{border-color:var(--sandy);color:var(--sandy);background:rgba(254,165,69,.1)}
+.proj-action-btn.del-btn{color:var(--muted)}
+.proj-action-btn.del-btn:hover{border-color:var(--tele);color:var(--tele);background:rgba(202,57,115,.1)}
+
+/* task edit/delete in tier */
+.pt-task-actions{display:flex;gap:4px;opacity:0;transition:opacity .15s;flex-shrink:0;margin-left:auto}
+.pt-task:hover .pt-task-actions{opacity:1}
+.pt-action-btn{width:26px;height:26px;border-radius:6px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .13s;flex-shrink:0}
+.pt-action-btn i{font-size:13px;pointer-events:none}
+.pt-action-btn.edit{color:var(--muted)}
+.pt-action-btn.edit:hover{background:rgba(254,165,69,.12);color:var(--sandy)}
+.pt-action-btn.del{color:var(--muted)}
+.pt-action-btn.del:hover{background:rgba(202,57,115,.12);color:var(--tele)}
+
+/* inline edit modal */
+.edit-modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(15,15,20,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.edit-modal-overlay.open{opacity:1;pointer-events:all}
+.edit-modal-sheet{background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -4px 30px rgba(26,10,46,.12);padding:20px 22px 40px;width:100%;max-width:420px;transform:translateY(20px);transition:transform .25s cubic-bezier(.25,.46,.45,.94)}
+.edit-modal-overlay.open .edit-modal-sheet{transform:translateY(0)}
+.edit-modal-handle{width:32px;height:3px;background:var(--border);border-radius:2px;margin:0 auto 18px}
+.edit-modal-title{font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text);margin-bottom:14px}
+.edit-modal-input{width:100%;padding:13px 14px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--card);font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--text);outline:none;transition:border-color .18s;margin-bottom:12px}
+.edit-modal-input:focus{border-color:var(--sandy)}
+.edit-modal-save{width:100%;padding:13px;border:none;border-radius:var(--rsm);background:var(--tomato);color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.edit-modal-save:hover{background:var(--sandy)}
+.ap-icon-btn{padding:12px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--muted);transition:all .15s}
+.ap-icon-btn:hover{border-color:var(--border-hi);color:var(--text)}
+.ap-icon-btn.selected{border-color:var(--magenta);background:rgba(164,32,149,.15);color:var(--magenta)}
+.ap-icon-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ap-icon-btn svg,.ap-icon-btn i{pointer-events:none;display:block}
+.apt-yesno{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.apt-yn-btn{padding:12px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--muted);transition:all .15s;text-align:center}
+.apt-yn-btn:hover{border-color:var(--border-hi);color:var(--text)}
+.apt-yn-btn.selected{border-color:var(--magenta);background:rgba(164,32,149,.08);color:var(--magenta)}
+
+/* ── MENU ── */
+
+/* ── PROFILE ── */
+.profile-hero{padding:24px 22px 0;display:flex;align-items:center;gap:16px}
+.profile-av-lg{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;color:#fff;flex-shrink:0}
+.profile-name{font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text)}
+.profile-household{font-size:12px;color:var(--muted);margin-top:2px;font-weight:500}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:16px 22px 0}
+.profile-stat{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:14px 12px;text-align:center;box-shadow:0 1px 4px rgba(26,10,46,.05)}
+.profile-stat-num{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:800;line-height:1;margin-bottom:4px}
+.profile-stat-lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.profile-section{padding:18px 22px 0}
+.profile-section-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+/* ── HISTORY ── */
+.hist-tabs{display:flex;gap:6px;padding:14px 22px 0}
+.hist-tab{flex:1;padding:9px;border:1px solid var(--border);border-radius:var(--rsm);background:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .15s}
+.hist-tab.active{background:var(--text);color:#fff;border-color:var(--text)}
+.hist-tab:hover:not(.active){border-color:var(--border-hi);color:var(--text)}
+.hist-week{padding:14px 22px 0}
+.hist-week-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:var(--rsm)}
+.hist-week-label{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--text)}
+.hist-week-meta{font-size:11px;color:var(--muted);font-weight:500}
+.hist-week-body{display:none;padding-top:6px}
+.hist-week-body.open{display:block}
+.hist-task-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--rsm);margin-bottom:4px;border:1px solid var(--border);background:#fff}
+.hist-task-row.incomplete{background:#FFF5F5;border-color:rgba(202,57,115,.2)}
+.hist-task-done{width:18px;height:18px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.hist-task-title{font-size:13px;font-weight:500;color:var(--text);flex:1}
+.hist-task-row.incomplete .hist-task-title{color:var(--tele)}
+.hist-flag{font-size:13px;flex-shrink:0}
+.hist-task-who{font-size:11px;color:var(--muted);white-space:nowrap}
+.hist-day-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:10px 0 5px;padding:0 2px}
+.hist-lb-row{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:10px 14px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.hist-lb-rank{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--dim);min-width:24px}
+.hist-lb-rank.gold{color:#FFD700}.hist-lb-rank.silver{color:#C0C0C0}.hist-lb-rank.bronze{color:#CD7F32}
+.hist-lb-name{font-size:13px;font-weight:600;color:var(--text);flex:1}
+.hist-lb-pts{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--sandy)}
+.hist-empty{text-align:center;padding:32px 20px;color:var(--dim);font-size:13px;line-height:1.7}
+.hist-loading{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+.empty-day{text-align:center;padding:32px 20px;color:var(--dim);font-size:13px;line-height:1.7}
+.placeholder-msg{padding:40px 22px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+
+<!-- ══ GLOBAL NAV ══ -->
+<div class="global-nav" id="global-nav">
+  <button class="global-nav-left" id="global-back-btn" onclick="globalBack()">
+    <i class="ti ti-arrow-left"></i> <span id="global-back-label">Home</span>
+  </button>
+  <div style="position:relative">
+    <button class="global-menu-btn" id="global-menu-btn" onclick="toggleMenu(event)" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="global-dropdown" id="global-dropdown"></div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: Enter Name ══ -->
+<div id="s-name" class="screen active">
+  <div class="ob-wrap">
+    <div class="ob-logo">Domestic<span>Blitz</span></div>
+    <div class="ob-sub">Your home. Your rules. Your battle.</div>
+    <div class="ob-stripe"></div>
+    <div class="ob-section">
+      <div class="ob-label">What's your name?</div>
+      <input class="ob-input" id="name-inp" placeholder="Enter your name…" maxlength="20"
+        onkeydown="if(event.key==='Enter')nameNext()">
+      <div class="ob-error" id="name-err"></div>
+      <button class="ob-btn ob-primary" onclick="nameNext()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: Join or Create ══ -->
+<div id="s-household" class="screen">
+  <div class="ob-wrap">
+    <div class="ob-logo">Domestic<span>Blitz</span></div>
+    <div class="ob-sub" id="ob-greeting"></div>
+    <div class="ob-stripe"></div>
+    <div class="ob-section">
+      <div class="ob-label">Create a new household</div>
+      <button class="ob-btn ob-primary" id="create-btn" onclick="createHousehold()">Create Household</button>
+      <div class="ob-divider"></div>
+      <div class="ob-label">Join an existing household</div>
+      <input class="ob-input ob-code-input" id="code-inp" placeholder="ENTER CODE"
+        maxlength="6" oninput="this.value=this.value.toUpperCase()"
+        onkeydown="if(event.key==='Enter')joinHousehold()">
+      <div class="ob-error" id="join-err"></div>
+      <button class="ob-btn ob-secondary" id="join-btn" onclick="joinHousehold()">Join Household</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: Setup Quiz ══ -->
+<div id="s-setup" class="screen">
+  <div class="quiz-wrap">
+    <div class="quiz-progress">
+      <div class="quiz-prog-track"><div class="quiz-prog-fill" id="qz-prog" style="width:0%"></div></div>
+      <div class="quiz-prog-label" id="qz-prog-label">1 of 6</div>
+    </div>
+    <div id="qz-content"></div>
+    <div class="quiz-nav">
+      <button class="quiz-back" id="qz-back-btn" onclick="qzBack()"><i class="ti ti-arrow-left"></i></button>
+      <button class="quiz-next" id="qz-next-btn" onclick="qzNext()">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: Code Shown After Create ══ -->
+<div id="s-created" class="screen">
+  <div class="ob-wrap">
+    <div class="ob-logo">Domestic<span>Blitz</span></div>
+    <div class="ob-sub">Your household is ready!</div>
+    <div class="ob-stripe"></div>
+    <div class="ob-section">
+      <div class="ob-label">Your household code</div>
+      <div class="ob-code-box">
+        <div class="ob-code-big" id="created-code"></div>
+        <div class="ob-code-hint">Share this code with your household.<br>They'll enter it to join your battle.</div>
+      </div>
+      <button class="ob-btn ob-primary" onclick="goTo('home')">Let's Go!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: HOME ══ -->
+<div id="s-home" class="screen">
+  <div class="home-hero">
+    <div class="hw-wordmark">Domestic<span class="hw-wars-inline"> Blitz</span></div>
+  </div>
+  <div class="hero-stripe"></div>
+  <div class="home-date" id="home-date"></div>
+  <div class="player-bar">
+    <div class="player-av" id="home-av"></div>
+    <div class="player-info">
+      <div class="player-name" id="home-pname"></div>
+      <div class="player-sub" id="home-psub"></div>
+    </div>
+    <div class="player-pts" id="home-ppts"></div>
+  </div>
+  <div class="home-cards">
+    <div class="hcard hcard-weekly" onclick="goTo('weekly')">
+      <div class="hcard-inner">
+        <div class="hcard-icon icon-sandy"><i class="ti ti-calendar-week" aria-hidden="true"></i></div>
+        <div class="hcard-text">
+          <div class="hcard-label">Weekly Tasks</div>
+          <div class="hcard-desc">Earn points for every chore you complete</div>
+          <div class="hcard-prog-row">
+            <div class="hcard-prog-track"><div class="hcard-prog-fill" id="h-tasks-fill" style="background:var(--tomato);width:0%"></div></div>
+            <span class="hcard-prog-label" id="h-tasks-lbl">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hcard hcard-proj" onclick="goTo('projects')">
+      <div class="hcard-inner">
+        <div class="hcard-icon icon-mag"><i class="ti ti-tools" aria-hidden="true"></i></div>
+        <div class="hcard-text">
+          <div class="hcard-label">Projects</div>
+          <div class="hcard-desc">Big home projects broken into steps</div>
+        </div>
+      </div>
+    </div>
+    <div class="hcard hcard-lb" onclick="goTo('leaderboard')">
+      <div class="hcard-inner">
+        <div class="hcard-icon icon-tele"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+        <div class="hcard-text">
+          <div class="hcard-label">Leaderboard</div>
+          <div class="hcard-desc" id="h-lb-desc">See who's winning this week</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: LEADERBOARD ══ -->
+<div id="s-leaderboard" class="screen">
+  
+  <div class="screen-wm">LEADER<span>BOARD</span></div>
+  <div class="screen-stripe st-tele"></div>
+  <div class="lb-refresh">
+    <button class="lb-refresh-btn" onclick="renderLeaderboard()"><i class="ti ti-refresh"></i> Refresh</button>
+  </div>
+  <div class="lb-week" id="lb-week"></div>
+  <div class="lb-list" id="lb-list"><div class="lb-loading"><span class="spinner"></span>Loading scores…</div></div>
+  <div class="lb-bars-wrap">
+    <div class="lb-bars-title">Points this week</div>
+    <div id="lb-bars"></div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: WEEKLY ══ -->
+<div id="s-weekly" class="screen">
+  
+  <div class="screen-wm">WEEKLY <span>TASKS</span></div>
+  <div class="screen-stripe st-sandy"></div>
+  <div class="week-sum" id="week-sum"></div>
+  <div class="days-list" id="days-list"></div>
+  <div style="padding:16px 22px 0">
+    <button class="add-task-page-btn" onclick="goTo('add-task')">
+      <i class="ti ti-plus"></i> Add Task
+    </button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ADD TASK ══ -->
+<div id="s-add-task" class="screen">
+  
+  <div class="screen-wm">ADD <span>TASK</span></div>
+  <div class="screen-stripe st-sandy"></div>
+
+  <div class="at-wrap">
+    <div class="at-field">
+      <div class="at-label">Task name</div>
+      <input class="at-input" id="at-title" placeholder="e.g. Clean the stovetop…" maxlength="60">
+    </div>
+
+    <div class="at-field">
+      <div class="at-label">Which day?</div>
+      <div class="at-days" id="at-days">
+        <button class="at-day-btn" data-idx="0" onclick="atSelectDay(0,this)">Mon</button>
+        <button class="at-day-btn" data-idx="1" onclick="atSelectDay(1,this)">Tue</button>
+        <button class="at-day-btn" data-idx="2" onclick="atSelectDay(2,this)">Wed</button>
+        <button class="at-day-btn" data-idx="3" onclick="atSelectDay(3,this)">Thu</button>
+        <button class="at-day-btn" data-idx="4" onclick="atSelectDay(4,this)">Fri</button>
+        <button class="at-day-btn" data-idx="5" onclick="atSelectDay(5,this)">Sat</button>
+        <button class="at-day-btn" data-idx="6" onclick="atSelectDay(6,this)">Sun</button>
+      </div>
+    </div>
+
+    <div class="at-field">
+      <div class="at-label">Room</div>
+      <div class="at-rooms" id="at-rooms">
+        <button class="at-room-btn" onclick="atSelectRoom('Kitchen',this)">Kitchen</button>
+        <button class="at-room-btn" onclick="atSelectRoom('Bathroom',this)">Bathroom</button>
+        <button class="at-room-btn" onclick="atSelectRoom('Living Room',this)">Living Room</button>
+        <button class="at-room-btn" onclick="atSelectRoom('Bedroom',this)">Bedroom</button>
+        <button class="at-room-btn" onclick="atSelectRoom('Office',this)">Office</button>
+        <button class="at-room-btn" onclick="atSelectRoom('Garage',this)">Garage</button>
+        <button class="at-room-btn" onclick="atSelectRoom('Outdoor',this)">Outdoor</button>
+        <button class="at-room-btn" onclick="atSelectRoom('Laundry',this)">Laundry</button>
+        <button class="at-room-btn" onclick="atSelectRoom('General',this)">General</button>
+      </div>
+    </div>
+
+    <div class="at-field">
+      <div class="at-label">Difficulty</div>
+      <div class="at-pts-row">
+        <button class="at-pt-btn" data-pts="1" onclick="atSelectPts(1,this)">
+          <span class="at-pt-num">1pt</span>
+          <span class="at-pt-desc">Easy</span>
+        </button>
+        <button class="at-pt-btn" data-pts="2" onclick="atSelectPts(2,this)">
+          <span class="at-pt-num">2pts</span>
+          <span class="at-pt-desc">Medium</span>
+        </button>
+        <button class="at-pt-btn" data-pts="3" onclick="atSelectPts(3,this)">
+          <span class="at-pt-num">3pts</span>
+          <span class="at-pt-desc">Hard</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="at-error" id="at-error"></div>
+    <button class="at-submit" onclick="atSubmit()">Add Task</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: DAY DETAIL ══ -->
+<div id="s-day" class="screen">
+  
+  <div class="detail-head">
+    <div class="detail-title" id="d-title"></div>
+    <div class="detail-date" id="d-date"></div>
+  </div>
+  <div class="detail-prog">
+    <div class="dp-nums">
+      <div class="dp-big" id="d-done">0</div>
+      <div class="dp-of" id="d-of">of 0 done</div>
+    </div>
+    <div class="dp-right">
+      <div class="dp-label" id="d-msg">Get started</div>
+      <div class="dp-track"><div class="dp-fill" id="d-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"><i class="ti ti-star-filled" style="font-size:14px"></i><span id="toast-msg"></span></div>
+  <div id="d-content"></div>
+  <div class="add-wrap">
+    <input class="add-inp" id="add-inp" placeholder="Add a task…" onkeydown="if(event.key==='Enter')addTask()">
+    <button class="add-btn" onclick="addTask()"><i class="ti ti-plus"></i></button>
+  </div>
+  <button class="ai-nudge" onclick="aiSuggest()"><i class="ti ti-sparkles"></i> Suggest tasks for this day ↗</button>
+</div>
+
+<!-- ══ SCREEN: PROJECTS ══ -->
+<div id="s-projects" class="screen">
+  
+  <div class="screen-wm">PRO<span>JECTS</span></div>
+  <div class="screen-stripe st-purple"></div>
+  <div class="proj-sub" id="proj-sub"></div>
+  <div class="proj-room-list" id="proj-room-list"></div>
+  <div style="padding:12px 22px 0;display:flex;flex-direction:column;gap:8px;grid-column:1/-1">
+    <button class="add-task-page-btn" style="border-color:rgba(119,60,166,.5);color:var(--grape)" onclick="goTo('add-room')">
+      <i class="ti ti-door-enter"></i> Add Room
+    </button>
+    <button class="add-task-page-btn" style="border-color:rgba(164,32,149,.4);color:var(--magenta)" onclick="goTo('add-project')">
+      <i class="ti ti-plus"></i> Add Custom Project
+    </button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: PROJECT ROOM ══ -->
+<div id="s-project-room" class="screen">
+  
+  <div class="pr-header">
+    <div class="pr-icon" id="pr-icon"></div>
+    <div>
+      <div class="screen-wm" id="pr-title" style="padding:0"></div>
+      <div class="pr-subtitle">Dream Home Tracker</div>
+    </div>
+  </div>
+  <div class="screen-stripe st-purple" style="margin-top:14px"></div>
+  <div class="pr-tiers" id="pr-tiers"></div>
+</div>
+
+<!-- ══ SCREEN: PROJECT TIER ══ -->
+<div id="s-project-tier" class="screen">
+  
+  <div class="pt-header">
+    <div class="pt-tier-badge" id="pt-tier-badge"></div>
+    <div class="pt-room-name" id="pt-room-name"></div>
+    <div class="pt-tier-desc" id="pt-tier-desc"></div>
+  </div>
+  <div class="pt-progress-row">
+    <div class="pt-prog-track"><div class="pt-prog-fill" id="pt-prog-fill" style="width:0%"></div></div>
+    <div class="pt-prog-label" id="pt-prog-label">0 of 0 done</div>
+  </div>
+  <div id="pt-task-list"></div>
+  <div style="padding:14px 22px 0">
+    <button class="add-task-page-btn" style="border-color:rgba(164,32,149,.4);color:var(--magenta)" onclick="goTo('add-proj-task')">
+      <i class="ti ti-plus"></i> Add Task
+    </button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ADD PROJECT TASK ══ -->
+<div id="s-add-proj-task" class="screen">
+  
+  <div class="screen-wm">ADD <span>TASK</span></div>
+  <div class="screen-stripe st-purple"></div>
+
+  <div class="at-wrap">
+    <div class="at-field">
+      <div class="at-label">Task name</div>
+      <input class="at-input" id="apt-title" placeholder="e.g. Paint the walls…" maxlength="60">
+    </div>
+
+    <div class="at-field">
+      <div class="at-label">Difficulty</div>
+      <div class="at-pts-row">
+        <button class="at-pt-btn" data-pts="1" onclick="aptSelectPts(1,this)">
+          <span class="at-pt-num">1pt</span>
+          <span class="at-pt-desc">Easy</span>
+        </button>
+        <button class="at-pt-btn" data-pts="2" onclick="aptSelectPts(2,this)">
+          <span class="at-pt-num">2pts</span>
+          <span class="at-pt-desc">Medium</span>
+        </button>
+        <button class="at-pt-btn" data-pts="3" onclick="aptSelectPts(3,this)">
+          <span class="at-pt-num">3pts</span>
+          <span class="at-pt-desc">Hard</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="at-field">
+      <div class="at-label">Add to this week?</div>
+      <div class="apt-yesno" id="apt-yesno">
+        <button class="apt-yn-btn" data-val="no" onclick="aptSelectWeek('no',this)">No</button>
+        <button class="apt-yn-btn" data-val="yes" onclick="aptSelectWeek('yes',this)">Yes</button>
+      </div>
+    </div>
+
+    <div class="at-field" id="apt-day-field" style="display:none">
+      <div class="at-label">Which day?</div>
+      <div class="at-days" id="apt-days">
+        <button class="at-day-btn" data-idx="0" onclick="aptSelectDay(0,this)">Mon</button>
+        <button class="at-day-btn" data-idx="1" onclick="aptSelectDay(1,this)">Tue</button>
+        <button class="at-day-btn" data-idx="2" onclick="aptSelectDay(2,this)">Wed</button>
+        <button class="at-day-btn" data-idx="3" onclick="aptSelectDay(3,this)">Thu</button>
+        <button class="at-day-btn" data-idx="4" onclick="aptSelectDay(4,this)">Fri</button>
+        <button class="at-day-btn" data-idx="5" onclick="aptSelectDay(5,this)">Sat</button>
+        <button class="at-day-btn" data-idx="6" onclick="aptSelectDay(6,this)">Sun</button>
+      </div>
+    </div>
+
+    <div class="at-error" id="apt-error"></div>
+    <button class="at-submit" style="background:var(--magenta)" onclick="aptSubmit()">Add Task</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ADD ROOM ══ -->
+<div id="s-add-room" class="screen">
+  
+  <div class="screen-wm">ADD <span>ROOM</span></div>
+  <div class="screen-stripe st-purple"></div>
+  <div class="at-wrap">
+    <div class="at-field">
+      <div class="at-label">Room name</div>
+      <input class="at-input" id="ar-name" placeholder="e.g. Master Bedroom…" maxlength="40">
+    </div>
+    <div class="at-field">
+      <div class="at-label">Description <span style="color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></div>
+      <textarea class="at-input at-textarea" id="ar-desc" placeholder="What's the vision for this room?…" maxlength="200" rows="3"></textarea>
+    </div>
+    <div class="at-field">
+      <div class="at-label">Icon</div>
+      <div class="ap-icon-grid">
+        <button class="ap-icon-btn selected" data-icon="ti-home" onclick="arSelectIcon('ti-home',this)"><i class="ti ti-home"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-moon" onclick="arSelectIcon('ti-moon',this)"><i class="ti ti-moon"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-droplet" onclick="arSelectIcon('ti-droplet',this)"><i class="ti ti-droplet"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-sofa" onclick="arSelectIcon('ti-sofa',this)"><i class="ti ti-sofa"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-chef-hat" onclick="arSelectIcon('ti-chef-hat',this)"><i class="ti ti-chef-hat"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-device-desktop" onclick="arSelectIcon('ti-device-desktop',this)"><i class="ti ti-device-desktop"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-car" onclick="arSelectIcon('ti-car',this)"><i class="ti ti-car"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-leaf" onclick="arSelectIcon('ti-leaf',this)"><i class="ti ti-leaf"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-shirt" onclick="arSelectIcon('ti-shirt',this)"><i class="ti ti-shirt"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-layout-bottombar" onclick="arSelectIcon('ti-layout-bottombar',this)"><i class="ti ti-layout-bottombar"></i></button>
+      </div>
+    </div>
+    <div class="at-error" id="ar-error"></div>
+    <button class="at-submit" style="background:var(--grape)" onclick="arSubmit()">Add Room</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: ADD CUSTOM PROJECT ══ -->
+<div id="s-add-project" class="screen">
+  
+  <div class="screen-wm">NEW <span>PROJECT</span></div>
+  <div class="screen-stripe st-purple"></div>
+  <div class="at-wrap">
+    <div class="at-field">
+      <div class="at-label">Project name</div>
+      <input class="at-input" id="ap-name" placeholder="e.g. Backyard Makeover…" maxlength="40">
+    </div>
+    <div class="at-field">
+      <div class="at-label">Description <span style="color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></div>
+      <textarea class="at-input at-textarea" id="ap-desc" placeholder="What's the goal for this project?…" maxlength="200" rows="3"></textarea>
+    </div>
+    <div class="at-field">
+      <div class="at-label">Icon</div>
+      <div class="ap-icon-grid" id="ap-icon-grid">
+        <button class="ap-icon-btn selected" data-icon="ti-home" onclick="apSelectIcon('ti-home',this)"><i class="ti ti-home"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-leaf" onclick="apSelectIcon('ti-leaf',this)"><i class="ti ti-leaf"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-sofa" onclick="apSelectIcon('ti-sofa',this)"><i class="ti ti-sofa"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-droplet" onclick="apSelectIcon('ti-droplet',this)"><i class="ti ti-droplet"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-moon" onclick="apSelectIcon('ti-moon',this)"><i class="ti ti-moon"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-tool" onclick="apSelectIcon('ti-tool',this)"><i class="ti ti-tool"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-brush" onclick="apSelectIcon('ti-brush',this)"><i class="ti ti-brush"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-bulb" onclick="apSelectIcon('ti-bulb',this)"><i class="ti ti-bulb"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-sofa" onclick="apSelectIcon('ti-sofa',this)"><i class="ti ti-sofa"></i></button>
+        <button class="ap-icon-btn" data-icon="ti-door" onclick="apSelectIcon('ti-door',this)"><i class="ti ti-door"></i></button>
+      </div>
+    </div>
+    <div class="at-error" id="ap-error"></div>
+    <button class="at-submit" style="background:var(--magenta)" onclick="apSubmit()">Create Project</button>
+  </div>
+</div>
+
+<script>
+/* ═══ CONSTANTS ═══ */
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const ROOM_COLORS = {
+  Kitchen:'#F472B6',Bathroom:'#60A5FA','Living Room':'#A78BFA',
+  Bedroom:'#FBBF24',Garage:'#94A3B8',Outdoor:'#6EE7B7',Laundry:'#67E8F9',General:'#A1A1AA'
+};
+const AV_COLORS = ['#F66942','#A42095','#CA3973','#FEA545','#773CA6','#60A5FA','#6EE7B7','#F472B6'];
+const BAR_COLORS = ['#F66942','#A42095','#CA3973','#FEA545','#773CA6','#60A5FA'];
+
+const today = new Date();
+const todayDow = today.getDay() === 0 ? 6 : today.getDay() - 1;
+
+function getWeekDates() {
+  const dates = [], mon = new Date(today);
+  mon.setDate(today.getDate() - todayDow);
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(mon); d.setDate(mon.getDate() + i); dates.push(d);
+  }
+  return dates;
+}
+const weekDates = getWeekDates();
+
+function weekKey() {
+  const d = new Date(today);
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate() + 4 - (d.getDay() || 7));
+  const y = d.getFullYear();
+  const w = Math.ceil((((d - new Date(y,0,1)) / 86400000) + 1) / 7);
+  return `${y}-W${String(w).padStart(2,'0')}`;
+}
+
+/* ═══ STATE ═══ */
+let playerName = '', playerId = '', householdCode = '';
+let activeDayIdx = 0, nextId = 30, toastTimer = null;
+let activeProjectId = null, activeTierId = null;
+
+// projects: array of { id, name, icon, rooms:['Kitchen',...] or custom, tiers:{ good:[], better:[], best:[] } }
+// Each tier task: { id, title, done }
+let projects = [];
+let nextProjId = 1, nextProjTaskId = 1;
+let tasks = {
+  0:[{id:1,title:'Mop kitchen floor',room:'Kitchen',pts:3,done:false,doneBy:null,doneByName:null},
+     {id:2,title:'Wipe down counters',room:'Kitchen',pts:1,done:false,doneBy:null,doneByName:null},
+     {id:3,title:'Take out trash',room:'Outdoor',pts:1,done:false,doneBy:null,doneByName:null}],
+  1:[{id:4,title:'Clean toilet and sink',room:'Bathroom',pts:3,done:false,doneBy:null,doneByName:null},
+     {id:5,title:'Wipe bathroom mirror',room:'Bathroom',pts:2,done:false,doneBy:null,doneByName:null},
+     {id:6,title:'Vacuum living room',room:'Living Room',pts:2,done:false,doneBy:null,doneByName:null}],
+  2:[{id:7,title:'Laundry — wash and dry',room:'Laundry',pts:1,done:false,doneBy:null,doneByName:null}],
+  3:[{id:8,title:'Change bed sheets',room:'Bedroom',pts:3,done:false,doneBy:null,doneByName:null},
+     {id:9,title:'Dust bedroom shelves',room:'Bedroom',pts:2,done:false,doneBy:null,doneByName:null}],
+  4:[{id:10,title:'Wipe stovetop',room:'Kitchen',pts:1,done:false,doneBy:null,doneByName:null},
+     {id:11,title:'Clean microwave',room:'Kitchen',pts:2,done:false,doneBy:null,doneByName:null}],
+  5:[{id:12,title:'Sweep garage',room:'Garage',pts:2,done:false,doneBy:null,doneByName:null},
+     {id:13,title:'Mow lawn',room:'Outdoor',pts:3,done:false,doneBy:null,doneByName:null}],
+  6:[],
+};
+
+document.getElementById('home-date').textContent =
+  today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
+
+/* ═══ HELPERS ═══ */
+function avColor(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) & 0xFFFFFF;
+  return AV_COLORS[Math.abs(h) % AV_COLORS.length];
+}
+function avInitials(name) {
+  return name.trim().split(/\s+/).map(w => w[0]).join('').toUpperCase().slice(0, 2);
+}
+function avHTML(name, size = 40) {
+  const c = avColor(name), i = avInitials(name);
+  return `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${c};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:${Math.round(size*0.38)}px;color:#fff;flex-shrink:0">${i}</div>`;
+}
+function myPts() {
+  return Object.values(tasks).flat()
+    .filter(t => t.doneBy === playerId)
+    .reduce((sum, t) => sum + (t.pts || 1), 0);
+}
+
+/* ═══ FIREBASE STORAGE ═══ */
+const FB_URL = 'https://domestic-blitz-default-rtdb.firebaseio.com';
+
+function fbKey(key) {
+  // Firebase keys can't contain . # $ [ ]
+  return key.replace(/[.#$[\]]/g, '_').replace(/:/g, '--');
+}
+
+async function storageSave(key, value) {
+  try {
+    const res = await fetch(`${FB_URL}/${fbKey(key)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(value)
+    });
+    return res.ok;
+  } catch(e) { console.warn('storageSave failed', e); return false; }
+}
+
+async function storageLoad(key) {
+  try {
+    const res = await fetch(`${FB_URL}/${fbKey(key)}.json`);
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data; // Firebase returns null if not found
+  } catch(e) { return null; }
+}
+
+async function storageList(prefix) {
+  // Firebase doesn't support prefix listing natively without indexing
+  // We store an index of keys manually under a special path
+  const indexKey = `_index--${fbKey(prefix)}`;
+  const index = await storageLoad(indexKey);
+  return Array.isArray(index) ? index : [];
+}
+
+async function storageListAdd(prefix, key) {
+  const indexKey = `_index--${fbKey(prefix)}`;
+  const existing = await storageLoad(indexKey) || [];
+  if (!existing.includes(key)) {
+    existing.push(key);
+    await storageSave(indexKey, existing);
+  }
+}
+
+async function syncTasks() {
+  const key = `hw--tasks--${householdCode}--${weekKey()}`;
+  await storageSave(key, tasks);
+}
+async function loadSharedTasks() {
+  const key = `hw--tasks--${householdCode}--${weekKey()}`;
+  return await storageLoad(key);
+}
+async function saveScore() {
+  const key = `hw--score--${householdCode}--${weekKey()}--${playerId}`;
+  const scorePrefix = `hw--score--${householdCode}--${weekKey()}--`;
+  await storageSave(key, { name: playerName, id: playerId, pts: myPts() });
+  await storageListAdd(scorePrefix, key);
+}
+async function loadAllScores() {
+  const prefix = `hw--score--${householdCode}--${weekKey()}--`;
+  const keys = await storageList(prefix);
+  const scores = [];
+  for (const k of keys) {
+    const v = await storageLoad(k);
+    if (v) scores.push(v);
+  }
+  return scores;
+}
+async function saveHousehold(hh) {
+  await storageSave(`hw--hh--${householdCode}`, hh);
+}
+async function loadHousehold() {
+  return await storageLoad(`hw--hh--${householdCode}`);
+}
+
+async function saveProjects() {
+  await storageSave(`hw--projects--${householdCode}`, projects);
+}
+async function loadProjects() {
+  const p = await storageLoad(`hw--projects--${householdCode}`);
+  if (p && Array.isArray(p) && p.length) projects = p;
+}
+
+
+/* ═══ ONBOARDING ═══ */
+function nameNext() {
+  const n = document.getElementById('name-inp').value.trim();
+  if (!n) { document.getElementById('name-err').textContent = 'Please enter your name.'; return; }
+  playerName = n;
+  playerId = n.toLowerCase().replace(/\s+/g, '') + '-' + Math.random().toString(36).slice(2, 7);
+  document.getElementById('ob-greeting').textContent = `Welcome to the Blitz, ${n}!`;
+  goTo('household');
+}
+
+async function createHousehold() {
+  const btn = document.getElementById('create-btn');
+  btn.innerHTML = '<span class="spinner"></span>Creating…';
+  btn.disabled = true;
+  householdCode = Math.random().toString(36).slice(2, 8).toUpperCase();
+  const hh = { code: householdCode, members: [{ id: playerId, name: playerName }], created: Date.now() };
+  await saveHousehold(hh);
+  btn.innerHTML = 'Create Household'; btn.disabled = false;
+  // Go to setup quiz before revealing code
+  qzStart();
+}
+
+async function joinHousehold() {
+  const code = document.getElementById('code-inp').value.trim().toUpperCase();
+  const errEl = document.getElementById('join-err');
+  if (code.length < 4) { errEl.textContent = 'Please enter a valid code.'; return; }
+  const btn = document.getElementById('join-btn');
+  btn.innerHTML = '<span class="spinner"></span>Joining…'; btn.disabled = true;
+  errEl.textContent = '';
+  householdCode = code;
+  let hh = await loadHousehold();
+  if (!hh) {
+    // Household doesn't exist — create it with this code
+    hh = { code, members: [], created: Date.now() };
+  }
+  if (!hh.members.find(m => m.id === playerId)) {
+    hh.members.push({ id: playerId, name: playerName });
+  }
+  await saveHousehold(hh);
+  // Load shared tasks if they exist
+  const shared = await loadSharedTasks();
+  if (shared) tasks = shared;
+  await loadProjects();
+  await syncTasks();
+  await saveScore();
+  btn.innerHTML = 'Join Household'; btn.disabled = false;
+  goTo('home');
+}
+
+/* ═══ NAVIGATION ═══ */
+const SCREEN_MAP = {
+  name:'s-name', household:'s-household', setup:'s-setup', created:'s-created',
+  home:'s-home', leaderboard:'s-leaderboard', weekly:'s-weekly',
+  'add-task':'s-add-task', day:'s-day',
+  projects:'s-projects', 'project-room':'s-project-room',
+  'project-tier':'s-project-tier', 'add-proj-task':'s-add-proj-task',
+  'add-project':'s-add-project', 'add-room':'s-add-room',
+  profile:'s-profile', history:'s-history'
+};
+
+/* ═══ ADD TASK SCREEN ═══ */
+let atDayIdx = null, atRoom = 'General', atPts = 1;
+
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(SCREEN_MAP[screen]).classList.add('active');
+  updateGlobalNav(screen);
+  if (screen === 'home')          renderHome();
+  if (screen === 'weekly')        renderWeekly();
+  if (screen === 'day')           renderDay();
+  if (screen === 'leaderboard')   renderLeaderboard();
+  if (screen === 'projects')      renderProjects();
+  if (screen === 'project-room')  renderProjectRoom();
+  if (screen === 'project-tier')  renderProjectTier();
+  if (screen === 'profile')       setTimeout(renderProfile, 0);
+  if (screen === 'history')       setTimeout(renderHistory, 0);
+  // Defer form inits so DOM is fully active before we touch elements
+  if (screen === 'add-task')      setTimeout(initAddTask, 0);
+  if (screen === 'add-proj-task') setTimeout(initAddProjTask, 0);
+  if (screen === 'add-project')   setTimeout(initAddProject, 0);
+  if (screen === 'add-room')      setTimeout(initAddRoom, 0);
+}
+
+function initAddTask() {
+  atDayIdx = todayDow;
+  atRoom = 'General';
+  atPts = 1;
+  document.getElementById('at-title').value = '';
+  document.getElementById('at-error').textContent = '';
+  document.querySelectorAll('#s-add-task .at-day-btn').forEach(b => {
+    b.classList.toggle('selected', parseInt(b.dataset.idx) === atDayIdx);
+  });
+  document.querySelectorAll('#s-add-task .at-room-btn').forEach(b => {
+    b.classList.toggle('selected', b.textContent === atRoom);
+  });
+  document.querySelectorAll('#s-add-task .at-pt-btn').forEach(b => {
+    b.classList.toggle('selected', parseInt(b.dataset.pts) === atPts);
+  });
+}
+
+function atSelectDay(idx, el) {
+  atDayIdx = idx;
+  document.querySelectorAll('#s-add-task .at-day-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function atSelectRoom(room, el) {
+  atRoom = room;
+  document.querySelectorAll('#s-add-task .at-room-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function atSelectPts(pts, el) {
+  atPts = pts;
+  document.querySelectorAll('#s-add-task .at-pt-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+async function atSubmit() {
+  const title = document.getElementById('at-title').value.trim();
+  const errEl = document.getElementById('at-error');
+  if (!title) { errEl.textContent = 'Please enter a task name.'; return; }
+  if (atDayIdx === null) { errEl.textContent = 'Please choose a day.'; return; }
+  errEl.textContent = '';
+  if (!tasks[atDayIdx]) tasks[atDayIdx] = [];
+  tasks[atDayIdx].push({ id: nextId++, title, room: atRoom, pts: atPts, done: false, doneBy: null, doneByName: null });
+  await syncTasks();
+  goTo('weekly');
+}
+
+/* ═══ HOME ═══ */
+function renderHome() {
+  const all = Object.values(tasks).flat();
+  const total = all.length, done = all.filter(t => t.done).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('h-tasks-fill').style.width = pct + '%';
+  document.getElementById('h-tasks-lbl').textContent = total ? `${done} of ${total} done` : 'No tasks yet';
+  const pts = myPts();
+  document.getElementById('home-av').innerHTML = avHTML(playerName || 'You', 38);
+  document.getElementById('home-pname').textContent = playerName || 'Player';
+  document.getElementById('home-psub').textContent = `Household: ${householdCode || '—'}`;
+  document.getElementById('home-ppts').textContent = pts + ' pts';
+}
+
+/* ═══ LEADERBOARD ═══ */
+async function renderLeaderboard() {
+  document.getElementById('lb-week').textContent =
+    `Week of ${weekDates[0].toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${weekDates[6].toLocaleDateString('en-US',{month:'short',day:'numeric'})}`;
+  document.getElementById('lb-list').innerHTML = '<div class="lb-loading"><span class="spinner"></span>Loading…</div>';
+  document.getElementById('lb-bars').innerHTML = '';
+
+  const scores = await loadAllScores();
+  // Upsert self
+  const meIdx = scores.findIndex(s => s.id === playerId);
+  const mePts = myPts();
+  if (meIdx < 0) scores.push({ id: playerId, name: playerName, pts: mePts });
+  else scores[meIdx].pts = mePts;
+
+  scores.sort((a, b) => b.pts - a.pts);
+  const maxPts = Math.max(...scores.map(s => s.pts), 1);
+  const rankCls = i => i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+
+  document.getElementById('lb-list').innerHTML = scores.length === 0
+    ? '<div class="lb-loading">No scores yet — start checking off tasks!</div>'
+    : scores.map((s, i) => `
+      <div class="lb-row${s.id === playerId ? ' lb-me' : ''}">
+        <div class="lb-rank ${rankCls(i)}">${i + 1}</div>
+        <div class="lb-av">${avHTML(s.name, 38)}</div>
+        <div class="lb-info">
+          <div class="lb-name">${s.name}${s.id === playerId ? '<span class="lb-you-badge">YOU</span>' : ''}</div>
+          <div class="lb-sub">${s.pts} pt${s.pts !== 1 ? 's' : ''} earned this week</div>
+        </div>
+        <div class="lb-score">
+          <div class="lb-pts-num">${s.pts}</div>
+          <div class="lb-pts-lbl">pts</div>
+        </div>
+      </div>`).join('');
+
+  document.getElementById('lb-bars').innerHTML = scores.map((s, i) => `
+    <div class="lb-bar-row">
+      <div class="lb-bar-name">${s.name}</div>
+      <div class="lb-bar-track"><div class="lb-bar-fill" style="width:${Math.round((s.pts/maxPts)*100)}%;background:${BAR_COLORS[i%BAR_COLORS.length]}"></div></div>
+      <div class="lb-bar-num">${s.pts}</div>
+    </div>`).join('');
+}
+
+/* ═══ WEEKLY ═══ */
+function renderWeekly() {
+  const all = Object.values(tasks).flat();
+  const total = all.length, done = all.filter(t => t.done).length;
+  document.getElementById('week-sum').textContent = `${done} of ${total} tasks · ${myPts()} pts this week`;
+
+  document.getElementById('days-list').innerHTML = DAYS.map((day, i) => {
+    const dt = tasks[i] || [];
+    const t = dt.length, d = dt.filter(x => x.done).length, p = t - d;
+    const isToday = i === todayDow, allDone = t > 0 && d === t, isEmpty = t === 0;
+    let sTxt, sCls;
+    if (isEmpty)       { sTxt = 'No tasks';                         sCls = 's-empty'; }
+    else if (allDone)  { sTxt = 'All done';                         sCls = 's-done';  }
+    else if (d === 0)  { sTxt = `${p} task${p>1?'s':''} to do`;    sCls = '';        }
+    else               { sTxt = `${d} of ${t} done`;               sCls = '';        }
+    let iCls = '', iName = 'ti-chevron-right';
+    if (allDone)     { iCls = 'done';  iName = 'ti-circle-check-filled'; }
+    else if (isToday){ iCls = 'today'; iName = 'ti-circle-dot'; }
+    let rCls = 'day-row';
+    if (isToday) rCls += ' today';
+    if (allDone) rCls += ' alldone';
+    return `<div class="${rCls}" onclick="openDay(${i})">
+      <div class="day-row-left">
+        <div class="day-row-name">${day}</div>
+        <div class="day-row-status ${sCls}">${sTxt}</div>
+      </div>
+      <div class="day-icon ${iCls}"><i class="ti ${iName}"></i></div>
+    </div>`;
+  }).join('');
+}
+
+/* ═══ DAY DETAIL ═══ */
+function openDay(idx) { activeDayIdx = idx; goTo('day'); }
+
+function renderDay() {
+  const idx = activeDayIdx, isToday = idx === todayDow;
+  const dt = tasks[idx] || [];
+  const total = dt.length, done = dt.filter(t => t.done).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('d-title').textContent = isToday ? `${DAYS[idx]} — Today` : DAYS[idx];
+  document.getElementById('d-date').textContent = weekDates[idx].toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('d-done').textContent = done;
+  document.getElementById('d-of').textContent = `of ${total} done`;
+  document.getElementById('d-fill').style.width = pct + '%';
+  document.getElementById('d-fill').className = 'dp-fill' + (pct === 100 && total > 0 ? ' cp' : '');
+  const msgs = ['Get started','In progress','Halfway','Almost done','All done'];
+  document.getElementById('d-msg').textContent = total === 0 ? 'Add your first task' : msgs[Math.min(Math.floor(pct/26),4)];
+
+  const pending = dt.filter(t => !t.done);
+  const doneList = dt.filter(t => t.done);
+  let html = '';
+  if (total === 0) {
+    html = '<div class="empty-day">Nothing scheduled yet.<br>Add a task below.</div>';
+  } else {
+    if (pending.length) html += `<div class="task-sec"><div class="task-sec-lbl">To do</div><div class="task-items">${pending.map(taskHTML).join('')}</div></div>`;
+    if (doneList.length) html += `<div class="task-sec"><div class="task-sec-lbl">Completed</div><div class="task-items">${doneList.map(taskHTML).join('')}</div></div>`;
+  }
+  document.getElementById('d-content').innerHTML = html;
+}
+
+function taskHTML(t) {
+  const color = ROOM_COLORS[t.room] || '#A1A1AA';
+  const isMine = t.doneBy === playerId;
+  const doneByTag = t.done && !isMine && t.doneByName
+    ? `<span class="done-by">done by ${t.doneByName}</span>` : '';
+  const pts = t.pts || 1;
+  const ptColor = pts === 3 ? 'var(--tomato)' : pts === 2 ? 'var(--sandy)' : 'var(--muted)';
+  const ptsBadge = `<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;color:${ptColor};font-weight:700;margin-left:auto;flex-shrink:0;padding-left:8px">${pts}pt${pts>1?'s':''}</span>`;
+  return `<div class="task-item${t.done?' done':''}" style="--ic:${color}" onclick="toggleTask(${t.id})">
+    <div class="ti-cb${t.done?' ck':''}"><i class="ti ti-check"></i></div>
+    <div class="ti-body">
+      <div class="ti-title">${t.title}</div>
+      <div class="ti-sub">
+        <span class="room-tag" style="background:${color}1A;color:${color}">${t.room}</span>
+        ${doneByTag}
+      </div>
+    </div>
+    ${ptsBadge}
+    <button class="ti-del" onclick="event.stopPropagation();delTask(${t.id})"><i class="ti ti-x"></i></button>
+  </div>`;
+}
+
+async function toggleTask(id) {
+  for (const k of Object.keys(tasks)) {
+    const t = tasks[k].find(x => x.id === id);
+    if (t) {
+      if (!t.done) {
+        t.done = true; t.doneBy = playerId; t.doneByName = playerName;
+        const earned = t.pts || 1;
+        showToast(`+${earned} pt${earned > 1 ? 's' : ''}! ${earned === 3 ? 'Big task crushed! 💪' : earned === 2 ? 'Nice work!' : 'Keep going!'}`);
+      } else if (t.doneBy === playerId) {
+        t.done = false; t.doneBy = null; t.doneByName = null;
+      }
+      break;
+    }
+  }
+  await syncTasks();
+  await saveScore();
+  renderDay();
+  renderHome();
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+async function delTask(id) {
+  tasks[activeDayIdx] = tasks[activeDayIdx].filter(t => t.id !== id);
+  await syncTasks();
+  renderDay(); renderHome();
+}
+
+async function addTask() {
+  const inp = document.getElementById('add-inp');
+  const val = inp.value.trim(); if (!val) return;
+  if (!tasks[activeDayIdx]) tasks[activeDayIdx] = [];
+  tasks[activeDayIdx].push({ id: nextId++, title: val, room: 'General', pts: 1, done: false, doneBy: null, doneByName: null });
+  inp.value = '';
+  await syncTasks();
+  renderDay(); renderHome();
+}
+
+function aiSuggest() {
+  window.sendPrompt && window.sendPrompt(`Suggest 3–5 household chores for ${DAYS[activeDayIdx]}. Keep them realistic and concise.`);
+}
+
+/* ═══ PROJECTS ═══ */
+
+const SVG_ICONS = {
+  'ti-home':           `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l-2 0l9-9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg>`,
+  'ti-moon':           `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1-8.313-12.454z"/></svg>`,
+  'ti-droplet':        `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c0 0-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11z"/></svg>`,
+  'ti-sofa':           `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v-1a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1"/><path d="M4 10a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2"/><line x1="4" y1="17" x2="4" y2="19"/><line x1="20" y1="17" x2="20" y2="19"/><path d="M12 10v7"/><path d="M4 14h16"/></svg>`,
+  'ti-chef-hat':       `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4a4 4 0 0 1 2 7.416V19a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-4.584A4 4 0 0 1 8 7a4 4 0 0 1 4-4z"/><line x1="9" y1="20" x2="9" y2="15"/><line x1="12" y1="20" x2="12" y2="15"/><line x1="15" y1="20" x2="15" y2="15"/></svg>`,
+  'ti-device-desktop': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><line x1="9" y1="21" x2="15" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+  'ti-car':            `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0H9"/><path d="M3 11h16"/></svg>`,
+  'ti-leaf':           `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21c.5-4.5 2.5-8 7-10"/><path d="M9 18c6.218 0 10.5-3.288 11-12v-2h-4.014c-9 0-11.986 4-12 9c0 1 0 3 2 5h3z"/></svg>`,
+  'ti-shirt':          `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l6 2l-2 3h-3v11h-8v-11h-3l-2-3l6-2a3 3 0 0 0 6 0z"/></svg>`,
+  'ti-layout-bottombar':`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="4" y1="15" x2="20" y2="15"/></svg>`,
+  'ti-tool':           `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h3v-3l-3.5-3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1-3 3l-6-6a6 6 0 0 1-8-8l3.5 3.5"/></svg>`,
+  'ti-brush':          `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21v-4a4 4 0 1 1 4 4h-4"/><path d="M21 3a16 16 0 0 0-12.5 10.5"/></svg>`,
+  'ti-bulb':           `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h1m8-9v1m8 8h1m-15.4-6.4l.7.7m12.1-.7l-.7.7"/><path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0-1 3a2 2 0 0 1-4 0a3.5 3.5 0 0 0-1-3"/><line x1="9.7" y1="17" x2="14.3" y2="17"/></svg>`,
+  'ti-door':           `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12v.01"/><path d="M3 21h18"/><path d="M6 21v-16a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg>`,
+  'ti-door-enter':     `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12v.01"/><path d="M3 21h18"/><path d="M6 21v-16a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M18 9l3 3l-3 3"/><path d="M21 12h-9"/></svg>`,
+};
+function projIcon(name, size=22) {
+  const s = SVG_ICONS[name] || SVG_ICONS['ti-home'];
+  return s.replace(/width="22" height="22"/, `width="${size}" height="${size}"`);
+}
+
+const ROOM_ICONS = {
+  'Kitchen':'ti-chef-hat', 'Living Room':'ti-sofa', 'Bathroom':'ti-droplet',
+  'Bedroom(s)':'ti-moon', 'Office':'ti-device-desktop', 'Garage':'ti-car',
+  'Basement':'ti-layout-bottombar', 'Outdoor / Yard':'ti-leaf', 'Laundry Room':'ti-shirt',
+};
+const TIER_META = {
+  good:   { label:'Good',   badge:'badge-good',   color:'#6EE7B7', desc:'The essentials — functional, clean, and ready to use.' },
+  better: { label:'Better', badge:'badge-better',  color:'var(--sandy)', desc:'Elevated touches that make the room noticeably nicer.' },
+  best:   { label:'Best',   badge:'badge-best',    color:'var(--tele)', desc:'Your dream version — no compromises.' },
+};
+
+function initProjects(rooms) {
+  // Called after onboarding — build one project per room
+  projects = rooms.map(r => ({
+    id: nextProjId++,
+    name: r,
+    icon: ROOM_ICONS[r] || 'ti-home',
+    custom: false,
+    tiers: { good:[], better:[], best:[] }
+  }));
+  saveProjects();
+}
+
+
+function projTotalTasks(proj) {
+  return Object.values(proj.tiers).flat().length;
+}
+function projDoneTasks(proj) {
+  return Object.values(proj.tiers).flat().filter(t=>t.done).length;
+}
+function tierDone(proj, tier) {
+  return proj.tiers[tier].filter(t=>t.done).length;
+}
+
+function renderProjects() {
+  const el = document.getElementById('proj-room-list');
+  document.getElementById('proj-sub').textContent = `${projects.length} room${projects.length!==1?'s':''} · Your dream home tracker`;
+
+  if (!projects.length) {
+    el.innerHTML = '<div class="pt-empty">No projects yet. Add a custom project below.</div>';
+    return;
+  }
+
+  el.innerHTML = projects.map(p => {
+    const total = projTotalTasks(p);
+    const done  = projDoneTasks(p);
+    const pct   = total ? Math.round((done/total)*100) : 0;
+    const color = ROOM_COLORS[p.name] || '#A78BFA';
+    const statusParts = ['good','better','best'].map(t => {
+      const n = p.tiers[t].length;
+      return n ? `${tierDone(p,t)}/${n} ${TIER_META[t].label}` : null;
+    }).filter(Boolean);
+    const status = statusParts.length ? statusParts.join(' · ') : 'No tasks yet — tap to get started';
+    return `<div class="proj-room-card" onclick="openProject(${p.id})" style="--rc:${color}">
+      <div style="position:absolute;top:10px;right:10px;display:flex;gap:4px;opacity:0;transition:opacity .15s" class="proj-card-actions">
+        <button class="proj-action-btn edit-btn" onclick="event.stopPropagation();editProject(${p.id})" title="Edit">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="proj-action-btn del-btn" onclick="event.stopPropagation();deleteProject(${p.id})" title="Delete">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        </button>
+      </div>
+      <div style="width:42px;height:42px;border-radius:12px;background:${color}1A;color:${color};display:flex;align-items:center;justify-content:center;margin-bottom:10px;flex-shrink:0">
+        ${projIcon(p.icon, 20)}
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.05em;line-height:1.2;margin-bottom:4px;word-break:break-word">${p.name}</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:${total > 0 ? '8px' : '0'}">${status}</div>
+      ${total > 0 ? `<div style="width:100%;height:3px;background:rgba(26,10,46,.08);border-radius:2px;overflow:hidden;margin-top:auto;padding-top:4px"><div style="height:3px;border-radius:2px;background:${color};width:${pct}%;transition:width .4s ease"></div></div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function openProject(id) {
+  activeProjectId = id;
+  goTo('project-room');
+}
+
+function renderProjectRoom() {
+  const proj = projects.find(p=>p.id===activeProjectId);
+  if (!proj) return;
+  const color = ROOM_COLORS[proj.name] || '#A78BFA';
+
+  document.getElementById('pr-icon').innerHTML = projIcon(proj.icon);
+  document.getElementById('pr-icon').style.cssText = `width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;background:${color}1A;color:${color}`;
+  document.getElementById('pr-title').textContent  = proj.name;
+  const subtitle = proj.desc
+    ? `<div class="pr-subtitle">${proj.desc}</div>`
+    : `<div class="pr-subtitle">Dream Home Tracker</div>`;
+  document.getElementById('pr-title').insertAdjacentHTML('afterend', '');
+  // Set subtitle separately
+  const subEl = document.querySelector('#s-project-room .pr-subtitle');
+  if (subEl) subEl.textContent = proj.desc || 'Dream Home Tracker';
+
+  document.getElementById('pr-tiers').innerHTML = ['good','better','best'].map(tier => {
+    const meta = TIER_META[tier];
+    const tasks = proj.tiers[tier];
+    const done  = tasks.filter(t=>t.done).length;
+    const total = tasks.length;
+    const pct   = total ? Math.round((done/total)*100) : 0;
+    return `<div class="pr-tier-card" style="background:var(--card)">
+      <div class="pr-tier-header" onclick="openTier(${proj.id},'${tier}')">
+        <span class="pr-tier-badge ${meta.badge}">${meta.label}</span>
+        <div class="pr-tier-info">
+          <div class="pr-tier-title">${meta.desc.split('—')[0].trim()}</div>
+          <div class="pr-tier-count">${total === 0 ? 'No tasks yet' : `${done} of ${total} done`}</div>
+          ${total > 0 ? `<div class="pr-tier-prog-mini"><div class="pr-tier-prog-fill" style="width:${pct}%;background:${meta.color}"></div></div>` : ''}
+        </div>
+        <div class="pr-tier-chevron"><i class="ti ti-chevron-right"></i></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openTier(projId, tier) {
+  activeProjectId = projId;
+  activeTierId = tier;
+  goTo('project-tier');
+}
+
+function renderProjectTier() {
+  const proj = projects.find(p=>p.id===activeProjectId);
+  if (!proj) return;
+  const meta  = TIER_META[activeTierId];
+  const tasks = proj.tiers[activeTierId];
+  const done  = tasks.filter(t=>t.done).length;
+  const total = tasks.length;
+  const pct   = total ? Math.round((done/total)*100) : 0;
+
+  document.getElementById('pt-back-label').textContent = proj.name;
+  document.getElementById('pt-tier-badge').innerHTML   = `<span class="pr-tier-badge ${meta.badge}" style="font-size:20px">${meta.label}</span>`;
+  document.getElementById('pt-room-name').textContent  = proj.name;
+  document.getElementById('pt-tier-desc').textContent  = meta.desc;
+  document.getElementById('pt-prog-fill').style.width  = pct + '%';
+  document.getElementById('pt-prog-fill').style.background = meta.color;
+  document.getElementById('pt-prog-label').textContent = total === 0 ? 'Add your first task below' : `${done} of ${total} done`;
+  document.getElementById('pt-task-inp').value = '';
+
+  const listEl = document.getElementById('pt-task-list');
+  if (!tasks.length) {
+    listEl.innerHTML = `<div class="pt-empty">Nothing here yet.<br>Add your first task below.</div>`;
+    return;
+  }
+  const pending = tasks.filter(t=>!t.done);
+  const doneList = tasks.filter(t=>t.done);
+  listEl.innerHTML = `<div class="pt-task-list">
+    ${[...pending,...doneList].map(t => `
+      <div class="pt-task${t.done?' done':''}" onclick="ptToggle(${t.id})">
+        <div class="pt-cb${t.done?' ck':''}"><i class="ti ti-check"></i></div>
+        <div class="pt-task-title">${t.title}</div>
+        <div class="pt-task-actions">
+          <button class="pt-action-btn edit" onclick="event.stopPropagation();editPtTask(${t.id})" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+          <button class="pt-action-btn del" onclick="event.stopPropagation();ptDelete(${t.id})" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+        </div>
+      </div>`).join('')}
+  </div>`;
+}
+
+async function ptToggle(taskId) {
+  const proj = projects.find(p=>p.id===activeProjectId);
+  if (!proj) return;
+  const t = proj.tiers[activeTierId].find(x=>x.id===taskId);
+  if (t) t.done = !t.done;
+  await saveProjects();
+  renderProjectTier();
+  renderProjectRoom();
+}
+
+async function ptDelete(taskId) {
+  const proj = projects.find(p=>p.id===activeProjectId);
+  if (!proj) return;
+  proj.tiers[activeTierId] = proj.tiers[activeTierId].filter(t=>t.id!==taskId);
+  await saveProjects();
+  renderProjectTier();
+}
+
+/* ═══ ADD PROJECT TASK ═══ */
+let aptPts = 1, aptAddToWeek = null, aptDayIdx = null;
+
+function initAddProjTask() {
+  aptPts = 1; aptAddToWeek = null; aptDayIdx = null;
+  const proj = projects.find(p => p.id === activeProjectId);
+  const meta = TIER_META[activeTierId];
+  document.getElementById('apt-back-label').textContent =
+    proj ? `${proj.name} · ${meta ? meta.label : ''}` : 'Back';
+  document.getElementById('apt-title').value = '';
+  document.getElementById('apt-error').textContent = '';
+  document.getElementById('apt-day-field').style.display = 'none';
+  // Reset difficulty
+  document.querySelectorAll('#s-add-proj-task .at-pt-btn').forEach(b => {
+    b.classList.toggle('selected', parseInt(b.dataset.pts) === aptPts);
+  });
+  // Reset yes/no
+  document.querySelectorAll('.apt-yn-btn').forEach(b => b.classList.remove('selected'));
+  // Reset days
+  document.querySelectorAll('#apt-days .at-day-btn').forEach(b => b.classList.remove('selected'));
+}
+
+function aptSelectPts(pts, el) {
+  aptPts = pts;
+  document.querySelectorAll('#s-add-proj-task .at-pt-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function aptSelectWeek(val, el) {
+  aptAddToWeek = val;
+  document.querySelectorAll('.apt-yn-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('apt-day-field').style.display = val === 'yes' ? 'block' : 'none';
+  if (val === 'no') {
+    aptDayIdx = null;
+    document.querySelectorAll('#apt-days .at-day-btn').forEach(b => b.classList.remove('selected'));
+  }
+}
+
+function aptSelectDay(idx, el) {
+  aptDayIdx = idx;
+  document.querySelectorAll('#apt-days .at-day-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+async function aptSubmit() {
+  const title = document.getElementById('apt-title').value.trim();
+  const errEl = document.getElementById('apt-error');
+  if (!title)            { errEl.textContent = 'Please enter a task name.'; return; }
+  if (!aptAddToWeek)     { errEl.textContent = 'Please choose yes or no for the weekly schedule.'; return; }
+  if (aptAddToWeek === 'yes' && aptDayIdx === null) { errEl.textContent = 'Please choose a day.'; return; }
+  errEl.textContent = '';
+
+  // Add to project tier
+  const proj = projects.find(p => p.id === activeProjectId);
+  if (proj) {
+    proj.tiers[activeTierId].push({ id: nextProjTaskId++, title, pts: aptPts, done: false });
+    await saveProjects();
+  }
+
+  // Optionally add to weekly tasks too
+  if (aptAddToWeek === 'yes' && aptDayIdx !== null) {
+    const proj = projects.find(p => p.id === activeProjectId);
+    const room = proj ? proj.name : 'General';
+    if (!tasks[aptDayIdx]) tasks[aptDayIdx] = [];
+    tasks[aptDayIdx].push({
+      id: nextId++, title, room, pts: aptPts,
+      done: false, doneBy: null, doneByName: null
+    });
+    await syncTasks();
+  }
+
+  goTo('project-tier');
+}
+
+/* ═══ EDIT MODAL ═══ */
+let editCtx = null; // { type: 'project'|'task', id, taskId? }
+
+function openEditModal(title, currentValue, ctx) {
+  editCtx = ctx;
+  document.getElementById('edit-modal-title').textContent = title;
+  document.getElementById('edit-modal-input').value = currentValue;
+  document.getElementById('edit-modal').classList.add('open');
+  setTimeout(() => document.getElementById('edit-modal-input').select(), 80);
+}
+
+function closeEditModal() {
+  document.getElementById('edit-modal').classList.remove('open');
+  editCtx = null;
+}
+
+async function saveEdit() {
+  const val = document.getElementById('edit-modal-input').value.trim();
+  if (!val) return;
+  if (editCtx.type === 'project') {
+    const p = projects.find(x => x.id === editCtx.id);
+    if (p) p.name = val;
+    await saveProjects();
+    closeEditModal();
+    renderProjects();
+  } else if (editCtx.type === 'task') {
+    const p = projects.find(x => x.id === editCtx.id);
+    if (p) {
+      const t = p.tiers[editCtx.tier].find(x => x.id === editCtx.taskId);
+      if (t) t.title = val;
+    }
+    await saveProjects();
+    closeEditModal();
+    renderProjectTier();
+  }
+}
+
+function editProject(id) {
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  openEditModal('Edit project name', p.name, { type: 'project', id });
+}
+
+async function deleteProject(id) {
+  if (!confirm('Delete this project and all its tasks?')) return;
+  projects = projects.filter(x => x.id !== id);
+  await saveProjects();
+  renderProjects();
+}
+
+function editPtTask(taskId) {
+  const proj = projects.find(p => p.id === activeProjectId);
+  if (!proj) return;
+  const t = proj.tiers[activeTierId].find(x => x.id === taskId);
+  if (!t) return;
+  openEditModal('Edit task', t.title, { type: 'task', id: activeProjectId, tier: activeTierId, taskId });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeEditModal();
+});
+
+/* add room */
+let arIcon = 'ti-home';
+
+function initAddRoom() {
+  arIcon = 'ti-home';
+  document.getElementById('ar-name').value = '';
+  document.getElementById('ar-desc').value = '';
+  document.getElementById('ar-error').textContent = '';
+  document.querySelectorAll('#s-add-room .ap-icon-btn').forEach(b => {
+    b.innerHTML = projIcon(b.dataset.icon, 20);
+    b.classList.toggle('selected', b.dataset.icon === arIcon);
+  });
+}
+
+function arSelectIcon(icon, el) {
+  arIcon = icon;
+  el.closest('.ap-icon-grid').querySelectorAll('.ap-icon-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+async function arSubmit() {
+  const name = document.getElementById('ar-name').value.trim();
+  const desc = document.getElementById('ar-desc').value.trim();
+  const errEl = document.getElementById('ar-error');
+  if (!name) { errEl.textContent = 'Please enter a room name.'; return; }
+  projects.push({ id: nextProjId++, name, desc, icon: arIcon, custom: false, tiers: { good:[], better:[], best:[] } });
+  await saveProjects();
+  goTo('projects');
+}
+
+/* add custom project */
+let apIcon = 'ti-home';
+
+function initAddProject() {
+  apIcon = 'ti-home';
+  document.getElementById('ap-name').value = '';
+  document.getElementById('ap-desc').value = '';
+  document.getElementById('ap-error').textContent = '';
+  document.querySelectorAll('#s-add-project .ap-icon-btn').forEach(b => {
+    b.innerHTML = projIcon(b.dataset.icon, 20);
+    b.classList.toggle('selected', b.dataset.icon === apIcon);
+  });
+}
+
+function apSelectIcon(icon, el) {
+  apIcon = icon;
+  el.closest('.ap-icon-grid').querySelectorAll('.ap-icon-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+async function apSubmit() {
+  const name = document.getElementById('ap-name').value.trim();
+  const desc = document.getElementById('ap-desc').value.trim();
+  const errEl = document.getElementById('ap-error');
+  if (!name) { errEl.textContent = 'Please enter a project name.'; return; }
+  projects.push({ id: nextProjId++, name, desc, icon: apIcon, custom: true, tiers: { good:[], better:[], best:[] } });
+  await saveProjects();
+  goTo('projects');
+}
+
+
+
+/* ═══ GLOBAL NAV ═══ */
+const HOME_SCREENS = new Set(['name','household','setup','created','home']);
+const BACK_MAP = {
+  weekly:'home', day:'weekly', leaderboard:'home',
+  'add-task':'weekly', projects:'home', 'project-room':'projects',
+  'project-tier':'project-room', 'add-proj-task':'project-tier',
+  'add-project':'projects', 'add-room':'projects',
+  profile:'home', history:'home'
+};
+const BACK_LABELS = {
+  weekly:'Home', day:'Weekly Tasks', leaderboard:'Home',
+  'add-task':'Weekly Tasks', projects:'Home', 'project-room':'Projects',
+  'project-tier':null, 'add-proj-task':null,
+  'add-project':'Projects', 'add-room':'Projects',
+  profile:'Home', history:'Home'
+};
+
+// Menu items config: { label, screen, icon SVG path, color }
+const MENU_PAGES = [
+  { label:'Home',          screen:'home',        color:'var(--tomato)',  icon:'<path d="M5 12l-2 0l9-9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'},
+  { label:'Weekly Tasks',  screen:'weekly',      color:'var(--sandy)',   icon:'<rect x="4" y="5" width="16" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="4" y1="11" x2="20" y2="11"/>'},
+  { label:'Projects',      screen:'projects',    color:'var(--magenta)', icon:'<path d="M7 10h3v-3l-3.5-3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1-3 3l-6-6a6 6 0 0 1-8-8l3.5 3.5"/>'},
+  { label:'Leaderboard',   screen:'leaderboard', color:'var(--tele)',    icon:'<path d="M8 21l4 0"/><path d="M12 21l4 0"/><path d="M5 21l0 -10.5"/><path d="M19 21l0 -10.5"/><path d="M5 10.5a7 7 0 0 0 7 -7a7 7 0 0 0 7 7"/>'},
+  { label:'Profile',       screen:'profile',     color:'var(--grape)',   icon:'<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>'},
+  { label:'History',       screen:'history',     color:'var(--muted)',   icon:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'},
+];
+
+let currentScreen = 'home';
+
+function buildMenuDropdown(screen) {
+  const dd = document.getElementById('global-dropdown');
+  const mainPages = MENU_PAGES.filter(p => ['home','weekly','projects','leaderboard'].includes(p.screen) && p.screen !== screen);
+  const accountPages = MENU_PAGES.filter(p => ['profile','history'].includes(p.screen) && p.screen !== screen);
+
+  const makeItem = (p) => `
+    <button class="global-menu-item" onclick="closeMenu();goTo('${p.screen}')">
+      <div class="global-menu-icon" style="background:${p.color}18">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="${p.color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none">${p.icon}</svg>
+      </div>
+      ${p.label}
+    </button>`;
+
+  let html = '';
+  if (mainPages.length) {
+    html += `<span class="gmenu-section-label">Navigate</span>`;
+    html += mainPages.map(makeItem).join('');
+  }
+  if (accountPages.length) {
+    if (mainPages.length) html += '<div class="gmenu-divider"></div>';
+    html += `<span class="gmenu-section-label">Account</span>`;
+    html += accountPages.map(makeItem).join('');
+  }
+  dd.innerHTML = html;
+}
+
+function updateGlobalNav(screen) {
+  currentScreen = screen;
+  const nav = document.getElementById('global-nav');
+  const backBtn = document.getElementById('global-back-btn');
+  const backLabel = document.getElementById('global-back-label');
+
+  // Hide nav during onboarding (except home)
+  const isOnboard = HOME_SCREENS.has(screen) && screen !== 'home';
+  nav.classList.toggle('show', !isOnboard || screen === 'home');
+
+  // Back button
+  const showBack = !HOME_SCREENS.has(screen);
+  backBtn.classList.toggle('show', showBack);
+  if (showBack) {
+    let lbl = BACK_LABELS[screen];
+    if (!lbl) {
+      if (screen === 'project-tier' && activeProjectId != null) {
+        const p = projects.find(x => x.id === activeProjectId);
+        lbl = p ? p.name : 'Project';
+      } else {
+        lbl = 'Back';
+      }
+    }
+    backLabel.textContent = lbl;
+  }
+
+  // Rebuild dropdown for current screen
+  buildMenuDropdown(screen);
+}
+
+function globalBack() {
+  const dest = BACK_MAP[currentScreen];
+  if (dest) goTo(dest);
+}
+
+function toggleMenu(e) {
+  e.stopPropagation();
+  document.getElementById('global-dropdown').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('global-dropdown').classList.remove('open');
+}
+document.addEventListener('click', () => closeMenu());
+
+/* ═══ WEEK ARCHIVE ═══ */
+// Archive current week's tasks + scores before rolling over
+async function archiveWeek(wk) {
+  // Tasks snapshot
+  const taskSnap = {};
+  for (const [day, list] of Object.entries(tasks)) {
+    taskSnap[day] = list.map(t => ({
+      title: t.title, room: t.room, pts: t.pts || 1,
+      done: t.done, doneBy: t.doneBy, doneByName: t.doneByName
+    }));
+  }
+  await storageSave(`hw--archive--tasks--${householdCode}--${wk}`, taskSnap);
+  // Add to archive index
+  const archiveIndexKey = `hw--archive--index--${householdCode}`;
+  const archiveIndex = await storageLoad(archiveIndexKey) || [];
+  if (!archiveIndex.includes(wk)) { archiveIndex.push(wk); await storageSave(archiveIndexKey, archiveIndex); }
+
+  // Scores snapshot
+  const scorePrefix = `hw--score--${householdCode}--${wk}--`;
+  const keys = await storageList(scorePrefix);
+  const scores = [];
+  for (const k of keys) {
+    const v = await storageLoad(k);
+    if (v) scores.push(v);
+  }
+  await storageSave(`hw--archive--scores--${householdCode}--${wk}`, scores);
+}
+
+async function loadArchiveWeeks() {
+  try {
+    const index = await storageLoad(`hw--archive--index--${householdCode}`) || [];
+    return [...index].sort().reverse();
+  } catch(e) { return []; }
+}
+
+async function loadArchivedTasks(wk) {
+  return await storageLoad(`hw--archive--tasks--${householdCode}--${wk}`) || {};
+}
+async function loadArchivedScores(wk) {
+  return await storageLoad(`hw--archive--scores--${householdCode}--${wk}`) || [];
+}
+
+function wkLabel(wk) {
+  // wk = "2025-W22" → "Week of Jun 2 – Jun 8"
+  const [y, w] = wk.split('-W');
+  const jan4 = new Date(+y, 0, 4);
+  const weekStart = new Date(jan4);
+  weekStart.setDate(jan4.getDate() - jan4.getDay() + 1 + (parseInt(w) - 1) * 7);
+  const weekEnd = new Date(weekStart); weekEnd.setDate(weekStart.getDate() + 6);
+  const fmt = d => d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  return `Week of ${fmt(weekStart)} – ${fmt(weekEnd)}`;
+}
+
+/* ═══ PROFILE ═══ */
+async function renderProfile() {
+  const el = document.getElementById('profile-content');
+  el.innerHTML = '<div class="hist-loading">Loading…</div>';
+
+  // Lifetime stats from all archived weeks
+  const weeks = await loadArchiveWeeks();
+  let totalDone = 0, totalPts = 0, weeksActive = weeks.length;
+  for (const wk of weeks) {
+    const snap = await loadArchivedTasks(wk);
+    for (const list of Object.values(snap)) {
+      for (const t of list) {
+        if (t.doneBy === playerId) { totalDone++; totalPts += (t.pts || 1); }
+      }
+    }
+  }
+  // Add current week
+  totalDone += Object.values(tasks).flat().filter(t => t.doneBy === playerId).length;
+  totalPts  += myPts();
+
+  const color = avColor(playerName);
+  const initials = avInitials(playerName);
+
+  el.innerHTML = `
+    <div class="profile-hero">
+      <div class="profile-av-lg" style="background:${color}">${initials}</div>
+      <div>
+        <div class="profile-name">${playerName}</div>
+        <div class="profile-household">Household: ${householdCode}</div>
+      </div>
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat">
+        <div class="profile-stat-num" style="color:var(--tomato)">${totalPts}</div>
+        <div class="profile-stat-lbl">Total pts</div>
+      </div>
+      <div class="profile-stat">
+        <div class="profile-stat-num" style="color:var(--magenta)">${totalDone}</div>
+        <div class="profile-stat-lbl">Tasks done</div>
+      </div>
+      <div class="profile-stat">
+        <div class="profile-stat-num" style="color:var(--grape)">${weeksActive + 1}</div>
+        <div class="profile-stat-lbl">Weeks active</div>
+      </div>
+    </div>
+    <div class="profile-section">
+      <div class="profile-section-title">This week</div>
+      <div class="hist-lb-row">
+        ${avHTML(playerName, 36)}
+        <div class="hist-lb-name">${playerName}</div>
+        <div class="hist-lb-pts">${myPts()} pts</div>
+      </div>
+    </div>`;
+}
+
+/* ═══ HISTORY ═══ */
+let histTab = 'tasks';
+
+function switchHistTab(tab) {
+  histTab = tab;
+  document.getElementById('htab-tasks').classList.toggle('active', tab === 'tasks');
+  document.getElementById('htab-lb').classList.toggle('active', tab === 'lb');
+  renderHistory();
+}
+
+async function renderHistory() {
+  const el = document.getElementById('history-content');
+  el.innerHTML = '<div class="hist-loading">Loading history…</div>';
+
+  // Archive current week first so it's included
+  await archiveWeek(weekKey());
+
+  const weeks = await loadArchiveWeeks();
+
+  if (!weeks.length) {
+    el.innerHTML = '<div class="hist-empty">No history yet.<br>Check back after your first week!</div>';
+    return;
+  }
+
+  if (histTab === 'tasks') {
+    await renderHistoryTasks(el, weeks);
+  } else {
+    await renderHistoryLB(el, weeks);
+  }
+}
+
+async function renderHistoryTasks(el, weeks) {
+  let html = '';
+  const currentWk = weekKey();
+
+  for (const wk of weeks) {
+    const snap = await loadArchivedTasks(wk);
+    const allTasks = Object.values(snap).flat();
+    const done = allTasks.filter(t => t.done).length;
+    const total = allTasks.length;
+    const isCurrent = wk === currentWk;
+    const label = isCurrent ? 'This week' : wkLabel(wk);
+
+    let dayRows = '';
+    for (let d = 0; d < 7; d++) {
+      const dayList = snap[d] || [];
+      if (!dayList.length) continue;
+      dayRows += `<div class="hist-day-label">${DAYS[d]}</div>`;
+      for (const t of dayList) {
+        const incomplete = !t.done;
+        const flagIcon = incomplete
+          ? `<span class="hist-flag" title="Not completed">🚩</span>` : '';
+        const checkIcon = t.done
+          ? `<div class="hist-task-done" style="background:var(--tomato)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>`
+          : `<div class="hist-task-done" style="border:1.5px solid var(--tele)"></div>`;
+        const who = t.done && t.doneByName ? `<span class="hist-task-who">${t.doneByName}</span>` : '';
+        dayRows += `<div class="hist-task-row${incomplete?' incomplete':''}">
+          ${checkIcon}
+          <div class="hist-task-title">${t.title}</div>
+          ${who}${flagIcon}
+        </div>`;
+      }
+    }
+
+    html += `<div class="hist-week">
+      <div class="hist-week-header" onclick="toggleHistWeek(this)">
+        <div>
+          <div class="hist-week-label">${label}</div>
+          <div class="hist-week-meta">${done} of ${total} completed</div>
+        </div>
+        <div class="hist-week-toggle">›</div>
+      </div>
+      <div class="hist-week-body${isCurrent ? ' open' : ''}">${dayRows || '<div class="hist-empty" style="padding:16px">No tasks recorded.</div>'}</div>
+    </div>`;
+  }
+
+  el.innerHTML = html || '<div class="hist-empty">No task history yet.</div>';
+}
+
+async function renderHistoryLB(el, weeks) {
+  let html = '';
+  const currentWk = weekKey();
+  const rankCls = i => i===0?'gold':i===1?'silver':i===2?'bronze':'';
+
+  for (const wk of weeks) {
+    const scores = await loadArchivedScores(wk);
+    scores.sort((a, b) => b.pts - a.pts);
+    const isCurrent = wk === currentWk;
+    const label = isCurrent ? 'This week' : wkLabel(wk);
+    const topScore = scores[0];
+
+    let rows = scores.map((s, i) => `
+      <div class="hist-lb-row">
+        <div class="hist-lb-rank ${rankCls(i)}">${i+1}</div>
+        ${avHTML(s.name, 32)}
+        <div class="hist-lb-name">${s.name}${s.id===playerId?' <span style="font-size:10px;color:var(--sandy);font-weight:600">YOU</span>':''}</div>
+        <div class="hist-lb-pts">${s.pts}<span style="font-size:11px;font-weight:500;color:var(--muted)"> pts</span></div>
+      </div>`).join('');
+
+    const winner = topScore ? `👑 ${topScore.name}` : '—';
+
+    html += `<div class="hist-week">
+      <div class="hist-week-header" onclick="toggleHistWeek(this)">
+        <div>
+          <div class="hist-week-label">${label}</div>
+          <div class="hist-week-meta">${winner}</div>
+        </div>
+        <div class="hist-week-toggle">›</div>
+      </div>
+      <div class="hist-week-body${isCurrent ? ' open' : ''}">${rows || '<div class="hist-empty" style="padding:16px">No scores recorded.</div>'}</div>
+    </div>`;
+  }
+
+  el.innerHTML = html || '<div class="hist-empty">No leaderboard history yet.</div>';
+}
+
+function toggleHistWeek(headerEl) {
+  const body = headerEl.nextElementSibling;
+  const toggle = headerEl.querySelector('.hist-week-toggle');
+  const isOpen = body.classList.toggle('open');
+  toggle.style.transform = isOpen ? 'rotate(90deg)' : '';
+}
+
+/* ═══ QUIZ SECTION ═══ */
+const QUIZ_STEPS = ['size','people','pets','rooms','trash','depth'];
+let qzStep = 0;
+let qzAnswers = { size:'', people:'', pets:'', rooms:[], hasDishwasher:null, bathrooms:1, bedrooms:1, trashDay:'', depth:'' };
+
+function qzStart() {
+  qzStep = 0;
+  qzAnswers = { size:'', people:'', pets:[], rooms:[], hasDishwasher:null, bathrooms:1, bedrooms:1, trashDay:'', depth:'' };
+  goTo('setup');
+  qzRender();
+}
+
+function qzRender() {
+  const total = QUIZ_STEPS.length;
+  const pct = Math.round(((qzStep) / total) * 100);
+  document.getElementById('qz-prog').style.width = pct + '%';
+  document.getElementById('qz-prog-label').textContent = `${qzStep + 1} of ${total}`;
+  document.getElementById('qz-back-btn').style.display = 'none';
+
+  const step = QUIZ_STEPS[qzStep];
+  const el = document.getElementById('qz-content');
+
+  if (step === 'size') {
+    el.innerHTML = `
+      <div class="quiz-q">How big is your home?</div>
+      <div class="quiz-hint">This helps us figure out how many tasks to schedule each day.</div>
+      <div class="quiz-options">
+        ${['Studio / Apartment','Small house (1–2 bed)','Medium house (3–4 bed)','Large house (5+ bed)'].map(o => `
+          <button class="quiz-opt${qzAnswers.size===o?' selected':''}" onclick="qzSet('size','${o}',this)">
+            <div class="opt-check"></div>${o}
+          </button>`).join('')}
+      </div>`;
+  }
+
+  else if (step === 'people') {
+    el.innerHTML = `
+      <div class="quiz-q">How many people live here?</div>
+      <div class="quiz-hint">More people means more dishes, laundry, and mess.</div>
+      <div class="quiz-options">
+        ${['Just me','2 people','3–4 people','5 or more'].map(o => `
+          <button class="quiz-opt${qzAnswers.people===o?' selected':''}" onclick="qzSet('people','${o}',this)">
+            <div class="opt-check"></div>${o}
+          </button>`).join('')}
+      </div>`;
+  }
+
+  else if (step === 'pets') {
+    const petOpts = ['Dog(s)','Cat(s)','Other','No pets'];
+    el.innerHTML = `
+      <div class="quiz-q">Any pets?</div>
+      <div class="quiz-hint">Select all that apply — pets add extra vacuuming, mopping, and fur cleanup.</div>
+      <div class="quiz-options">
+        ${petOpts.map(o => `
+          <button class="quiz-opt${qzAnswers.pets.includes(o)?' selected':''}" onclick="qzTogglePet('${o}',this)">
+            <div class="opt-check"></div>${o}
+          </button>`).join('')}
+      </div>`;
+  }
+
+  else if (step === 'rooms') {
+    const allRooms = ['Kitchen','Living Room','Bathroom(s)','Bedroom(s)','Office','Garage','Basement','Outdoor / Yard','Laundry Room'];
+    const hasBath = qzAnswers.rooms.includes('Bathroom(s)');
+    const hasBed  = qzAnswers.rooms.includes('Bedroom(s)');
+    const hasKit  = qzAnswers.rooms.includes('Kitchen');
+    el.innerHTML = `
+      <div class="quiz-q">Which rooms do you have?</div>
+      <div class="quiz-hint">Select all that apply — we'll only create tasks for these rooms.</div>
+      <div class="quiz-grid">
+        ${allRooms.map(r => `
+          <div class="quiz-tile${qzAnswers.rooms.includes(r)?' selected':''}" onclick="qzToggleRoom('${r}')">${r}</div>`).join('')}
+      </div>
+      ${hasKit ? `
+        <div class="quiz-followup">
+          <div class="quiz-followup-label">Kitchen — do you have a dishwasher?</div>
+          <div class="quiz-followup-opts">
+            ${['Yes','No'].map(v => `<button class="quiz-pill${qzAnswers.hasDishwasher===(v==='Yes')?' selected':''}" onclick="qzAnswers.hasDishwasher=(${v==='Yes'});qzRender()">${v}</button>`).join('')}
+          </div>
+        </div>` : ''}
+      ${hasBath ? `
+        <div class="quiz-followup">
+          <div class="quiz-followup-label">How many bathrooms?</div>
+          <div class="quiz-followup-opts">
+            ${['1','2','3+'].map(v => `<button class="quiz-pill${qzAnswers.bathrooms===parseInt(v)?' selected':''}" onclick="qzAnswers.bathrooms=${v==='3+'?3:parseInt(v)};qzRender()">${v}</button>`).join('')}
+          </div>
+        </div>` : ''}
+      ${hasBed ? `
+        <div class="quiz-followup">
+          <div class="quiz-followup-label">How many bedrooms?</div>
+          <div class="quiz-followup-opts">
+            ${['1','2','3','4+'].map(v => `<button class="quiz-pill${qzAnswers.bedrooms===parseInt(v)?' selected':''}" onclick="qzAnswers.bedrooms=${v==='4+'?4:parseInt(v)};qzRender()">${v}</button>`).join('')}
+          </div>
+        </div>` : ''}`;
+  }
+
+  else if (step === 'trash') {
+    el.innerHTML = `
+      <div class="quiz-q">What day does trash get picked up?</div>
+      <div class="quiz-hint">We'll schedule "Take out trash" for the evening before.</div>
+      <div class="quiz-days-grid">
+        ${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Varies'].map(d => `
+          <button class="quiz-day-btn${qzAnswers.trashDay===d?' selected':''}" onclick="qzSet('trashDay','${d}',this)">${d.slice(0,3)}</button>`).join('')}
+      </div>`;
+  }
+
+  else if (step === 'depth') {
+    el.innerHTML = `
+      <div class="quiz-q">How thorough should the schedule be?</div>
+      <div class="quiz-hint">You can always add or remove tasks later.</div>
+      <div class="quiz-options">
+        ${[
+          ['Light','Quick daily tidying, minimal tasks'],
+          ['Balanced','Mix of daily and weekly deep cleans'],
+          ['Thorough','Full cleaning schedule, every room every week'],
+        ].map(([v,d]) => `
+          <button class="quiz-opt${qzAnswers.depth===v?' selected':''}" onclick="qzSet('depth','${v}',this)">
+            <div class="opt-check"></div>
+            <div><div style="font-weight:600">${v}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${d}</div></div>
+          </button>`).join('')}
+      </div>`;
+    document.getElementById('qz-next-btn').textContent = 'Build my schedule!';
+  }
+
+  qzUpdateNext();
+}
+
+function qzSet(field, val, el) {
+  qzAnswers[field] = val;
+  // deselect siblings
+  el.closest('.quiz-options, .quiz-days-grid') && el.closest('.quiz-options, .quiz-days-grid').querySelectorAll('.quiz-opt,.quiz-day-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  qzUpdateNext();
+}
+
+function qzTogglePet(pet) {
+  if (pet === 'No pets') {
+    qzAnswers.pets = qzAnswers.pets.includes('No pets') ? [] : ['No pets'];
+  } else {
+    const noneIdx = qzAnswers.pets.indexOf('No pets');
+    if (noneIdx >= 0) qzAnswers.pets.splice(noneIdx, 1);
+    const idx = qzAnswers.pets.indexOf(pet);
+    if (idx >= 0) qzAnswers.pets.splice(idx, 1);
+    else qzAnswers.pets.push(pet);
+  }
+  qzRender();
+}
+
+function qzToggleRoom(room) {
+  const idx = qzAnswers.rooms.indexOf(room);
+  if (idx >= 0) {
+    qzAnswers.rooms.splice(idx, 1);
+    // Reset follow-ups if room deselected
+    if (room === 'Kitchen') qzAnswers.hasDishwasher = null;
+    if (room === 'Bathroom(s)') qzAnswers.bathrooms = 1;
+    if (room === 'Bedroom(s)') qzAnswers.bedrooms = 1;
+  } else {
+    qzAnswers.rooms.push(room);
+  }
+  qzRender();
+}
+
+function qzUpdateNext() {
+  const step = QUIZ_STEPS[qzStep];
+  const btn = document.getElementById('qz-next-btn');
+  let ok = false;
+  if (step === 'size')    ok = !!qzAnswers.size;
+  if (step === 'people')  ok = !!qzAnswers.people;
+  if (step === 'pets')    ok = qzAnswers.pets.length > 0;
+  if (step === 'rooms')   ok = qzAnswers.rooms.length > 0;
+  if (step === 'trash')   ok = !!qzAnswers.trashDay;
+  if (step === 'depth')   ok = !!qzAnswers.depth;
+  btn.disabled = !ok;
+}
+
+function qzBack() {
+  if (qzStep > 0) { qzStep--; qzRender(); }
+}
+
+async function qzNext() {
+  if (qzStep < QUIZ_STEPS.length - 1) {
+    qzStep++;
+    qzRender();
+  } else {
+    // Final step — generate tasks and finish
+    tasks = generateTasks(qzAnswers);
+    initProjects(qzAnswers.rooms);
+    await syncTasks();
+    await saveScore();
+    document.getElementById('created-code').textContent = householdCode;
+    goTo('created');
+  }
+}
+
+/* ═══ TASK GENERATOR ═══ */
+function generateTasks(a) {
+  const result = {0:[],1:[],2:[],3:[],4:[],5:[],6:[]};
+  let id = 1;
+  const add = (dayIdx, title, room, pts=1) => result[dayIdx].push({ id: id++, title, room, pts, done: false, doneBy: null, doneByName: null });
+
+  const hasBath    = a.rooms.includes('Bathroom(s)');
+  const hasBed     = a.rooms.includes('Bedroom(s)');
+  const hasKit     = a.rooms.includes('Kitchen');
+  const hasLiving  = a.rooms.includes('Living Room');
+  const hasOffice  = a.rooms.includes('Office');
+  const hasGarage  = a.rooms.includes('Garage');
+  const hasBasement= a.rooms.includes('Basement');
+  const hasOutdoor = a.rooms.includes('Outdoor / Yard');
+  const hasLaundry = a.rooms.includes('Laundry Room');
+  const hasDW      = a.hasDishwasher === true;
+  const baths      = a.bathrooms || 1;
+  const beds       = a.bedrooms || 1;
+  const hasPets    = Array.isArray(a.pets) ? !a.pets.includes('No pets') && a.pets.length > 0 : a.pets !== 'No pets';
+  const people     = a.people;
+  const depth      = a.depth;
+  const isLight    = depth === 'Light';
+  const isThoro    = depth === 'Thorough';
+
+  // Trash: night before pickup
+  const trashPickupDay = { Monday:0,Tuesday:1,Wednesday:2,Thursday:3,Friday:4,Saturday:5,Sunday:6,Varies:0 };
+  const pickupIdx = trashPickupDay[a.trashDay] ?? 0;
+  const trashNightIdx = pickupIdx === 0 ? 6 : pickupIdx - 1;
+
+  // ── MONDAY: Kitchen reset ──
+  if (hasKit) {
+    add(0, 'Wipe down counters and stovetop', 'Kitchen', 1);
+    add(0, hasDW ? 'Run and empty dishwasher' : 'Wash dishes by hand', 'Kitchen', hasDW ? 1 : 2);
+    if (!isLight) add(0, 'Clean microwave inside and out', 'Kitchen', 2);
+    if (isThoro)  add(0, 'Wipe cabinet fronts', 'Kitchen', 1);
+  }
+  if (hasLiving && !isLight) add(0, 'Tidy living room', 'Living Room', 1);
+  if (hasPets) add(0, 'Clean pet food and water bowls', 'General', 1);
+
+  // ── TUESDAY: Bathrooms ──
+  if (hasBath) {
+    for (let b = 1; b <= Math.min(baths, isLight ? 1 : baths); b++) {
+      const label = baths > 1 ? ` ${b}` : '';
+      add(1, `Scrub toilet${label}`, 'Bathroom', 3);
+      add(1, `Clean sink and mirror${label}`, 'Bathroom', 2);
+      if (!isLight) add(1, `Wipe down shower or tub${label}`, 'Bathroom', 3);
+    }
+    if (isThoro) add(1, 'Mop bathroom floor(s)', 'Bathroom', 2);
+  }
+  if (hasOffice && !isLight) add(1, 'Wipe down desk and keyboard', 'Office', 1);
+
+  // ── WEDNESDAY: Living spaces + vacuum + windows ──
+  if (hasLiving) {
+    add(2, 'Vacuum living room', 'Living Room', 2);
+    if (!isLight) add(2, 'Dust shelves and surfaces', 'Living Room', 2);
+    add(2, 'Clean windows and glass doors', 'Living Room', 2);
+  }
+  if (hasBed && !isLight) add(2, `Vacuum bedroom${beds > 1 ? 's' : ''}`, 'Bedroom', 2);
+  if (hasPets) {
+    add(2, 'Vacuum pet areas and furniture', 'General', 2);
+    add(2, 'Vacuum couch and cushions', 'Living Room', 2);
+  }
+  if (hasKit && (people === '3–4 people' || people === '5 or more') && !isLight) {
+    add(2, 'Wipe down counters mid-week', 'Kitchen', 1);
+  }
+
+  // ── THURSDAY: Bedrooms ──
+  if (hasBed) {
+    add(3, `Change bed sheets${beds > 1 ? ' (all bedrooms)' : ''}`, 'Bedroom', 3);
+    if (!isLight) add(3, `Dust bedroom surfaces${beds > 1 ? ' (all rooms)' : ''}`, 'Bedroom', 2);
+    if (isThoro)  add(3, 'Declutter and tidy nightstands', 'Bedroom', 1);
+  }
+  if (hasOffice && isThoro) add(3, 'Organize office desk', 'Office', 1);
+
+  // ── FRIDAY: Laundry (first session) + kitchen ──
+  add(4, 'Wash and dry laundry', 'Laundry', 1);
+  if (!isLight) add(4, 'Fold and put away laundry', 'Laundry', 2);
+  if (hasKit && isThoro) add(4, 'Clean oven exterior and stovetop grates', 'Kitchen', 3);
+  if (hasBath && isThoro) add(4, 'Restock soap and toilet paper', 'Bathroom', 1);
+
+  // ── SATURDAY: Deep clean + outdoor ──
+  if (hasOutdoor) {
+    add(5, 'Mow lawn or sweep patio', 'Outdoor', 3);
+    if (isThoro) add(5, 'Weed garden or tidy flower beds', 'Outdoor', 3);
+  }
+  if (hasGarage && !isLight) add(5, 'Sweep garage floor', 'Garage', 2);
+  if (hasBasement && isThoro) add(5, 'Tidy basement', 'Basement', 2);
+  if (hasKit && isThoro) add(5, 'Clean refrigerator exterior', 'Kitchen', 2);
+  if (!isLight) add(5, 'Wipe down baseboards', 'General', 2);
+  if (hasPets) {
+    if (isThoro) add(5, 'Wash pet bedding', 'General', 3);
+    add(5, 'Vacuum couch and cushions', 'Living Room', 2);
+  }
+
+  // ── SUNDAY: Light reset ──
+  if (hasKit) add(6, 'Quick kitchen wipe-down', 'Kitchen', 1);
+  if (hasLiving) add(6, 'Tidy and reset living room', 'Living Room', 1);
+  if (!isLight && (hasLiving || hasKit)) add(6, 'Sweep or mop main floors', 'General', 3);
+
+  // ── TRASH: night before pickup ──
+  add(trashNightIdx, 'Take out trash and recycling', 'Outdoor', 1);
+
+  // ── LAUNDRY: frequency based on people ──
+  if (people === 'Just me') {
+    add(2, 'Wash and dry laundry', 'Laundry', 1);
+  } else if (people === '2 people') {
+    add(0, 'Wash and dry laundry', 'Laundry', 1);
+    add(2, 'Wash and dry laundry', 'Laundry', 1);
+  } else if (people === '3–4 people') {
+    add(0, 'Start a load of laundry', 'Laundry', 1);
+    add(1, 'Fold and put away laundry', 'Laundry', 2);
+    add(2, 'Start a load of laundry', 'Laundry', 1);
+    add(3, 'Fold and put away laundry', 'Laundry', 2);
+    add(5, 'Fold and put away laundry', 'Laundry', 2);
+  } else if (people === '5 or more') {
+    add(0, 'Wash and dry laundry', 'Laundry', 1);
+    add(1, 'Fold and put away laundry', 'Laundry', 2);
+    add(2, 'Wash and dry laundry', 'Laundry', 1);
+    add(3, 'Fold and put away laundry', 'Laundry', 2);
+    add(6, 'Wash and dry laundry', 'Laundry', 1);
+    add(6, 'Fold and put away laundry', 'Laundry', 2);
+    [0,1,2,3,4,5,6].forEach(d => add(d, 'Switch or check laundry load', 'Laundry', 1));
+  }
+
+  return result;
+}
+
+
+
+</script>
+<!-- ══ SCREEN: PROFILE ══ -->
+<div id="s-profile" class="screen">
+  
+  <div class="screen-wm">PRO<span>FILE</span></div>
+  <div class="screen-stripe st-sandy"></div>
+  <div id="profile-content"></div>
+</div>
+
+<!-- ══ SCREEN: HISTORY ══ -->
+<div id="s-history" class="screen">
+  
+  <div class="screen-wm">HIS<span>TORY</span></div>
+  <div class="screen-stripe st-tele"></div>
+  <div class="hist-tabs">
+    <button class="hist-tab active" id="htab-tasks" onclick="switchHistTab('tasks')">Tasks</button>
+    <button class="hist-tab" id="htab-lb" onclick="switchHistTab('lb')">Leaderboard</button>
+  </div>
+  <div id="history-content"></div>
+</div>
+
+<!-- ══ EDIT MODAL ══ -->
+<div class="edit-modal-overlay" id="edit-modal" onclick="closeEditModal()">
+  <div class="edit-modal-sheet" onclick="event.stopPropagation()">
+    <div class="edit-modal-handle"></div>
+    <div class="edit-modal-title" id="edit-modal-title">Edit</div>
+    <input class="edit-modal-input" id="edit-modal-input" maxlength="60"
+      onkeydown="if(event.key==='Enter')saveEdit()">
+    <button class="edit-modal-save" onclick="saveEdit()">Save</button>
+  </div>
+</div>
+
+</body>
+</html>

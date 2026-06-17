@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Domestic Blitz</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<title>Curate & Conquer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@700;800&family=Bebas+Neue&family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
 <style>
 :root {
-  --bg:#FFFFFF; --card:#F7F5FF; --card-hover:#EEE9FF;
-  --border:rgba(100,60,160,0.12); --border-hi:rgba(100,60,160,0.28);
-  --text:#1A0A2E; --muted:rgba(26,10,46,0.50); --dim:rgba(26,10,46,0.30);
-  --grape:#773CA6; --magenta:#A42095; --tele:#CA3973; --tomato:#F66942; --sandy:#FEA545;
+  --bg:#FFFFFF; --card:#F5F0FA; --card-hover:#EDE4F5;
+  --border:rgba(74,18,89,.12); --border-hi:rgba(74,18,89,.28);
+  --text:#0F0A14; --muted:rgba(26,10,46,0.50); --dim:rgba(26,10,46,0.30);
+  --grape:#4A1259; --magenta:#A42095; --tele:#0D9488;--emerald:#059669;--emerald-light:rgba(5,150,105,.12); --tomato:#A42095; --sandy:#1D4ED8;
   --r:16px; --rsm:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,10 +22,32 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .screen.active{display:block;animation:fadeUp .22s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-/* onboarding */
+/* auth screens */
+.auth-wrap{padding:60px 28px 40px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.auth-logo{font-family:'Josefin Sans',sans-serif;font-size:32px;font-weight:700;letter-spacing:3px;text-transform:uppercase;line-height:1;color:var(--text);margin-bottom:4px;text-align:center}
+.auth-logo span{color:var(--tomato)}
+.auth-logo span{color:var(--tomato)}
+.auth-tagline{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:32px}
+.auth-stripe{width:100%;height:3px;background:linear-gradient(90deg,var(--tomato),var(--sandy),var(--tele),transparent);border-radius:2px;margin-bottom:32px}
+.auth-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:24px;width:100%;box-shadow:0 2px 16px rgba(26,10,46,.08)}
+.auth-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text);margin-bottom:20px}
+.auth-field{margin-bottom:14px}
+.auth-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block}
+.auth-input{width:100%;padding:13px 14px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .18s}
+.auth-input:focus{border-color:var(--tomato)}
+.auth-btn{width:100%;padding:14px;border:none;border-radius:var(--rsm);background:var(--tomato);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .15s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+.auth-btn:hover{background:#8A1A7C}
+.auth-btn:disabled{opacity:.6;cursor:not-allowed}
+.auth-error{font-size:12px;color:var(--tomato);margin-top:8px;min-height:18px;font-weight:500}
+.auth-switch{margin-top:20px;text-align:center;font-size:13px;color:var(--muted)}
+.auth-switch button{background:none;border:none;color:var(--tomato);font-weight:600;cursor:pointer;font-size:13px;font-family:'Inter',sans-serif}
+.auth-switch button:hover{text-decoration:underline}
+.auth-divider{display:flex;align-items:center;gap:10px;margin:16px 0}
+.auth-divider-line{flex:1;height:1px;background:var(--border)}
+.auth-divider-text{font-size:11px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
 .ob-wrap{padding:56px 26px 0;display:flex;flex-direction:column;align-items:center;text-align:center}
-.ob-logo{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:800;letter-spacing:2px;text-transform:uppercase;line-height:1;color:var(--text);margin-bottom:6px}
-.ob-logo span{color:var(--sandy)}
+.ob-logo{font-family:'Josefin Sans',sans-serif;font-size:32px;font-weight:700;letter-spacing:3px;text-transform:uppercase;line-height:1;color:var(--text);margin-bottom:6px;text-align:center}
+.ob-logo span{color:var(--magenta)}
 .ob-sub{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
 .ob-stripe{width:100%;height:2px;border-radius:1px;margin-bottom:28px;background:linear-gradient(90deg,transparent,var(--tele),var(--sandy),transparent)}
 .ob-section{width:100%;text-align:left}
@@ -36,15 +58,16 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .ob-code-input{text-transform:uppercase;letter-spacing:6px;font-size:22px;text-align:center}
 .ob-btn{width:100%;padding:14px;border:none;border-radius:var(--rsm);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .18s;margin-bottom:8px}
 .ob-primary{background:var(--tomato);color:#fff}
-.ob-primary:hover{background:var(--sandy)}
+.ob-primary:hover{background:#8A1A7C}
 .ob-secondary{background:#fff;color:var(--muted);border:1px solid var(--border)}
 .ob-secondary:hover{border-color:var(--magenta);color:var(--magenta)}
 .ob-or{font-size:11px;color:var(--dim);text-align:center;margin:6px 0;letter-spacing:.08em;text-transform:uppercase}
 .ob-divider{height:1px;background:var(--border);margin:20px 0}
 
 /* created code display */
-.ob-code-box{background:var(--card);border:1px solid rgba(254,165,69,.35);border-radius:var(--rsm);padding:18px;text-align:center;margin-bottom:12px}
+.ob-code-box{background:var(--card);border:1px solid rgba(29,78,216,.35);border-radius:var(--rsm);padding:18px;text-align:center;margin-bottom:12px}
 .ob-code-big{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:38px;letter-spacing:8px;color:var(--sandy);line-height:1}
+.ob-nickname-big{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--text);line-height:1.1;text-align:center}
 .ob-code-hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
 
 /* setup quiz */
@@ -58,20 +81,20 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .quiz-options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
 .quiz-opt{padding:13px 16px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-size:14px;font-weight:500;color:var(--text);transition:all .15s;text-align:left;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:10px}
 .quiz-opt:hover{border-color:var(--border-hi);background:var(--card-hover)}
-.quiz-opt.selected{border-color:var(--sandy);background:rgba(254,165,69,.1);color:var(--sandy)}
+.quiz-opt.selected{border-color:var(--sandy);background:rgba(29,78,216,.1);color:var(--sandy)}
 .quiz-opt .opt-check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border-hi);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .quiz-opt.selected .opt-check{background:var(--sandy);border-color:var(--sandy)}
 .quiz-opt.selected .opt-check::after{content:'✓';font-size:11px;color:#fff;font-weight:700}
 .quiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
 .quiz-tile{padding:13px 12px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13px;font-weight:500;color:var(--text);transition:all .15s;text-align:center;font-family:'Inter',sans-serif}
 .quiz-tile:hover{border-color:var(--border-hi);background:var(--card-hover)}
-.quiz-tile.selected{border-color:var(--tele);background:rgba(202,57,115,.1);color:var(--tele)}
+.quiz-tile.selected{border-color:var(--tele);background:rgba(13,148,136,.1);color:var(--tele)}
 .quiz-followup{margin-bottom:16px;padding:14px;background:var(--card);border-radius:var(--rsm);border:1px solid var(--border)}
 .quiz-followup-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
 .quiz-followup-opts{display:flex;gap:8px;flex-wrap:wrap}
 .quiz-pill{padding:8px 14px;border-radius:99px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:13px;font-weight:500;color:var(--muted);transition:all .15s;font-family:'Inter',sans-serif}
 .quiz-pill:hover{border-color:var(--border-hi);color:var(--text)}
-.quiz-pill.selected{border-color:var(--sandy);background:rgba(254,165,69,.12);color:var(--sandy)}
+.quiz-pill.selected{border-color:var(--sandy);background:rgba(29,78,216,.12);color:var(--sandy)}
 .quiz-days-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
 .quiz-day-btn{padding:10px 4px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);transition:all .15s;text-align:center;font-family:'Inter',sans-serif}
 .quiz-day-btn:hover{border-color:var(--border-hi);color:var(--text)}
@@ -83,45 +106,37 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .quiz-next:hover{background:var(--sandy)}
 .quiz-next:disabled{opacity:.4;cursor:not-allowed}
 
-.spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(26,10,46,.2);border-top-color:var(--tomato);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
+.spinner{display:inline-block;width:18px;height:18px;border:2px solid rgba(15,10,20,.2);border-top-color:var(--magenta);border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* error msg */
 .ob-error{font-size:12px;color:var(--tomato);margin:-4px 0 8px;min-height:16px}
 
 /* ── HOME ── */
-.home-hero{padding:44px 22px 0}
-
-.hw-wordmark{font-family:'Barlow Condensed',sans-serif;font-size:46px;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:2px;color:var(--text);display:inline-block;white-space:nowrap}
-.hw-wars-inline{color:var(--tomato);text-shadow:none}
-.hero-stripe{margin:14px 22px 0;height:3px;background:linear-gradient(90deg,var(--tomato) 0%,var(--sandy) 40%,var(--tele) 70%,transparent 100%);border-radius:2px}
-.home-date{padding:10px 22px 0;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-
-/* player bar */
-.player-bar{margin:14px 22px 0;background:#fff;border:1px solid var(--border);box-shadow:0 1px 6px rgba(26,10,46,.06);border-radius:var(--rsm);padding:12px 14px;display:flex;align-items:center;gap:12px}
-.player-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;flex-shrink:0}
-.player-info{flex:1}
-.player-name{font-size:14px;font-weight:600;color:var(--text)}
-.player-sub{font-size:11px;color:var(--muted);margin-top:1px}
-.player-pts{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:24px;color:var(--sandy)}
+/* ── HOME HEADER ── */
+.home-header{display:flex;flex-direction:column}
+.home-wordmark-row{padding:72px 22px 14px;background:#fff;text-align:center}
+.hw-wordmark{font-family:'Josefin Sans',sans-serif;font-size:38px;font-weight:700;letter-spacing:3px;text-transform:uppercase;line-height:1;color:var(--text);display:block;white-space:normal}
+.hw-wars-inline{color:var(--magenta);text-shadow:none}
+.home-player-hero{padding:20px 24px 22px;display:flex;flex-direction:column;gap:0;background:#A42095}
 
 /* home cards */
 .home-cards{padding:14px 22px 0;display:flex;flex-direction:column;gap:11px}
 .hcard{border-radius:var(--r);padding:20px 18px;cursor:pointer;transition:transform .18s,box-shadow .18s;position:relative;overflow:hidden;border:1px solid var(--border);box-shadow:0 2px 12px rgba(26,10,46,.07)}
 .hcard:hover{transform:translateY(-3px)}
-.hcard-weekly{background:var(--card);border-color:rgba(254,165,69,.2)}
-.hcard-weekly:hover{border-color:rgba(254,165,69,.5);box-shadow:0 8px 32px rgba(254,165,69,.12)}
-.hcard-weekly::before{content:'';position:absolute;top:-40px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(254,165,69,.2) 0%,transparent 70%);pointer-events:none}
-.hcard-lb{background:var(--card);border-color:rgba(202,57,115,.2)}
-.hcard-lb:hover{border-color:rgba(202,57,115,.45);box-shadow:0 8px 32px rgba(202,57,115,.12)}
-.hcard-lb::before{content:'';position:absolute;top:-40px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(202,57,115,.2) 0%,transparent 70%);pointer-events:none}
+.hcard-weekly{background:var(--card);border-color:rgba(29,78,216,.2)}
+.hcard-weekly:hover{border-color:rgba(29,78,216,.5);box-shadow:0 8px 32px rgba(29,78,216,.12)}
+.hcard-weekly::before{content:'';position:absolute;top:-40px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(29,78,216,.2) 0%,transparent 70%);pointer-events:none}
+.hcard-lb{background:var(--card);border-color:rgba(13,148,136,.2)}
+.hcard-lb:hover{border-color:rgba(13,148,136,.45);box-shadow:0 8px 32px rgba(13,148,136,.12)}
+.hcard-lb::before{content:'';position:absolute;top:-40px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(13,148,136,.2) 0%,transparent 70%);pointer-events:none}
 .hcard-proj{background:var(--card);border-color:rgba(164,32,149,.2)}
 .hcard-proj:hover{border-color:rgba(164,32,149,.45);box-shadow:0 8px 32px rgba(164,32,149,.12)}
 .hcard-proj::before{content:'';position:absolute;top:-40px;right:-30px;width:130px;height:130px;background:radial-gradient(circle,rgba(164,32,149,.18) 0%,transparent 70%);pointer-events:none}
 .hcard-inner{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
 .hcard-icon{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:21px}
-.icon-sandy{background:rgba(254,165,69,.13);color:var(--sandy)}
-.icon-tele{background:rgba(202,57,115,.13);color:var(--tele)}
+.icon-sandy{background:rgba(29,78,216,.13);color:var(--sandy)}
+.icon-tele{background:rgba(13,148,136,.13);color:var(--tele)}
 .icon-mag{background:rgba(164,32,149,.13);color:var(--magenta)}
 .hcard-text{flex:1}
 .hcard-label{font-family:'Inter',sans-serif;font-size:17px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
@@ -131,7 +146,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .hcard-desc{font-size:12px;color:var(--muted);line-height:1.4;font-weight:400}
 .hcard-prog-row{margin-top:12px;display:flex;align-items:center;gap:10px}
 .hcard-prog-track{flex:1;height:3px;background:rgba(26,10,46,.10);border-radius:99px;overflow:hidden}
-.hcard-prog-fill{height:3px;border-radius:99px;transition:width .4s ease}
+.hcard-prog-fill{height:3px;border-radius:99px;transition:width .4s ease;background:#059669}
 .hcard-prog-label{font-size:10px;font-weight:600;letter-spacing:.06em;color:var(--dim);white-space:nowrap}
 
 /* global nav bar */
@@ -155,7 +170,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .gmenu-divider{height:1px;background:var(--border);margin:4px 0}
 /* all screens push down below fixed nav */
 .screen{padding-top:58px}
-.home-hero{padding:20px 22px 0}
+#s-day{padding-top:0}
 .screen-wm{padding:20px 22px 0}
 /* page-header no longer needed for spacing since .screen handles it */
 .page-header{padding:20px 22px 0;display:flex;align-items:center;gap:12px}
@@ -163,18 +178,28 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .back-btn{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;transition:color .15s;font-family:'Inter',sans-serif}
 .back-btn:hover{color:var(--text)}
 .back-btn i{font-size:15px}
-.screen-wm{font-family:'Inter',sans-serif;font-size:22px;font-weight:600;color:var(--text);letter-spacing:.1em;text-transform:uppercase;padding:14px 22px 0;line-height:1}
-.screen-wm span{color:var(--sandy)}
+.screen-wm{font-family:'Bebas Neue',sans-serif;font-size:28px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px 0;line-height:1}
+.screen-wm span{color:inherit}
+.screen-wm.wm-pink{color:#0D9488}
+.screen-wm.wm-purple{color:#4A1259}
+.screen-wm.wm-orange{color:#1D4ED8}
+.screen-wm.wm-magenta{color:var(--magenta)}
+.screen-wm.wm-emerald{color:#059669}
+.screen-wm.wm-dark{color:var(--text)}
 .screen-stripe{margin:10px 22px 0;height:2px;border-radius:1px}
-.st-sandy{background:linear-gradient(90deg,var(--sandy),var(--tomato),transparent)}
-.st-tele{background:linear-gradient(90deg,var(--tele),var(--magenta),transparent)}
-.st-purple{background:linear-gradient(90deg,var(--magenta),var(--grape),transparent)}
+.st-sandy{background:linear-gradient(90deg,var(--sandy),rgba(29,78,216,.15),transparent)}
+.st-tele{background:linear-gradient(90deg,var(--tele),rgba(13,148,136,.15),transparent)}
+.st-purple{background:linear-gradient(90deg,var(--grape),rgba(74,18,89,.1),transparent)}
+.st-pink{background:linear-gradient(90deg,var(--tele),rgba(13,148,136,.1),transparent)}
+.st-magenta{background:linear-gradient(90deg,var(--magenta),rgba(164,32,149,.1),transparent)}
+.st-emerald{background:linear-gradient(90deg,#059669,rgba(5,150,105,.1),transparent)}
+.st-orange{background:linear-gradient(90deg,var(--sandy),rgba(29,78,216,.1),transparent)}
 
 /* leaderboard */
 .lb-week{margin:10px 22px 0;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .lb-list{padding:12px 22px 0;display:flex;flex-direction:column;gap:7px}
 .lb-row{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:13px 15px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 6px rgba(26,10,46,.05)}
-.lb-row.lb-me{border-color:rgba(254,165,69,.4)}
+.lb-row.lb-me{border-color:rgba(29,78,216,.4)}
 .lb-rank{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;color:var(--dim);min-width:26px;text-align:center;flex-shrink:0}
 .lb-rank.gold{color:#FFD700}.lb-rank.silver{color:#C0C0C0}.lb-rank.bronze{color:#CD7F32}
 .lb-av{flex-shrink:0}
@@ -199,40 +224,59 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .lb-refresh-btn i{font-size:14px}
 
 /* weekly */
-.week-sum{margin:8px 22px 0;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.weekly-hero{padding:68px 24px 22px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;background:#0D9488}
+.lb-hero{padding:68px 24px 22px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;background:#1D4ED8}
+.lb-hero .detail-title,.lb-hero .day-hero-pts{color:#fff}
+.lb-hero .detail-date,.lb-hero .day-hero-pts-label,.lb-hero .day-hero-msg,.lb-hero .day-hero-prog-label{color:rgba(255,255,255,.7)}
+.lb-hero .day-hero-prog-track{background:rgba(255,255,255,.22)}
+.lb-hero .day-hero-prog-fill{background:rgba(255,255,255,.85)}
+.proj-hero{padding:68px 24px 22px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden;background:#4A1259}
+
 .days-list{padding:16px 22px 0;display:flex;flex-direction:column;gap:6px}
 .day-row{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .16s;position:relative;overflow:hidden;box-shadow:0 1px 6px rgba(26,10,46,.06)}
 .day-row:hover{background:var(--card);border-color:var(--border-hi);transform:translateX(3px);box-shadow:0 4px 12px rgba(26,10,46,.08)}
 .day-row.today{border-color:rgba(164,32,149,.55)}
 .day-row.today::after{content:'TODAY';position:absolute;right:50px;top:50%;transform:translateY(-50%);font-size:9px;font-weight:700;letter-spacing:.12em;color:var(--magenta);opacity:.8}
-.day-row.alldone{border-color:rgba(246,105,66,.35)}
+.day-row.alldone{border-color:rgba(5,150,105,.35)}
 .day-row-left{flex:1}
 .day-row-name{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--text)}
 .day-row.today .day-row-name{color:var(--magenta)}
-.day-row.alldone .day-row-name{color:var(--tomato)}
+.day-row.alldone .day-row-name{color:#059669}
 .day-row-status{font-size:11px;color:var(--muted);margin-top:3px}
 .s-done{color:var(--tomato);font-weight:600}.s-empty{color:var(--dim);font-style:italic}
 .day-icon{flex-shrink:0;font-size:18px;color:var(--dim)}
 .day-icon.done{color:var(--tomato)}.day-icon.today{color:var(--magenta)}
 
 /* day detail */
-.detail-head{padding:16px 22px 0}
-.detail-title{font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text);margin-bottom:2px}
-.detail-date{font-size:12px;color:var(--muted)}
-.detail-prog{margin:16px 22px 0;background:#fff;border:1px solid var(--border);box-shadow:0 1px 6px rgba(26,10,46,.06);border-radius:var(--rsm);padding:14px 16px;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
-.detail-prog::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(254,165,69,.08) 0%,transparent 60%);pointer-events:none}
-.dp-nums{flex-shrink:0;text-align:center;min-width:36px}
-.dp-big{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:34px;color:var(--sandy);line-height:1}
-.dp-of{font-size:10px;color:var(--muted);font-weight:500;margin-top:1px;text-transform:uppercase;letter-spacing:.08em}
-.dp-right{flex:1}
-.dp-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
-.dp-track{height:6px;background:rgba(26,10,46,.07);border-radius:3px;overflow:hidden;position:relative}
-.dp-track::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent 19px,rgba(26,10,46,.08) 19px,rgba(26,10,46,.08) 20px)}
-.dp-fill{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sandy),var(--tomato));transition:width .4s ease;position:relative;z-index:1}
-.dp-fill.cp{background:linear-gradient(90deg,var(--tomato),var(--tele))}
+/* ── DAY HERO BAR ── */
+.day-hero{padding:68px 24px 22px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.day-hero-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.day-hero-left{flex:1;min-width:0}
+.day-hero-right{flex-shrink:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.detail-title{font-family:'Bebas Neue',sans-serif;font-size:44px;font-weight:400;text-transform:uppercase;letter-spacing:.08em;color:#fff;line-height:1;margin-bottom:5px}
+.detail-date{font-size:12px;color:rgba(255,255,255,.7);font-weight:500;letter-spacing:.06em}
+.day-hero-pts{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:800;color:#fff;line-height:1}
+.day-hero-pts-label{font-size:11px;color:rgba(255,255,255,.7);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.day-hero-msg{font-size:11px;color:rgba(255,255,255,.55);font-weight:500;text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+.day-hero-prog{margin-top:4px}
+.day-hero-prog-track{height:5px;background:rgba(255,255,255,.22);border-radius:3px;overflow:hidden}
+.day-hero-prog-fill{height:5px;border-radius:3px;background:rgba(255,255,255,.85);transition:width .4s ease}
+.day-hero-prog-label{font-size:11px;color:rgba(255,255,255,.6);font-weight:500;margin-top:6px;letter-spacing:.04em}
+/* day color themes — gradient fading to white */
+.day-hero.day-0{background:#A42095}
+.day-hero.day-1{background:#0D9488}
+.day-hero.day-2{background:#A42095}
+.day-hero.day-3{background:#4A1259}
+.day-hero.day-4{background:#1D4ED8}
+.day-hero.day-5{background:#059669}
+.day-hero.day-6{background:#0D9488}
+.day-hero.day-6 .detail-title,.day-hero.day-6 .day-hero-pts{color:#fff}
+.day-hero.day-6 .detail-date,.day-hero.day-6 .day-hero-pts-label,.day-hero.day-6 .day-hero-msg,.day-hero.day-6 .day-hero-prog-label{color:rgba(255,255,255,.7)}
+.day-hero.day-6 .day-hero-prog-track{background:rgba(255,255,255,.22)}
+.day-hero.day-6 .day-hero-prog-fill{background:rgba(255,255,255,.85)}
 
 /* toast */
-.toast{margin:10px 22px 0;padding:9px 14px;border-radius:var(--rsm);background:rgba(254,165,69,.15);border:1px solid rgba(254,165,69,.4);font-size:12px;font-weight:600;color:var(--sandy);display:none;align-items:center;gap:8px}
+.toast{margin:10px 22px 0;padding:9px 14px;border-radius:var(--rsm);background:rgba(29,78,216,.15);border:1px solid rgba(29,78,216,.4);font-size:12px;font-weight:600;color:var(--sandy);display:none;align-items:center;gap:8px}
 .toast.show{display:flex;animation:fadeUp .3s ease}
 
 /* tasks */
@@ -240,16 +284,24 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .task-sec-lbl{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .task-sec-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
 .task-items{display:flex;flex-direction:column;gap:5px}
-.task-item{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:12px 12px 12px 14px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(26,10,46,.06)}
+.task-item{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:12px 12px 12px 14px;display:flex;align-items:center;gap:11px;transition:all .15s;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(26,10,46,.06)}
 .task-item::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2px;border-radius:0 2px 2px 0;background:var(--ic,var(--border))}
 .task-item:hover{background:var(--card-hover);border-color:var(--border-hi)}
 .task-item.done{opacity:.35}
 .task-item.done .ti-title{text-decoration:line-through}
-.ti-cb{width:20px;height:20px;min-width:20px;border-radius:5px;border:1.5px solid var(--border-hi);display:flex;align-items:center;justify-content:center;transition:all .14s;flex-shrink:0}
-.ti-cb i{font-size:11px;color:#fff;opacity:0;transition:opacity .12s}
-.task-item:hover .ti-cb{border-color:var(--sandy)}
-.ti-cb.ck{background:var(--tomato);border-color:var(--tomato)}
+/* checkboxes */
+.ti-cb{width:22px;height:22px;min-width:22px;border-radius:6px;border:2px solid var(--border-hi);display:flex;align-items:center;justify-content:center;transition:all .18s cubic-bezier(.34,1.56,.64,1);flex-shrink:0;cursor:pointer;background:#fff}
+.ti-cb:hover{border-color:#059669;transform:scale(1.08);border-width:2.5px}
+.ti-cb i{font-size:12px;color:#fff;opacity:0;transition:opacity .12s;pointer-events:none}
+.ti-cb.ck{background:#059669;border-color:#059669;transform:scale(1.08)}
+.ti-cb.ck:hover{background:#047857;border-color:#047857}
 .ti-cb.ck i{opacity:1}
+.pt-cb{width:22px;height:22px;min-width:22px;border-radius:6px;border:2px solid var(--border-hi);display:flex;align-items:center;justify-content:center;transition:all .18s cubic-bezier(.34,1.56,.64,1);flex-shrink:0;cursor:pointer;background:#fff}
+.pt-cb:hover{border-color:#059669;transform:scale(1.08)}
+.pt-cb i{font-size:12px;color:#fff;opacity:0;transition:opacity .12s;pointer-events:none}
+.pt-cb.ck{background:#059669;border-color:#059669;transform:scale(1.08)}
+.pt-cb.ck:hover{background:#047857;border-color:#047857}
+.pt-cb.ck i{opacity:1}
 .ti-body{flex:1;min-width:0}
 .ti-title{font-size:13px;font-weight:500;color:var(--text);line-height:1.35}
 .ti-sub{margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -257,19 +309,16 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .done-by{font-size:10px;color:var(--dim);font-style:italic}
 .ti-del{width:26px;height:26px;border-radius:6px;border:none;background:transparent;color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .12s;flex-shrink:0}
 .task-item:hover .ti-del{opacity:1}
-.ti-del:hover{background:rgba(202,57,115,.15);color:var(--tele)}
+.ti-del:hover{background:rgba(13,148,136,.15);color:var(--tele)}
 .ti-del i{font-size:13px}
 .add-wrap{margin:14px 22px 0;background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:3px 3px 3px 14px;display:flex;align-items:center;gap:8px;transition:border-color .18s}
-.add-wrap:focus-within{border-color:rgba(254,165,69,.5)}
+.add-wrap:focus-within{border-color:rgba(29,78,216,.5)}
 .add-inp{flex:1;border:none;outline:none;background:transparent;font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:var(--text);padding:10px 0}
 .add-inp::placeholder{color:var(--dim)}
 .add-btn{width:36px;height:36px;border-radius:8px;border:none;background:var(--tomato);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .14s;flex-shrink:0;font-size:18px}
-.add-btn:hover{background:var(--sandy);transform:scale(1.06)}
-.ai-nudge{width:calc(100% - 44px);margin:10px 22px 0;padding:11px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border:1px dashed rgba(202,57,115,.35);border-radius:var(--rsm);background:transparent;cursor:pointer;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s}
-.ai-nudge:hover{border-color:var(--tele);color:var(--tele);background:rgba(202,57,115,.08);border-style:solid}
-.ai-nudge i{font-size:14px}
-.add-task-page-btn{width:100%;padding:14px;border:1.5px dashed rgba(254,165,69,.4);border-radius:var(--r);background:transparent;color:var(--sandy);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s}
-.add-task-page-btn:hover{background:rgba(254,165,69,.08);border-color:var(--sandy);border-style:solid}
+.add-btn:hover{background:#A42095;transform:scale(1.06)}
+.add-task-page-btn{width:100%;padding:14px;border:1.5px dashed rgba(29,78,216,.4);border-radius:var(--r);background:transparent;color:var(--sandy);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .18s}
+.add-task-page-btn:hover{background:rgba(29,78,216,.08);border-color:var(--sandy);border-style:solid}
 .add-task-page-btn i{font-size:16px}
 .at-wrap{padding:20px 22px 0;display:flex;flex-direction:column;gap:20px}
 .at-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
@@ -279,11 +328,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .at-days{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .at-day-btn{padding:11px 4px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);transition:all .15s;text-align:center}
 .at-day-btn:hover{border-color:var(--border-hi);color:var(--text)}
-.at-day-btn.selected{border-color:var(--sandy);background:rgba(254,165,69,.12);color:var(--sandy)}
+.at-day-btn.selected{border-color:var(--sandy);background:rgba(29,78,216,.12);color:var(--sandy)}
 .at-rooms{display:flex;flex-wrap:wrap;gap:7px}
 .at-room-btn{padding:8px 13px;border-radius:99px;border:1px solid var(--border);background:transparent;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:500;color:var(--muted);transition:all .15s}
 .at-room-btn:hover{border-color:var(--border-hi);color:var(--text)}
-.at-room-btn.selected{border-color:var(--tele);background:rgba(202,57,115,.1);color:var(--tele)}
+.at-room-btn.selected{border-color:var(--tele);background:rgba(13,148,136,.1);color:var(--tele)}
 .at-pts-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .at-pt-btn{padding:14px 8px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .15s}
 .at-pt-btn:hover{border-color:var(--border-hi)}
@@ -318,14 +367,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .pr-tier-header{padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .15s}
 .pr-tier-header:hover{background:var(--card-hover)}
 .pr-tier-badge{display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;font-weight:700;flex-shrink:0}
-.badge-good{background:rgba(110,231,183,.15);color:#6EE7B7}
-.badge-better{background:rgba(254,165,69,.15);color:var(--sandy)}
-.badge-best{background:rgba(202,57,115,.15);color:var(--tele)}
+.badge-good{background:rgba(16,185,129,.15);color:#10B981}
+.badge-better{background:rgba(29,78,216,.15);color:var(--sandy)}
+.badge-best{background:rgba(13,148,136,.15);color:var(--tele)}
 .pr-tier-info{flex:1}
 .pr-tier-title{font-size:13px;font-weight:600;color:var(--text);letter-spacing:.04em}
 .pr-tier-count{font-size:11px;color:var(--muted);margin-top:2px}
 .pr-tier-prog-mini{margin-top:6px;height:3px;background:rgba(26,10,46,.08);border-radius:2px;overflow:hidden}
-.pr-tier-prog-fill{height:3px;border-radius:2px;transition:width .4s ease}
+.pr-tier-prog-fill{height:3px;border-radius:2px;transition:width .4s ease;background:#059669}
 .pr-tier-chevron{font-size:16px;color:var(--dim);transition:transform .2s}
 .pr-tier-card.open .pr-tier-chevron{transform:rotate(90deg)}
 
@@ -339,20 +388,20 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .pt-prog-fill{height:4px;border-radius:2px;transition:width .4s ease}
 .pt-prog-label{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
 .pt-task-list{padding:12px 22px 0;display:flex;flex-direction:column;gap:5px}
-.pt-task{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .15s;box-shadow:0 1px 4px rgba(26,10,46,.05)}
+.pt-task{background:#fff;border:1px solid var(--border);border-radius:var(--rsm);padding:12px 14px;display:flex;align-items:center;gap:10px;transition:all .15s;box-shadow:0 1px 4px rgba(26,10,46,.05)}
 .pt-task:hover{background:var(--card-hover);border-color:var(--border-hi)}
-.pt-task.done{opacity:.38}
+.pt-task.done{opacity:.45}
 .pt-task.done .pt-task-title{text-decoration:line-through}
 .pt-cb{width:20px;height:20px;min-width:20px;border-radius:5px;border:1.5px solid var(--border-hi);display:flex;align-items:center;justify-content:center;transition:all .14s;flex-shrink:0}
 .pt-cb i{font-size:11px;color:#fff;opacity:0;transition:opacity .12s}
-.pt-task:hover .pt-cb{border-color:var(--magenta)}
-.pt-cb.ck{border-color:var(--magenta)}
+.pt-task:hover .pt-cb{border-color:#059669}
+.pt-cb.ck{border-color:#059669}
 .pt-task.done .pt-cb.ck{background:var(--magenta)}
 .pt-task.done .pt-cb.ck i{opacity:1}
 .pt-task-title{font-size:13px;font-weight:500;color:var(--text);flex:1;line-height:1.3}
 .pt-del{width:26px;height:26px;border-radius:6px;border:none;background:transparent;color:var(--dim);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .12s;flex-shrink:0}
 .pt-task:hover .pt-del{opacity:1}
-.pt-del:hover{background:rgba(202,57,115,.15);color:var(--tele)}
+.pt-del:hover{background:rgba(13,148,136,.15);color:var(--tele)}
 .pt-del i{font-size:13px}
 .pt-empty{text-align:center;padding:28px 20px;color:var(--dim);font-size:13px;line-height:1.7}
 
@@ -363,9 +412,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .proj-action-btn{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
 .proj-action-btn i{font-size:14px;pointer-events:none}
 .proj-action-btn.edit-btn{color:var(--muted)}
-.proj-action-btn.edit-btn:hover{border-color:var(--sandy);color:var(--sandy);background:rgba(254,165,69,.1)}
+.proj-action-btn.edit-btn:hover{border-color:var(--sandy);color:var(--sandy);background:rgba(29,78,216,.1)}
 .proj-action-btn.del-btn{color:var(--muted)}
-.proj-action-btn.del-btn:hover{border-color:var(--tele);color:var(--tele);background:rgba(202,57,115,.1)}
+.proj-action-btn.del-btn:hover{border-color:var(--tele);color:var(--tele);background:rgba(13,148,136,.1)}
 
 /* task edit/delete in tier */
 .pt-task-actions{display:flex;gap:4px;opacity:0;transition:opacity .15s;flex-shrink:0;margin-left:auto}
@@ -373,9 +422,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .pt-action-btn{width:26px;height:26px;border-radius:6px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .13s;flex-shrink:0}
 .pt-action-btn i{font-size:13px;pointer-events:none}
 .pt-action-btn.edit{color:var(--muted)}
-.pt-action-btn.edit:hover{background:rgba(254,165,69,.12);color:var(--sandy)}
+.pt-action-btn.edit:hover{background:rgba(29,78,216,.12);color:var(--sandy)}
 .pt-action-btn.del{color:var(--muted)}
-.pt-action-btn.del:hover{background:rgba(202,57,115,.12);color:var(--tele)}
+.pt-action-btn.del:hover{background:rgba(13,148,136,.12);color:var(--tele)}
 
 /* inline edit modal */
 .edit-modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(15,15,20,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -386,17 +435,32 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .edit-modal-title{font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text);margin-bottom:14px}
 .edit-modal-input{width:100%;padding:13px 14px;border-radius:var(--rsm);border:1px solid var(--border);background:var(--card);font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--text);outline:none;transition:border-color .18s;margin-bottom:12px}
 .edit-modal-input:focus{border-color:var(--sandy)}
-.edit-modal-save{width:100%;padding:13px;border:none;border-radius:var(--rsm);background:var(--tomato);color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .15s}
+.edit-modal-save{width:100%;padding:13px;border:none;border-radius:var(--rsm);background:#059669;color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .15s}
 .edit-modal-save:hover{background:var(--sandy)}
 .ap-icon-btn{padding:12px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--muted);transition:all .15s}
 .ap-icon-btn:hover{border-color:var(--border-hi);color:var(--text)}
 .ap-icon-btn.selected{border-color:var(--magenta);background:rgba(164,32,149,.15);color:var(--magenta)}
 .ap-icon-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .ap-icon-btn svg,.ap-icon-btn i{pointer-events:none;display:block}
-.apt-yesno{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.at-recurring-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.at-recur-btn{padding:12px 10px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:all .15s;text-align:center;color:var(--muted)}
+.at-recur-btn:hover{border-color:var(--border-hi);color:var(--text)}
+.at-recur-btn[data-active="true"]{border-color:var(--tomato);background:rgba(164,32,149,.06);color:var(--tomato)}
+.at-recur-icon{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:rgba(26,10,46,.06);margin-bottom:2px;transition:background .15s}
+.at-recur-btn[data-active="true"] .at-recur-icon{background:rgba(164,32,149,.1)}
+.at-recur-label{font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1}
+.at-recur-sub{font-size:10px;color:var(--muted);font-weight:400}
+.at-recur-btn[data-active="true"] .at-recur-sub{color:rgba(164,32,149,.6)}
+/* recurring badge on task items */
+.recur-badge{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#059669;background:rgba(5,150,105,.12);padding:2px 6px;border-radius:4px;display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
 .apt-yn-btn{padding:12px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:var(--muted);transition:all .15s;text-align:center}
 .apt-yn-btn:hover{border-color:var(--border-hi);color:var(--text)}
 .apt-yn-btn.selected{border-color:var(--magenta);background:rgba(164,32,149,.08);color:var(--magenta)}
+.eh-opts{display:flex;flex-direction:column;gap:6px}
+.eh-opts .quiz-opt{text-align:left;padding:11px 14px;border-radius:var(--rsm);border:1px solid var(--border);background:#fff;cursor:pointer;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--text);transition:all .15s}
+.eh-opts .quiz-opt:hover{border-color:var(--border-hi)}
+.eh-opts .quiz-opt.selected{border-color:var(--tomato);background:rgba(164,32,149,.06);color:var(--tomato);font-weight:600}
+.eh-divider{height:1px;background:var(--border);margin:4px 0 12px}
 
 /* ── MENU ── */
 
@@ -414,7 +478,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 /* ── HISTORY ── */
 .hist-tabs{display:flex;gap:6px;padding:14px 22px 0}
 .hist-tab{flex:1;padding:9px;border:1px solid var(--border);border-radius:var(--rsm);background:#fff;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all .15s}
-.hist-tab.active{background:var(--text);color:#fff;border-color:var(--text)}
+.hist-tab.active{background:#059669;color:#fff;border-color:#059669}
 .hist-tab:hover:not(.active){border-color:var(--border-hi);color:var(--text)}
 .hist-week{padding:14px 22px 0}
 .hist-week-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;cursor:pointer;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:var(--rsm)}
@@ -423,7 +487,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 .hist-week-body{display:none;padding-top:6px}
 .hist-week-body.open{display:block}
 .hist-task-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--rsm);margin-bottom:4px;border:1px solid var(--border);background:#fff}
-.hist-task-row.incomplete{background:#FFF5F5;border-color:rgba(202,57,115,.2)}
+.hist-task-row.incomplete{background:#FFF5F5;border-color:rgba(13,148,136,.2)}
 .hist-task-done{width:18px;height:18px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .hist-task-title{font-size:13px;font-weight:500;color:var(--text);flex:1}
 .hist-task-row.incomplete .hist-task-title{color:var(--tele)}
@@ -456,11 +520,75 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
   </div>
 </div>
 
-<!-- ══ SCREEN: Enter Name ══ -->
+<!-- ══ SCREEN: LOGIN ══ -->
+<div id="s-login" class="screen active">
+  <div class="auth-wrap">
+    <div class="auth-logo">Curate &amp;<br><span>Conquer</span></div>
+    <div class="auth-tagline">Curate your space. Conquer your goals.</div>
+    <div class="auth-stripe"></div>
+    <div class="auth-card">
+      <div class="auth-title">Welcome Back</div>
+      <div class="auth-field">
+        <label class="auth-label">Email</label>
+        <input class="auth-input" id="login-email" type="email" placeholder="you@email.com"
+          onkeydown="if(event.key==='Enter')document.getElementById('login-pass').focus()">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Password</label>
+        <input class="auth-input" id="login-pass" type="password" placeholder="••••••••"
+          onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="auth-error" id="login-err"></div>
+      <button class="auth-btn" id="login-btn" onclick="doLogin()">Sign In</button>
+    </div>
+    <div class="auth-switch">
+      Don't have an account? <button onclick="goTo('signup')">Create one</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: SIGNUP ══ -->
+<div id="s-signup" class="screen">
+  <div class="auth-wrap">
+    <div class="auth-logo">Curate &amp;<br><span>Conquer</span></div>
+    <div class="auth-tagline">Curate your space. Conquer your goals.</div>
+    <div class="auth-stripe"></div>
+    <div class="auth-card">
+      <div class="auth-title">Create Account</div>
+      <div class="auth-field">
+        <label class="auth-label">Your name</label>
+        <input class="auth-input" id="signup-name" type="text" placeholder="First name or nickname" maxlength="20"
+          onkeydown="if(event.key==='Enter')document.getElementById('signup-email').focus()">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Email</label>
+        <input class="auth-input" id="signup-email" type="email" placeholder="you@email.com"
+          onkeydown="if(event.key==='Enter')document.getElementById('signup-pass').focus()">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Password</label>
+        <input class="auth-input" id="signup-pass" type="password" placeholder="At least 6 characters"
+          onkeydown="if(event.key==='Enter')document.getElementById('signup-pass2').focus()">
+      </div>
+      <div class="auth-field">
+        <label class="auth-label">Confirm password</label>
+        <input class="auth-input" id="signup-pass2" type="password" placeholder="Repeat password"
+          onkeydown="if(event.key==='Enter')doSignup()">
+      </div>
+      <div class="auth-error" id="signup-err"></div>
+      <button class="auth-btn" id="signup-btn" onclick="doSignup()">Create Account</button>
+    </div>
+    <div class="auth-switch">
+      Already have an account? <button onclick="goTo('login')">Sign in</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SCREEN: Enter Name (legacy, redirect) ══ -->
 <div id="s-name" class="screen active">
   <div class="ob-wrap">
-    <div class="ob-logo">Domestic<span>Blitz</span></div>
-    <div class="ob-sub">Your home. Your rules. Your battle.</div>
+    <div class="ob-logo">Curate &amp;<br><span>Conquer</span></div>
+    <div class="ob-sub">Curate your space. Conquer your goals.</div>
     <div class="ob-stripe"></div>
     <div class="ob-section">
       <div class="ob-label">What's your name?</div>
@@ -475,12 +603,15 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <!-- ══ SCREEN: Join or Create ══ -->
 <div id="s-household" class="screen">
   <div class="ob-wrap">
-    <div class="ob-logo">Domestic<span>Blitz</span></div>
+    <div class="ob-logo">Curate &amp;<br><span>Conquer</span></div>
     <div class="ob-sub" id="ob-greeting"></div>
     <div class="ob-stripe"></div>
     <div class="ob-section">
       <div class="ob-label">Create a new household</div>
+      <input class="ob-input" id="hh-nickname" placeholder="Household nickname… e.g. The Smith House" maxlength="30"
+        onkeydown="if(event.key==='Enter')createHousehold()">
       <button class="ob-btn ob-primary" id="create-btn" onclick="createHousehold()">Create Household</button>
+      <div class="ob-error" id="create-err"></div>
       <div class="ob-divider"></div>
       <div class="ob-label">Join an existing household</div>
       <input class="ob-input ob-code-input" id="code-inp" placeholder="ENTER CODE"
@@ -510,14 +641,15 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <!-- ══ SCREEN: Code Shown After Create ══ -->
 <div id="s-created" class="screen">
   <div class="ob-wrap">
-    <div class="ob-logo">Domestic<span>Blitz</span></div>
+    <div class="ob-logo">Curate &amp;<br><span>Conquer</span></div>
     <div class="ob-sub">Your household is ready!</div>
     <div class="ob-stripe"></div>
     <div class="ob-section">
-      <div class="ob-label">Your household code</div>
+      <div class="ob-label">Your household</div>
       <div class="ob-code-box">
-        <div class="ob-code-big" id="created-code"></div>
-        <div class="ob-code-hint">Share this code with your household.<br>They'll enter it to join your battle.</div>
+        <div class="ob-nickname-big" id="created-nickname"></div>
+        <div class="ob-code-hint" style="margin-top:10px">Share this code with your household to invite them:</div>
+        <div class="ob-code-big" id="created-code" style="font-size:28px;margin-top:6px"></div>
       </div>
       <button class="ob-btn ob-primary" onclick="goTo('home')">Let's Go!</button>
     </div>
@@ -525,19 +657,24 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 </div>
 
 <!-- ══ SCREEN: HOME ══ -->
-<div id="s-home" class="screen">
-  <div class="home-hero">
-    <div class="hw-wordmark">Domestic<span class="hw-wars-inline"> Blitz</span></div>
-  </div>
-  <div class="hero-stripe"></div>
-  <div class="home-date" id="home-date"></div>
-  <div class="player-bar">
-    <div class="player-av" id="home-av"></div>
-    <div class="player-info">
-      <div class="player-name" id="home-pname"></div>
-      <div class="player-sub" id="home-psub"></div>
+<div id="s-home" class="screen" style="padding-top:0">
+  <div class="home-header">
+    <div class="home-wordmark-row">
+      <div class="hw-wordmark">Curate &amp;<br><span class="hw-wars-inline">Conquer</span></div>
     </div>
-    <div class="player-pts" id="home-ppts"></div>
+    <div class="home-player-hero">
+      <div class="day-hero-top">
+        <div class="day-hero-left">
+          <div class="detail-title" id="home-pname" style="font-size:30px"></div>
+          <div class="detail-date" id="home-psub"></div>
+          <div class="detail-date" id="home-date" style="margin-top:2px"></div>
+        </div>
+        <div class="day-hero-right">
+          <div class="day-hero-pts" id="home-ppts">0</div>
+          <div class="day-hero-pts-label">pts this week</div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="home-cards">
     <div class="hcard hcard-weekly" onclick="goTo('weekly')">
@@ -547,7 +684,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
           <div class="hcard-label">Weekly Tasks</div>
           <div class="hcard-desc">Earn points for every chore you complete</div>
           <div class="hcard-prog-row">
-            <div class="hcard-prog-track"><div class="hcard-prog-fill" id="h-tasks-fill" style="background:var(--tomato);width:0%"></div></div>
+            <div class="hcard-prog-track"><div class="hcard-prog-fill" id="h-tasks-fill" style="background:#A42095;width:0%"></div></div>
             <span class="hcard-prog-label" id="h-tasks-lbl">—</span>
           </div>
         </div>
@@ -575,14 +712,27 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 </div>
 
 <!-- ══ SCREEN: LEADERBOARD ══ -->
-<div id="s-leaderboard" class="screen">
-  
-  <div class="screen-wm">LEADER<span>BOARD</span></div>
-  <div class="screen-stripe st-tele"></div>
-  <div class="lb-refresh">
-    <button class="lb-refresh-btn" onclick="renderLeaderboard()"><i class="ti ti-refresh"></i> Refresh</button>
+<div id="s-leaderboard" class="screen" style="padding-top:0">
+  <div class="lb-hero">
+    <div class="day-hero-top">
+      <div class="day-hero-left">
+        <div class="detail-title">Leaderboard</div>
+        <div class="detail-date" id="lb-week"></div>
+      </div>
+      <div class="day-hero-right">
+        <div class="day-hero-pts" id="lb-hero-pts">0</div>
+        <div class="day-hero-pts-label">your pts</div>
+        <div class="day-hero-msg" id="lb-hero-rank"></div>
+      </div>
+    </div>
+    <div class="day-hero-prog">
+      <div class="day-hero-prog-track"><div class="day-hero-prog-fill" id="lb-hero-fill" style="width:0%"></div></div>
+      <div class="day-hero-prog-label" id="lb-hero-label"></div>
+    </div>
+    <button class="lb-refresh-btn" onclick="renderLeaderboard()" style="position:absolute;top:64px;right:22px">
+      <i class="ti ti-refresh"></i>
+    </button>
   </div>
-  <div class="lb-week" id="lb-week"></div>
   <div class="lb-list" id="lb-list"><div class="lb-loading"><span class="spinner"></span>Loading scores…</div></div>
   <div class="lb-bars-wrap">
     <div class="lb-bars-title">Points this week</div>
@@ -591,11 +741,24 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 </div>
 
 <!-- ══ SCREEN: WEEKLY ══ -->
-<div id="s-weekly" class="screen">
-  
-  <div class="screen-wm">WEEKLY <span>TASKS</span></div>
-  <div class="screen-stripe st-sandy"></div>
-  <div class="week-sum" id="week-sum"></div>
+<div id="s-weekly" class="screen" style="padding-top:0">
+  <div class="weekly-hero">
+    <div class="day-hero-top">
+      <div class="day-hero-left">
+        <div class="detail-title">Weekly Tasks</div>
+        <div class="detail-date" id="weekly-date-range"></div>
+      </div>
+      <div class="day-hero-right">
+        <div class="day-hero-pts" id="weekly-pts">0</div>
+        <div class="day-hero-pts-label">pts this week</div>
+        <div class="day-hero-msg" id="weekly-msg">Get started</div>
+      </div>
+    </div>
+    <div class="day-hero-prog">
+      <div class="day-hero-prog-track"><div class="day-hero-prog-fill" id="weekly-fill" style="width:0%"></div></div>
+      <div class="day-hero-prog-label" id="weekly-sum-label"></div>
+    </div>
+  </div>
   <div class="days-list" id="days-list"></div>
   <div style="padding:16px 22px 0">
     <button class="add-task-page-btn" onclick="goTo('add-task')">
@@ -607,8 +770,8 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <!-- ══ SCREEN: ADD TASK ══ -->
 <div id="s-add-task" class="screen">
   
-  <div class="screen-wm">ADD <span>TASK</span></div>
-  <div class="screen-stripe st-sandy"></div>
+  <div class="screen-wm wm-pink">ADD TASK</div>
+  <div class="screen-stripe st-pink"></div>
 
   <div class="at-wrap">
     <div class="at-field">
@@ -617,15 +780,15 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
     </div>
 
     <div class="at-field">
-      <div class="at-label">Which day?</div>
+      <div class="at-label">Which day? <span style="color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0;font-size:10px">(select all that apply)</span></div>
       <div class="at-days" id="at-days">
-        <button class="at-day-btn" data-idx="0" onclick="atSelectDay(0,this)">Mon</button>
-        <button class="at-day-btn" data-idx="1" onclick="atSelectDay(1,this)">Tue</button>
-        <button class="at-day-btn" data-idx="2" onclick="atSelectDay(2,this)">Wed</button>
-        <button class="at-day-btn" data-idx="3" onclick="atSelectDay(3,this)">Thu</button>
-        <button class="at-day-btn" data-idx="4" onclick="atSelectDay(4,this)">Fri</button>
-        <button class="at-day-btn" data-idx="5" onclick="atSelectDay(5,this)">Sat</button>
-        <button class="at-day-btn" data-idx="6" onclick="atSelectDay(6,this)">Sun</button>
+        <button class="at-day-btn" data-idx="0" onclick="atToggleDay(0,this)">Mon</button>
+        <button class="at-day-btn" data-idx="1" onclick="atToggleDay(1,this)">Tue</button>
+        <button class="at-day-btn" data-idx="2" onclick="atToggleDay(2,this)">Wed</button>
+        <button class="at-day-btn" data-idx="3" onclick="atToggleDay(3,this)">Thu</button>
+        <button class="at-day-btn" data-idx="4" onclick="atToggleDay(4,this)">Fri</button>
+        <button class="at-day-btn" data-idx="5" onclick="atToggleDay(5,this)">Sat</button>
+        <button class="at-day-btn" data-idx="6" onclick="atToggleDay(6,this)">Sun</button>
       </div>
     </div>
 
@@ -662,6 +825,26 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
       </div>
     </div>
 
+    <div class="at-field">
+      <div class="at-label">Recurring?</div>
+      <div class="at-recurring-row">
+        <button class="at-recur-btn" id="at-recur-no" onclick="atSetRecurring(false)" data-active="true">
+          <span class="at-recur-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><rect x="4" y="5" width="16" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="4" y1="11" x2="20" y2="11"/><line x1="9" y1="16" x2="9.01" y2="16" stroke-width="2"/></svg>
+          </span>
+          <span class="at-recur-label">One time</span>
+          <span class="at-recur-sub">This week only</span>
+        </button>
+        <button class="at-recur-btn" id="at-recur-yes" onclick="atSetRecurring(true)" data-active="false">
+          <span class="at-recur-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M20 11a8 8 0 0 0-15.5-2"/><path d="M4 13a8 8 0 0 0 15.5 2"/><path d="M17 11l3-3l3 3"/><path d="M4 13l-3 3l-3-3" transform="translate(3,0)"/></svg>
+          </span>
+          <span class="at-recur-label">Recurring</span>
+          <span class="at-recur-sub">Every week</span>
+        </button>
+      </div>
+    </div>
+
     <div class="at-error" id="at-error"></div>
     <button class="at-submit" onclick="atSubmit()">Add Task</button>
   </div>
@@ -669,39 +852,54 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 
 <!-- ══ SCREEN: DAY DETAIL ══ -->
 <div id="s-day" class="screen">
-  
-  <div class="detail-head">
-    <div class="detail-title" id="d-title"></div>
-    <div class="detail-date" id="d-date"></div>
-  </div>
-  <div class="detail-prog">
-    <div class="dp-nums">
-      <div class="dp-big" id="d-done">0</div>
-      <div class="dp-of" id="d-of">of 0 done</div>
+  <div class="day-hero" id="day-hero">
+    <div class="day-hero-top">
+      <div class="day-hero-left">
+        <div class="detail-title" id="d-title"></div>
+        <div class="detail-date" id="d-date"></div>
+      </div>
+      <div class="day-hero-right">
+        <div class="day-hero-pts" id="d-done">0</div>
+        <div class="day-hero-pts-label" id="d-of">of 0 done</div>
+        <div class="day-hero-msg" id="d-msg">Get started</div>
+      </div>
     </div>
-    <div class="dp-right">
-      <div class="dp-label" id="d-msg">Get started</div>
-      <div class="dp-track"><div class="dp-fill" id="d-fill" style="width:0%"></div></div>
+    <div class="day-hero-prog">
+      <div class="day-hero-prog-track"><div class="day-hero-prog-fill" id="d-fill" style="width:0%"></div></div>
+      <div class="day-hero-prog-label" id="d-pts-label"></div>
     </div>
   </div>
   <div class="toast" id="toast"><i class="ti ti-star-filled" style="font-size:14px"></i><span id="toast-msg"></span></div>
   <div id="d-content"></div>
-  <div class="add-wrap">
-    <input class="add-inp" id="add-inp" placeholder="Add a task…" onkeydown="if(event.key==='Enter')addTask()">
-    <button class="add-btn" onclick="addTask()"><i class="ti ti-plus"></i></button>
+  <div style="padding:14px 22px 0">
+    <button class="add-task-page-btn" onclick="goToAddTaskFromDay()">
+      <i class="ti ti-plus"></i> Add Task
+    </button>
   </div>
-  <button class="ai-nudge" onclick="aiSuggest()"><i class="ti ti-sparkles"></i> Suggest tasks for this day ↗</button>
 </div>
 
 <!-- ══ SCREEN: PROJECTS ══ -->
-<div id="s-projects" class="screen">
-  
-  <div class="screen-wm">PRO<span>JECTS</span></div>
-  <div class="screen-stripe st-purple"></div>
-  <div class="proj-sub" id="proj-sub"></div>
+<div id="s-projects" class="screen" style="padding-top:0">
+  <div class="proj-hero">
+    <div class="day-hero-top">
+      <div class="day-hero-left">
+        <div class="detail-title">Projects</div>
+        <div class="detail-date">Your dream home tracker</div>
+      </div>
+      <div class="day-hero-right">
+        <div class="day-hero-pts" id="proj-hero-done">0</div>
+        <div class="day-hero-pts-label">tasks done</div>
+        <div class="day-hero-msg" id="proj-hero-msg"></div>
+      </div>
+    </div>
+    <div class="day-hero-prog">
+      <div class="day-hero-prog-track"><div class="day-hero-prog-fill" id="proj-hero-fill" style="width:0%"></div></div>
+      <div class="day-hero-prog-label" id="proj-hero-label"></div>
+    </div>
+  </div>
   <div class="proj-room-list" id="proj-room-list"></div>
   <div style="padding:12px 22px 0;display:flex;flex-direction:column;gap:8px;grid-column:1/-1">
-    <button class="add-task-page-btn" style="border-color:rgba(119,60,166,.5);color:var(--grape)" onclick="goTo('add-room')">
+    <button class="add-task-page-btn" style="border-color:rgba(74,18,89,.5);color:var(--grape)" onclick="goTo('add-room')">
       <i class="ti ti-door-enter"></i> Add Room
     </button>
     <button class="add-task-page-btn" style="border-color:rgba(164,32,149,.4);color:var(--magenta)" onclick="goTo('add-project')">
@@ -747,7 +945,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <!-- ══ SCREEN: ADD PROJECT TASK ══ -->
 <div id="s-add-proj-task" class="screen">
   
-  <div class="screen-wm">ADD <span>TASK</span></div>
+  <div class="screen-wm wm-purple">ADD TASK</div>
   <div class="screen-stripe st-purple"></div>
 
   <div class="at-wrap">
@@ -803,7 +1001,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <!-- ══ SCREEN: ADD ROOM ══ -->
 <div id="s-add-room" class="screen">
   
-  <div class="screen-wm">ADD <span>ROOM</span></div>
+  <div class="screen-wm wm-purple">ADD ROOM</div>
   <div class="screen-stripe st-purple"></div>
   <div class="at-wrap">
     <div class="at-field">
@@ -837,7 +1035,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 <!-- ══ SCREEN: ADD CUSTOM PROJECT ══ -->
 <div id="s-add-project" class="screen">
   
-  <div class="screen-wm">NEW <span>PROJECT</span></div>
+  <div class="screen-wm wm-purple">NEW PROJECT</div>
   <div class="screen-stripe st-purple"></div>
   <div class="at-wrap">
     <div class="at-field">
@@ -872,11 +1070,22 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-h
 /* ═══ CONSTANTS ═══ */
 const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const ROOM_COLORS = {
-  Kitchen:'#F472B6',Bathroom:'#60A5FA','Living Room':'#A78BFA',
-  Bedroom:'#FBBF24',Garage:'#94A3B8',Outdoor:'#6EE7B7',Laundry:'#67E8F9',General:'#A1A1AA'
+  'Kitchen':     '#059669',  // emerald
+  'Bathroom':    '#0D9488',  // teal
+  'Living Room': '#4A1259',  // deep purple
+  'Bedroom':     '#A42095',  // magenta
+  'Bedroom(s)':  '#A42095',
+  'Office':      '#1D4ED8',  // cobalt
+  'Garage':      '#4A1259',  // deep purple
+  'Basement':    '#1D4ED8',  // cobalt
+  'Outdoor':     '#059669',  // emerald
+  'Outdoor / Yard':'#059669',
+  'Laundry':     '#0D9488',  // teal
+  'Laundry Room':'#0D9488',
+  'General':     '#4A1259',  // deep purple
 };
-const AV_COLORS = ['#F66942','#A42095','#CA3973','#FEA545','#773CA6','#60A5FA','#6EE7B7','#F472B6'];
-const BAR_COLORS = ['#F66942','#A42095','#CA3973','#FEA545','#773CA6','#60A5FA'];
+const AV_COLORS = ['#A42095','#059669','#0D9488','#1D4ED8','#4A1259','#059669','#0D9488','#A42095'];
+const BAR_COLORS = ['#A42095','#059669','#0D9488','#1D4ED8','#4A1259','#0D9488'];
 
 const today = new Date();
 const todayDow = today.getDay() === 0 ? 6 : today.getDay() - 1;
@@ -901,7 +1110,7 @@ function weekKey() {
 }
 
 /* ═══ STATE ═══ */
-let playerName = '', playerId = '', householdCode = '';
+let playerName = '', playerId = '', householdCode = '', householdName = '';
 let activeDayIdx = 0, nextId = 30, toastTimer = null;
 let activeProjectId = null, activeTierId = null;
 
@@ -948,50 +1157,258 @@ function myPts() {
     .reduce((sum, t) => sum + (t.pts || 1), 0);
 }
 
-/* ═══ FIREBASE STORAGE ═══ */
-const FB_URL = 'https://domestic-blitz-default-rtdb.firebaseio.com';
+/* ═══ FIREBASE AUTH + STORAGE ═══ */
+const FB_CONFIG = {
+  apiKey: "AIzaSyA7hCXBrDu4EHyMnMSIzIvN2pHbbXoKmn8",
+  authDomain: "domestic-blitz.firebaseapp.com",
+  databaseURL: "https://domestic-blitz-default-rtdb.firebaseio.com",
+  projectId: "domestic-blitz",
+  storageBucket: "domestic-blitz.firebasestorage.app",
+  messagingSenderId: "429352039092",
+  appId: "1:429352039092:web:b39f51924f1d149d8c1de1"
+};
 
-function fbKey(key) {
-  // Firebase keys can't contain . # $ [ ]
-  return key.replace(/[.#$[\]]/g, '_').replace(/:/g, '--');
+let auth, db;
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
 }
 
-async function storageSave(key, value) {
+async function initFirebase() {
   try {
-    const res = await fetch(`${FB_URL}/${fbKey(key)}.json`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(value)
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js');
+    await loadScript('https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js');
+    firebase.initializeApp(FB_CONFIG);
+    auth = firebase.auth();
+    db   = firebase.database();
+    window._fbMode = 'sdk';
+    // Now that Firebase is ready, set up auth listener
+    auth.onAuthStateChanged(async user => {
+      if (user) {
+        const profile = await storageLoad(`users--${user.uid}`);
+        if (profile) {
+          playerName    = profile.name;
+          playerId      = profile.uid;
+          householdCode = profile.householdCode || '';
+          householdName = profile.householdName || householdCode;
+          if (householdCode) {
+            const shared = await loadSharedTasks();
+            if (shared) tasks = shared;
+            await loadProjects();
+            await loadRecurringTasks();
+            await loadSettings();
+            await seedRecurringTasks();
+            await saveScore();
+            goTo('home');
+          } else {
+            document.getElementById('ob-greeting').textContent = `Welcome to Curate & Conquer, ${playerName}!`;
+            goTo('household');
+          }
+        } else {
+          goTo('household');
+        }
+      } else {
+        goTo('login');
+      }
     });
-    return res.ok;
+  } catch(e) {
+    console.warn('Firebase SDK unavailable, using REST fallback:', e);
+    window._fbMode = 'rest';
+    // REST mode — no persistent auth, go straight to login
+    goTo('login');
+  }
+}
+
+// Kick off Firebase load as soon as DOM is ready
+document.addEventListener('DOMContentLoaded', initFirebase);
+
+
+function demoMode() {
+  window._fbMode = 'demo';
+  playerName    = 'Demo User';
+  playerId      = 'demo-' + Math.random().toString(36).slice(2, 7);
+  householdCode = 'DEMO01';
+  householdName = 'Demo House';
+  document.getElementById('ob-greeting').textContent = `Welcome to Curate & Conquer, ${playerName}!`;
+  goTo('household');
+}
+
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass  = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-err');
+  const btn   = document.getElementById('login-btn');
+  errEl.textContent = '';
+  if (!email || !pass) { errEl.textContent = 'Please enter your email and password.'; return; }
+  btn.innerHTML = '<span class="spinner"></span>Signing in…'; btn.disabled = true;
+  try {
+    if (window._fbMode === 'sdk' && auth) {
+      await auth.signInWithEmailAndPassword(email, pass);
+      // onAuthStateChanged handles the rest
+    } else {
+      // REST mode — use Firebase Auth REST API
+      const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FB_CONFIG.apiKey}`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ email, password:pass, returnSecureToken:true })
+      });
+      const data = await res.json();
+      if (!res.ok) throw { code: data.error?.message };
+      playerId = data.localId;
+      const profile = await storageLoad(`users--${playerId}`);
+      if (profile) {
+        playerName    = profile.name;
+        householdCode = profile.householdCode || '';
+        householdName = profile.householdName || householdCode;
+        if (householdCode) {
+          const shared = await loadSharedTasks();
+          if (shared) tasks = shared;
+          await loadProjects();
+          await loadRecurringTasks();
+          await loadSettings();
+          await seedRecurringTasks();
+          await saveScore();
+          goTo('home');
+        } else {
+          document.getElementById('ob-greeting').textContent = `Welcome to Curate & Conquer, ${playerName}!`;
+          goTo('household');
+        }
+      } else {
+        goTo('household');
+      }
+    }
+  } catch(e) {
+    errEl.textContent = friendlyAuthError(e.code || e.message || '');
+    btn.innerHTML = 'Sign In'; btn.disabled = false;
+  }
+}
+
+async function doSignup() {
+  const name  = document.getElementById('signup-name').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass  = document.getElementById('signup-pass').value;
+  const pass2 = document.getElementById('signup-pass2').value;
+  const errEl = document.getElementById('signup-err');
+  const btn   = document.getElementById('signup-btn');
+  errEl.textContent = '';
+  if (!name)            { errEl.textContent = 'Please enter your name.'; return; }
+  if (!email)           { errEl.textContent = 'Please enter your email.'; return; }
+  if (pass.length < 6)  { errEl.textContent = 'Password must be at least 6 characters.'; return; }
+  if (pass !== pass2)   { errEl.textContent = 'Passwords don\'t match.'; return; }
+  btn.innerHTML = '<span class="spinner"></span>Creating account…'; btn.disabled = true;
+  try {
+    if (window._fbMode === 'sdk' && auth) {
+      const cred = await auth.createUserWithEmailAndPassword(email, pass);
+      playerName = name;
+      playerId   = cred.user.uid;
+    } else {
+      // REST mode
+      const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${FB_CONFIG.apiKey}`, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ email, password:pass, returnSecureToken:true })
+      });
+      const data = await res.json();
+      if (!res.ok) throw { code: data.error?.message };
+      playerName = name;
+      playerId   = data.localId;
+    }
+    await storageSave(`users--${playerId}`, { name, uid:playerId, email, householdCode:'' });
+    document.getElementById('ob-greeting').textContent = `Welcome to Curate & Conquer, ${name}!`;
+    goTo('household');
+  } catch(e) {
+    errEl.textContent = friendlyAuthError(e.code || e.message || '');
+    btn.innerHTML = 'Create Account'; btn.disabled = false;
+  }
+}
+
+async function doSignOut() {
+  if (window._fbMode === 'sdk' && auth) await auth.signOut();
+  playerName = ''; playerId = ''; householdCode = '';
+  tasks = {}; projects = [];
+  goTo('login');
+}
+
+function friendlyAuthError(code) {
+  const map = {
+    'auth/invalid-email':            'Please enter a valid email address.',
+    'auth/user-not-found':           'No account found with that email.',
+    'auth/wrong-password':           'Incorrect password. Try again.',
+    'auth/invalid-credential':       'Incorrect email or password.',
+    'auth/email-already-in-use':     'An account with that email already exists.',
+    'auth/weak-password':            'Password must be at least 6 characters.',
+    'auth/too-many-requests':        'Too many attempts. Please try again later.',
+    'auth/network-request-failed':   'Network error. Check your connection.',
+  };
+  return map[code] || 'Something went wrong. Please try again.';
+}
+
+/* Save household code to user profile after setup */
+async function persistHouseholdToProfile() {
+  if (window._fbMode === 'demo') return;
+  const user = auth?.currentUser;
+  if (user || (window._fbMode === 'rest' && playerId)) {
+    await storageSave(`users--${playerId}`, {
+      name: playerName, uid: playerId,
+      email: user?.email || '', householdCode, householdName
+    });
+  }
+}
+
+/* ═══ STORAGE (SDK with REST fallback) ═══ */
+const FB_REST = 'https://domestic-blitz-default-rtdb.firebaseio.com';
+
+function fbKey(k) { return k.replace(/[.#$[\]/]/g, '_'); }
+
+async function storageSave(key, value) {
+  if (window._fbMode === 'demo') return true;
+  const k = fbKey(key);
+  try {
+    if (window._fbMode === 'sdk' && db) {
+      await db.ref(k).set(value);
+    } else {
+      await fetch(`${FB_REST}/${k}.json`, {
+        method:'PUT', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(value)
+      });
+    }
+    return true;
   } catch(e) { console.warn('storageSave failed', e); return false; }
 }
 
 async function storageLoad(key) {
+  if (window._fbMode === 'demo') return null;
+  const k = fbKey(key);
   try {
-    const res = await fetch(`${FB_URL}/${fbKey(key)}.json`);
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data; // Firebase returns null if not found
+    if (window._fbMode === 'sdk' && db) {
+      const snap = await db.ref(k).once('value');
+      return snap.val();
+    } else {
+      const res = await fetch(`${FB_REST}/${k}.json`);
+      if (!res.ok) return null;
+      return await res.json();
+    }
   } catch(e) { return null; }
 }
 
 async function storageList(prefix) {
-  // Firebase doesn't support prefix listing natively without indexing
-  // We store an index of keys manually under a special path
-  const indexKey = `_index--${fbKey(prefix)}`;
+  const indexKey = fbKey('_index__' + prefix);
   const index = await storageLoad(indexKey);
   return Array.isArray(index) ? index : [];
 }
 
 async function storageListAdd(prefix, key) {
-  const indexKey = `_index--${fbKey(prefix)}`;
+  const indexKey = fbKey('_index__' + prefix);
   const existing = await storageLoad(indexKey) || [];
   if (!existing.includes(key)) {
     existing.push(key);
     await storageSave(indexKey, existing);
   }
 }
+
 
 async function syncTasks() {
   const key = `hw--tasks--${householdCode}--${weekKey()}`;
@@ -1034,24 +1451,23 @@ async function loadProjects() {
 
 
 /* ═══ ONBOARDING ═══ */
-function nameNext() {
-  const n = document.getElementById('name-inp').value.trim();
-  if (!n) { document.getElementById('name-err').textContent = 'Please enter your name.'; return; }
-  playerName = n;
-  playerId = n.toLowerCase().replace(/\s+/g, '') + '-' + Math.random().toString(36).slice(2, 7);
-  document.getElementById('ob-greeting').textContent = `Welcome to the Blitz, ${n}!`;
-  goTo('household');
-}
 
 async function createHousehold() {
+  const nickname = document.getElementById('hh-nickname').value.trim();
+  const errEl = document.getElementById('create-err');
+  if (!nickname) { errEl.textContent = 'Please enter a nickname for your household.'; return; }
+  errEl.textContent = '';
   const btn = document.getElementById('create-btn');
   btn.innerHTML = '<span class="spinner"></span>Creating…';
   btn.disabled = true;
   householdCode = Math.random().toString(36).slice(2, 8).toUpperCase();
-  const hh = { code: householdCode, members: [{ id: playerId, name: playerName }], created: Date.now() };
+  householdName = nickname;
+  const hh = { code: householdCode, name: householdName, members: [{ id: playerId, name: playerName }], created: Date.now() };
   await saveHousehold(hh);
   btn.innerHTML = 'Create Household'; btn.disabled = false;
-  // Go to setup quiz before revealing code
+  await persistHouseholdToProfile();
+  document.getElementById('created-nickname').textContent = householdName;
+  document.getElementById('created-code').textContent = householdCode;
   qzStart();
 }
 
@@ -1065,9 +1481,9 @@ async function joinHousehold() {
   householdCode = code;
   let hh = await loadHousehold();
   if (!hh) {
-    // Household doesn't exist — create it with this code
-    hh = { code, members: [], created: Date.now() };
+    hh = { code, name: '', members: [], created: Date.now() };
   }
+  householdName = hh.name || code;
   if (!hh.members.find(m => m.id === playerId)) {
     hh.members.push({ id: playerId, name: playerName });
   }
@@ -1076,39 +1492,52 @@ async function joinHousehold() {
   const shared = await loadSharedTasks();
   if (shared) tasks = shared;
   await loadProjects();
+  await loadRecurringTasks();
+  await loadSettings();
+  await seedRecurringTasks();
   await syncTasks();
   await saveScore();
+  await persistHouseholdToProfile();
   btn.innerHTML = 'Join Household'; btn.disabled = false;
   goTo('home');
 }
 
 /* ═══ NAVIGATION ═══ */
 const SCREEN_MAP = {
+  login:'s-login', signup:'s-signup',
   name:'s-name', household:'s-household', setup:'s-setup', created:'s-created',
   home:'s-home', leaderboard:'s-leaderboard', weekly:'s-weekly',
   'add-task':'s-add-task', day:'s-day',
   projects:'s-projects', 'project-room':'s-project-room',
   'project-tier':'s-project-tier', 'add-proj-task':'s-add-proj-task',
   'add-project':'s-add-project', 'add-room':'s-add-room',
-  profile:'s-profile', history:'s-history'
+  profile:'s-profile', history:'s-history', 'edit-household':'s-edit-household'
 };
 
 /* ═══ ADD TASK SCREEN ═══ */
-let atDayIdx = null, atRoom = 'General', atPts = 1;
+let atDays = [], atRoom = 'General', atPts = 1, atRecurring = false, atFromDay = false;
+
+function goToAddTaskFromDay() {
+  atFromDay = true;
+  goTo('add-task');
+}
 
 function goTo(screen) {
+  if (screen !== 'add-task') atFromDay = false;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(SCREEN_MAP[screen]).classList.add('active');
   updateGlobalNav(screen);
-  if (screen === 'home')          renderHome();
-  if (screen === 'weekly')        renderWeekly();
-  if (screen === 'day')           renderDay();
-  if (screen === 'leaderboard')   renderLeaderboard();
-  if (screen === 'projects')      renderProjects();
-  if (screen === 'project-room')  renderProjectRoom();
-  if (screen === 'project-tier')  renderProjectTier();
-  if (screen === 'profile')       setTimeout(renderProfile, 0);
-  if (screen === 'history')       setTimeout(renderHistory, 0);
+  if (screen === 'home')            renderHome();
+  if (screen === 'weekly')          renderWeekly();
+  if (screen === 'day')             renderDay();
+  if (screen === 'leaderboard')     renderLeaderboard();
+  if (screen === 'projects')        renderProjects();
+  if (screen === 'project-room')    renderProjectRoom();
+  if (screen === 'project-tier')    renderProjectTier();
+  if (screen === 'setup')           setTimeout(qzRender, 0);
+  if (screen === 'profile')         setTimeout(renderProfile, 0);
+  if (screen === 'history')         setTimeout(renderHistory, 0);
+  if (screen === 'edit-household')  setTimeout(initEditHousehold, 0);
   // Defer form inits so DOM is fully active before we touch elements
   if (screen === 'add-task')      setTimeout(initAddTask, 0);
   if (screen === 'add-proj-task') setTimeout(initAddProjTask, 0);
@@ -1117,13 +1546,17 @@ function goTo(screen) {
 }
 
 function initAddTask() {
-  atDayIdx = todayDow;
+  const preDay = atFromDay ? activeDayIdx : todayDow;
+  atDays = [preDay];
   atRoom = 'General';
   atPts = 1;
+  atRecurring = false;
   document.getElementById('at-title').value = '';
   document.getElementById('at-error').textContent = '';
   document.querySelectorAll('#s-add-task .at-day-btn').forEach(b => {
-    b.classList.toggle('selected', parseInt(b.dataset.idx) === atDayIdx);
+    const idx = parseInt(b.dataset.idx);
+    b.classList.toggle('selected', idx === preDay);
+    b.style.opacity = atFromDay && idx !== preDay ? '0.45' : '1';
   });
   document.querySelectorAll('#s-add-task .at-room-btn').forEach(b => {
     b.classList.toggle('selected', b.textContent === atRoom);
@@ -1131,12 +1564,18 @@ function initAddTask() {
   document.querySelectorAll('#s-add-task .at-pt-btn').forEach(b => {
     b.classList.toggle('selected', parseInt(b.dataset.pts) === atPts);
   });
+  document.getElementById('at-recur-no').setAttribute('data-active','true');
+  document.getElementById('at-recur-yes').setAttribute('data-active','false');
 }
 
-function atSelectDay(idx, el) {
-  atDayIdx = idx;
-  document.querySelectorAll('#s-add-task .at-day-btn').forEach(b => b.classList.remove('selected'));
-  el.classList.add('selected');
+function atToggleDay(idx, el) {
+  if (atDays.includes(idx)) {
+    atDays = atDays.filter(d => d !== idx);
+    el.classList.remove('selected');
+  } else {
+    atDays.push(idx);
+    el.classList.add('selected');
+  }
 }
 
 function atSelectRoom(room, el) {
@@ -1151,16 +1590,64 @@ function atSelectPts(pts, el) {
   el.classList.add('selected');
 }
 
+function atSetRecurring(val) {
+  atRecurring = val;
+  document.getElementById('at-recur-no').setAttribute('data-active', val ? 'false' : 'true');
+  document.getElementById('at-recur-yes').setAttribute('data-active', val ? 'true' : 'false');
+}
+
 async function atSubmit() {
   const title = document.getElementById('at-title').value.trim();
   const errEl = document.getElementById('at-error');
-  if (!title) { errEl.textContent = 'Please enter a task name.'; return; }
-  if (atDayIdx === null) { errEl.textContent = 'Please choose a day.'; return; }
+  if (!title)         { errEl.textContent = 'Please enter a task name.'; return; }
+  if (!atDays.length) { errEl.textContent = 'Please choose at least one day.'; return; }
   errEl.textContent = '';
-  if (!tasks[atDayIdx]) tasks[atDayIdx] = [];
-  tasks[atDayIdx].push({ id: nextId++, title, room: atRoom, pts: atPts, done: false, doneBy: null, doneByName: null });
+  for (const d of atDays) {
+    if (!tasks[d]) tasks[d] = [];
+    tasks[d].push({ id: nextId++, title, room: atRoom, pts: atPts,
+      done: false, doneBy: null, doneByName: null, recurring: atRecurring });
+  }
+  if (atRecurring) await saveRecurringTask({ title, room: atRoom, pts: atPts, days: atDays });
   await syncTasks();
-  goTo('weekly');
+  const returnTo = atFromDay ? 'day' : 'weekly';
+  atFromDay = false;
+  goTo(returnTo);
+}
+
+/* ═══ RECURRING TASKS ═══ */
+let recurringTasks = [];
+
+async function saveRecurringTask(tmpl) {
+  recurringTasks.push({ id: 'r-' + Date.now(), ...tmpl });
+  await storageSave('hw--recurring--' + householdCode, recurringTasks);
+}
+
+async function loadRecurringTasks() {
+  const r = await storageLoad('hw--recurring--' + householdCode);
+  if (r && Array.isArray(r)) recurringTasks = r;
+}
+
+async function loadSettings() {
+  const s = await storageLoad('hw--settings--' + householdCode);
+  if (s) Object.assign(qzAnswers, s);
+}
+
+async function seedRecurringTasks() {
+  if (!recurringTasks.length) return;
+  let changed = false;
+  for (const tmpl of recurringTasks) {
+    for (const d of tmpl.days) {
+      const dayTasks = tasks[d] || [];
+      const exists = dayTasks.some(t => t.title === tmpl.title && t.room === tmpl.room && t.recurring);
+      if (!exists) {
+        if (!tasks[d]) tasks[d] = [];
+        tasks[d].push({ id: nextId++, title: tmpl.title, room: tmpl.room,
+          pts: tmpl.pts, done: false, doneBy: null, doneByName: null, recurring: true });
+        changed = true;
+      }
+    }
+  }
+  if (changed) await syncTasks();
 }
 
 /* ═══ HOME ═══ */
@@ -1171,30 +1658,42 @@ function renderHome() {
   document.getElementById('h-tasks-fill').style.width = pct + '%';
   document.getElementById('h-tasks-lbl').textContent = total ? `${done} of ${total} done` : 'No tasks yet';
   const pts = myPts();
-  document.getElementById('home-av').innerHTML = avHTML(playerName || 'You', 38);
   document.getElementById('home-pname').textContent = playerName || 'Player';
-  document.getElementById('home-psub').textContent = `Household: ${householdCode || '—'}`;
-  document.getElementById('home-ppts').textContent = pts + ' pts';
+  document.getElementById('home-psub').textContent = householdName || householdCode || '—';
+  document.getElementById('home-ppts').textContent = pts;
+  // Date
+  const dateEl = document.getElementById('home-date');
+  if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}).toUpperCase();
 }
 
 /* ═══ LEADERBOARD ═══ */
 async function renderLeaderboard() {
+  const start = weekDates[0].toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const end   = weekDates[6].toLocaleDateString('en-US',{month:'short',day:'numeric'});
   document.getElementById('lb-week').textContent =
-    `Week of ${weekDates[0].toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${weekDates[6].toLocaleDateString('en-US',{month:'short',day:'numeric'})}`;
+    `${householdName || 'Household'} · ${start} – ${end}`;
   document.getElementById('lb-list').innerHTML = '<div class="lb-loading"><span class="spinner"></span>Loading…</div>';
   document.getElementById('lb-bars').innerHTML = '';
 
   const scores = await loadAllScores();
-  // Upsert self
   const meIdx = scores.findIndex(s => s.id === playerId);
   const mePts = myPts();
   if (meIdx < 0) scores.push({ id: playerId, name: playerName, pts: mePts });
   else scores[meIdx].pts = mePts;
-
   scores.sort((a, b) => b.pts - a.pts);
-  const maxPts = Math.max(...scores.map(s => s.pts), 1);
-  const rankCls = i => i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
 
+  // Update hero
+  const myRank = scores.findIndex(s => s.id === playerId) + 1;
+  const maxPts = Math.max(...scores.map(s => s.pts), 1);
+  const pct = Math.round((mePts / maxPts) * 100);
+  document.getElementById('lb-hero-pts').textContent = mePts;
+  document.getElementById('lb-hero-rank').textContent = myRank ? `Rank #${myRank} of ${scores.length}` : '';
+  document.getElementById('lb-hero-fill').style.width = pct + '%';
+  document.getElementById('lb-hero-label').textContent = scores.length > 1
+    ? `${scores.length} players competing this week`
+    : 'Invite someone to compete!';
+
+  const rankCls = i => i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
   document.getElementById('lb-list').innerHTML = scores.length === 0
     ? '<div class="lb-loading">No scores yet — start checking off tasks!</div>'
     : scores.map((s, i) => `
@@ -1223,7 +1722,21 @@ async function renderLeaderboard() {
 function renderWeekly() {
   const all = Object.values(tasks).flat();
   const total = all.length, done = all.filter(t => t.done).length;
-  document.getElementById('week-sum').textContent = `${done} of ${total} tasks · ${myPts()} pts this week`;
+  const pts = myPts();
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const msgs = ['Get started','In progress','Halfway there','Almost done','All done!'];
+
+  // Date range
+  const start = weekDates[0].toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  const end   = weekDates[6].toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  document.getElementById('weekly-date-range').textContent = `${start} – ${end}`;
+  document.getElementById('weekly-pts').textContent = pts;
+  document.getElementById('weekly-msg').textContent = total === 0 ? '' : msgs[Math.min(Math.floor(pct/26),4)];
+  document.getElementById('weekly-fill').style.width = pct + '%';
+  document.getElementById('weekly-sum-label').textContent = total === 0 ? 'No tasks yet' : `${done} of ${total} tasks completed`;
+  // Remove old week-sum if present
+  const ws = document.getElementById('week-sum');
+  if (ws) ws.textContent = '';
 
   document.getElementById('days-list').innerHTML = DAYS.map((day, i) => {
     const dt = tasks[i] || [];
@@ -1258,14 +1771,21 @@ function renderDay() {
   const dt = tasks[idx] || [];
   const total = dt.length, done = dt.filter(t => t.done).length;
   const pct = total ? Math.round((done / total) * 100) : 0;
+
+  // Day pts earned today
+  const dayPts = dt.filter(t => t.done && t.doneBy === playerId).reduce((s,t) => s + (t.pts||1), 0);
+
+  // Apply day color class
+  document.getElementById('day-hero').className = `day-hero day-${idx}`;
+
   document.getElementById('d-title').textContent = isToday ? `${DAYS[idx]} — Today` : DAYS[idx];
   document.getElementById('d-date').textContent = weekDates[idx].toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   document.getElementById('d-done').textContent = done;
   document.getElementById('d-of').textContent = `of ${total} done`;
   document.getElementById('d-fill').style.width = pct + '%';
-  document.getElementById('d-fill').className = 'dp-fill' + (pct === 100 && total > 0 ? ' cp' : '');
-  const msgs = ['Get started','In progress','Halfway','Almost done','All done'];
-  document.getElementById('d-msg').textContent = total === 0 ? 'Add your first task' : msgs[Math.min(Math.floor(pct/26),4)];
+  document.getElementById('d-pts-label').textContent = dayPts > 0 ? `${dayPts} pt${dayPts!==1?'s':''} earned today` : total === 0 ? 'No tasks yet' : 'Complete tasks to earn pts';
+  const msgs = ['Get started','In progress','Halfway there','Almost done','All done!'];
+  document.getElementById('d-msg').textContent = total === 0 ? '' : msgs[Math.min(Math.floor(pct/26),4)];
 
   const pending = dt.filter(t => !t.done);
   const doneList = dt.filter(t => t.done);
@@ -1280,19 +1800,21 @@ function renderDay() {
 }
 
 function taskHTML(t) {
-  const color = ROOM_COLORS[t.room] || '#A1A1AA';
+  const color = ROOM_COLORS[t.room] || '#4A1259';
   const isMine = t.doneBy === playerId;
   const doneByTag = t.done && !isMine && t.doneByName
     ? `<span class="done-by">done by ${t.doneByName}</span>` : '';
   const pts = t.pts || 1;
   const ptColor = pts === 3 ? 'var(--tomato)' : pts === 2 ? 'var(--sandy)' : 'var(--muted)';
   const ptsBadge = `<span style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;color:${ptColor};font-weight:700;margin-left:auto;flex-shrink:0;padding-left:8px">${pts}pt${pts>1?'s':''}</span>`;
-  return `<div class="task-item${t.done?' done':''}" style="--ic:${color}" onclick="toggleTask(${t.id})">
-    <div class="ti-cb${t.done?' ck':''}"><i class="ti ti-check"></i></div>
+  const recurBadge = t.recurring ? `<span class="recur-badge"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M20 11a8 8 0 0 0-15.5-2"/><path d="M4 13a8 8 0 0 0 15.5 2"/><path d="M17 11l3-3l3 3"/><path d="M4 13l-3 3l-3-3" transform="translate(3,0)"/></svg> recurring</span>` : '';
+  return `<div class="task-item${t.done?' done':''}" style="--ic:${color}">
+    <div class="ti-cb${t.done?' ck':''}" onclick="toggleTask(${t.id})"><i class="ti ti-check"></i></div>
     <div class="ti-body">
       <div class="ti-title">${t.title}</div>
       <div class="ti-sub">
         <span class="room-tag" style="background:${color}1A;color:${color}">${t.room}</span>
+        ${recurBadge}
         ${doneByTag}
       </div>
     </div>
@@ -1345,10 +1867,6 @@ async function addTask() {
   renderDay(); renderHome();
 }
 
-function aiSuggest() {
-  window.sendPrompt && window.sendPrompt(`Suggest 3–5 household chores for ${DAYS[activeDayIdx]}. Keep them realistic and concise.`);
-}
-
 /* ═══ PROJECTS ═══ */
 
 const SVG_ICONS = {
@@ -1379,7 +1897,7 @@ const ROOM_ICONS = {
   'Basement':'ti-layout-bottombar', 'Outdoor / Yard':'ti-leaf', 'Laundry Room':'ti-shirt',
 };
 const TIER_META = {
-  good:   { label:'Good',   badge:'badge-good',   color:'#6EE7B7', desc:'The essentials — functional, clean, and ready to use.' },
+  good:   { label:'Good',   badge:'badge-good',   color:'#10B981', desc:'The essentials — functional, clean, and ready to use.' },
   better: { label:'Better', badge:'badge-better',  color:'var(--sandy)', desc:'Elevated touches that make the room noticeably nicer.' },
   best:   { label:'Best',   badge:'badge-best',    color:'var(--tele)', desc:'Your dream version — no compromises.' },
 };
@@ -1409,10 +1927,25 @@ function tierDone(proj, tier) {
 
 function renderProjects() {
   const el = document.getElementById('proj-room-list');
-  document.getElementById('proj-sub').textContent = `${projects.length} room${projects.length!==1?'s':''} · Your dream home tracker`;
+
+  // Hero stats
+  const totalTasks = projects.reduce((s,p) => s + projTotalTasks(p), 0);
+  const doneTasks  = projects.reduce((s,p) => s + projDoneTasks(p), 0);
+  const pct = totalTasks ? Math.round((doneTasks/totalTasks)*100) : 0;
+  document.getElementById('proj-hero-done').textContent = doneTasks;
+  document.getElementById('proj-hero-msg').textContent = projects.length
+    ? `${projects.length} room${projects.length!==1?'s':''}`  : 'No rooms yet';
+  document.getElementById('proj-hero-fill').style.width = pct + '%';
+  document.getElementById('proj-hero-label').textContent = totalTasks
+    ? `${doneTasks} of ${totalTasks} tasks complete across all rooms`
+    : 'Add tasks to your rooms to get started';
+
+  // Remove old proj-sub if it exists
+  const ps = document.getElementById('proj-sub');
+  if (ps) ps.textContent = '';
 
   if (!projects.length) {
-    el.innerHTML = '<div class="pt-empty">No projects yet. Add a custom project below.</div>';
+    el.innerHTML = '<div class="pt-empty">No projects yet. Add a room below.</div>';
     return;
   }
 
@@ -1420,7 +1953,7 @@ function renderProjects() {
     const total = projTotalTasks(p);
     const done  = projDoneTasks(p);
     const pct   = total ? Math.round((done/total)*100) : 0;
-    const color = ROOM_COLORS[p.name] || '#A78BFA';
+    const color = ROOM_COLORS[p.name] || '#4A1259';
     const statusParts = ['good','better','best'].map(t => {
       const n = p.tiers[t].length;
       return n ? `${tierDone(p,t)}/${n} ${TIER_META[t].label}` : null;
@@ -1519,12 +2052,12 @@ function renderProjectTier() {
   const doneList = tasks.filter(t=>t.done);
   listEl.innerHTML = `<div class="pt-task-list">
     ${[...pending,...doneList].map(t => `
-      <div class="pt-task${t.done?' done':''}" onclick="ptToggle(${t.id})">
-        <div class="pt-cb${t.done?' ck':''}"><i class="ti ti-check"></i></div>
+      <div class="pt-task${t.done?' done':''}">
+        <div class="pt-cb${t.done?' ck':''}" onclick="ptToggle(${t.id})"><i class="ti ti-check"></i></div>
         <div class="pt-task-title">${t.title}</div>
         <div class="pt-task-actions">
-          <button class="pt-action-btn edit" onclick="event.stopPropagation();editPtTask(${t.id})" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-          <button class="pt-action-btn del" onclick="event.stopPropagation();ptDelete(${t.id})" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+          <button class="pt-action-btn edit" onclick="editPtTask(${t.id})" title="Edit"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+          <button class="pt-action-btn del" onclick="ptDelete(${t.id})" title="Delete"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
         </div>
       </div>`).join('')}
   </div>`;
@@ -1748,20 +2281,22 @@ async function apSubmit() {
 
 
 /* ═══ GLOBAL NAV ═══ */
-const HOME_SCREENS = new Set(['name','household','setup','created','home']);
+const HOME_SCREENS = new Set(['login','signup','name','household','setup','created','home']);
 const BACK_MAP = {
   weekly:'home', day:'weekly', leaderboard:'home',
-  'add-task':'weekly', projects:'home', 'project-room':'projects',
+  'add-task':null, // dynamic — set in updateGlobalNav
+  projects:'home', 'project-room':'projects',
   'project-tier':'project-room', 'add-proj-task':'project-tier',
   'add-project':'projects', 'add-room':'projects',
-  profile:'home', history:'home'
+  profile:'home', history:'home', 'edit-household':'profile'
 };
 const BACK_LABELS = {
   weekly:'Home', day:'Weekly Tasks', leaderboard:'Home',
-  'add-task':'Weekly Tasks', projects:'Home', 'project-room':'Projects',
+  'add-task':null, // set dynamically
+  projects:'Home', 'project-room':'Projects',
   'project-tier':null, 'add-proj-task':null,
   'add-project':'Projects', 'add-room':'Projects',
-  profile:'Home', history:'Home'
+  profile:'Home', history:'Home', 'edit-household':'Profile'
 };
 
 // Menu items config: { label, screen, icon SVG path, color }
@@ -1799,6 +2334,14 @@ function buildMenuDropdown(screen) {
     html += `<span class="gmenu-section-label">Account</span>`;
     html += accountPages.map(makeItem).join('');
   }
+  // Always show sign out
+  html += `<div class="gmenu-divider"></div>
+    <button class="global-menu-item" onclick="closeMenu();doSignOut()" style="color:var(--tele)">
+      <div class="global-menu-icon" style="background:rgba(13,148,136,.1)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--tele)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M14 8v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2"/><path d="M7 12h14l-3-3m0 6l3-3"/></svg>
+      </div>
+      Sign Out
+    </button>`;
   dd.innerHTML = html;
 }
 
@@ -1817,6 +2360,7 @@ function updateGlobalNav(screen) {
   backBtn.classList.toggle('show', showBack);
   if (showBack) {
     let lbl = BACK_LABELS[screen];
+    if (screen === 'add-task') lbl = atFromDay ? DAYS[activeDayIdx] : 'Weekly Tasks';
     if (!lbl) {
       if (screen === 'project-tier' && activeProjectId != null) {
         const p = projects.find(x => x.id === activeProjectId);
@@ -1833,6 +2377,10 @@ function updateGlobalNav(screen) {
 }
 
 function globalBack() {
+  if (currentScreen === 'add-task') {
+    goTo(atFromDay ? 'day' : 'weekly');
+    return;
+  }
   const dest = BACK_MAP[currentScreen];
   if (dest) goTo(dest);
 }
@@ -1927,12 +2475,13 @@ async function renderProfile() {
       <div class="profile-av-lg" style="background:${color}">${initials}</div>
       <div>
         <div class="profile-name">${playerName}</div>
-        <div class="profile-household">Household: ${householdCode}</div>
+        <div class="profile-household">${householdName || householdCode}</div>
+        <div class="profile-household" style="font-size:10px;letter-spacing:.1em;margin-top:2px;opacity:.6">Code: ${householdCode}</div>
       </div>
     </div>
     <div class="profile-stats">
       <div class="profile-stat">
-        <div class="profile-stat-num" style="color:var(--tomato)">${totalPts}</div>
+        <div class="profile-stat-num" style="color:#A42095">${totalPts}</div>
         <div class="profile-stat-lbl">Total pts</div>
       </div>
       <div class="profile-stat">
@@ -1940,7 +2489,7 @@ async function renderProfile() {
         <div class="profile-stat-lbl">Tasks done</div>
       </div>
       <div class="profile-stat">
-        <div class="profile-stat-num" style="color:var(--grape)">${weeksActive + 1}</div>
+        <div class="profile-stat-num" style="color:#059669">${weeksActive + 1}</div>
         <div class="profile-stat-lbl">Weeks active</div>
       </div>
     </div>
@@ -1951,6 +2500,13 @@ async function renderProfile() {
         <div class="hist-lb-name">${playerName}</div>
         <div class="hist-lb-pts">${myPts()} pts</div>
       </div>
+    </div>
+    <div class="profile-section">
+      <div class="profile-section-title">Household</div>
+      <button class="add-task-page-btn" style="border-color:rgba(74,18,89,.5);color:var(--grape)" onclick="goTo('edit-household')">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        Edit Household
+      </button>
     </div>`;
 }
 
@@ -2007,7 +2563,7 @@ async function renderHistoryTasks(el, weeks) {
         const flagIcon = incomplete
           ? `<span class="hist-flag" title="Not completed">🚩</span>` : '';
         const checkIcon = t.done
-          ? `<div class="hist-task-done" style="background:var(--tomato)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>`
+          ? `<div class="hist-task-done" style="background:#059669"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>`
           : `<div class="hist-task-done" style="border:1.5px solid var(--tele)"></div>`;
         const who = t.done && t.doneByName ? `<span class="hist-task-who">${t.doneByName}</span>` : '';
         dayRows += `<div class="hist-task-row${incomplete?' incomplete':''}">
@@ -2078,6 +2634,194 @@ function toggleHistWeek(headerEl) {
 }
 
 /* ═══ QUIZ SECTION ═══ */
+/* ═══ EDIT HOUSEHOLD ═══ */
+let ehAnswers = {};
+
+async function initEditHousehold() {
+  const saved = await storageLoad(`hw--settings--${householdCode}`);
+  ehAnswers = saved ? { ...saved } : { ...qzAnswers };
+  if (!Array.isArray(ehAnswers.pets))  ehAnswers.pets = [];
+  if (!Array.isArray(ehAnswers.rooms)) ehAnswers.rooms = [];
+
+  document.getElementById('eh-content').innerHTML = `
+    <div class="at-wrap">
+      <div class="at-field">
+        <div class="at-label">Household nickname</div>
+        <input class="at-input" id="eh-nickname" placeholder="e.g. The Smith House" maxlength="30" value="${(householdName || '').replace(/"/g,'&quot;')}">
+      </div>
+      <div class="eh-divider"></div>
+      <div class="at-field">
+        <div class="at-label">Home size</div>
+        <div class="eh-opts" id="eh-size">
+          ${['Studio / Apartment','Small house (1–2 bed)','Medium house (3–4 bed)','Large house (5+ bed)'].map(o =>
+            `<button class="quiz-opt${ehAnswers.size===o?' selected':''}" data-val="${o}" onclick="ehPick('size',this)">${o}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="at-field">
+        <div class="at-label">People in household</div>
+        <div class="eh-opts" id="eh-people">
+          ${['Just me','2 people','3–4 people','5 or more'].map(o =>
+            `<button class="quiz-opt${ehAnswers.people===o?' selected':''}" data-val="${o}" onclick="ehPick('people',this)">${o}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="at-field">
+        <div class="at-label">Pets <span style="color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0;font-size:10px">(select all that apply)</span></div>
+        <div class="eh-opts" id="eh-pets">
+          ${['Dog(s)','Cat(s)','Other','No pets'].map(o =>
+            `<button class="quiz-opt${ehAnswers.pets.includes(o)?' selected':''}" data-val="${o}" onclick="ehTogglePet('${o}')">${o}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="at-field">
+        <div class="at-label">Rooms <span style="color:var(--dim);font-weight:400;text-transform:none;letter-spacing:0;font-size:10px">(select all that apply)</span></div>
+        <div class="quiz-grid" id="eh-rooms">
+          ${['Kitchen','Living Room','Bathroom(s)','Bedroom(s)','Office','Garage','Basement','Outdoor / Yard','Laundry Room'].map(r =>
+            `<div class="quiz-tile${ehAnswers.rooms.includes(r)?' selected':''}" data-val="${r}" onclick="ehToggleRoom('${r}')">${r}</div>`
+          ).join('')}
+        </div>
+        <div id="eh-room-followups" style="margin-top:8px"></div>
+      </div>
+      <div class="at-field">
+        <div class="at-label">Trash pickup day</div>
+        <div class="quiz-days-grid" id="eh-trash">
+          ${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday','Varies'].map(d =>
+            `<button class="quiz-day-btn${ehAnswers.trashDay===d?' selected':''}" data-val="${d}" onclick="ehPick('trashDay',this)">${d.slice(0,3)}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="at-field">
+        <div class="at-label">Cleaning schedule</div>
+        <div class="eh-opts" id="eh-depth">
+          ${[['Light','Quick daily tidying'],['Balanced','Mix of daily and weekly deep cleans'],['Thorough','Full schedule, every room every week']].map(([v,d]) =>
+            `<button class="quiz-opt${ehAnswers.depth===v?' selected':''}" data-val="${v}" onclick="ehPick('depth',this)">
+              <div><div style="font-weight:600">${v}</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${d}</div></div>
+            </button>`
+          ).join('')}
+        </div>
+      </div>
+      <div class="at-error" id="eh-error"></div>
+      <button class="at-submit" style="background:var(--grape)" onclick="ehSave()">Save Changes</button>
+    </div>`;
+
+  ehRenderFollowups();
+}
+
+function ehRefreshUI() {
+  document.querySelectorAll('#eh-size .quiz-opt').forEach(b =>
+    b.classList.toggle('selected', b.dataset.val === ehAnswers.size));
+  document.querySelectorAll('#eh-people .quiz-opt').forEach(b =>
+    b.classList.toggle('selected', b.dataset.val === ehAnswers.people));
+  document.querySelectorAll('#eh-pets .quiz-opt').forEach(b =>
+    b.classList.toggle('selected', ehAnswers.pets.includes(b.dataset.val)));
+  document.querySelectorAll('#eh-rooms .quiz-tile').forEach(b =>
+    b.classList.toggle('selected', ehAnswers.rooms.includes(b.dataset.val)));
+  document.querySelectorAll('#eh-trash .quiz-day-btn').forEach(b =>
+    b.classList.toggle('selected', b.dataset.val === ehAnswers.trashDay));
+  document.querySelectorAll('#eh-depth .quiz-opt').forEach(b =>
+    b.classList.toggle('selected', b.dataset.val === ehAnswers.depth));
+  ehRenderFollowups();
+}
+
+function ehRenderFollowups() {
+  const el = document.getElementById('eh-room-followups');
+  const hasKit  = ehAnswers.rooms.includes('Kitchen');
+  const hasBath = ehAnswers.rooms.includes('Bathroom(s)');
+  const hasBed  = ehAnswers.rooms.includes('Bedroom(s)');
+  let html = '';
+  if (hasKit) html += `
+    <div class="quiz-followup">
+      <div class="quiz-followup-label">Kitchen — do you have a dishwasher?</div>
+      <div class="quiz-followup-opts">
+        ${['Yes','No'].map(v => `<button class="quiz-pill${ehAnswers.hasDishwasher===(v==='Yes')?' selected':''}"
+          onclick="ehAnswers.hasDishwasher=${v==='Yes'};ehRefreshUI()">${v}</button>`).join('')}
+      </div>
+    </div>`;
+  if (hasBath) html += `
+    <div class="quiz-followup">
+      <div class="quiz-followup-label">How many bathrooms?</div>
+      <div class="quiz-followup-opts">
+        ${['1','2','3+'].map(v => `<button class="quiz-pill${ehAnswers.bathrooms===parseInt(v)?' selected':''}"
+          onclick="ehAnswers.bathrooms=${v==='3+'?3:parseInt(v)};ehRefreshUI()">${v}</button>`).join('')}
+      </div>
+    </div>`;
+  if (hasBed) html += `
+    <div class="quiz-followup">
+      <div class="quiz-followup-label">How many bedrooms?</div>
+      <div class="quiz-followup-opts">
+        ${['1','2','3','4+'].map(v => `<button class="quiz-pill${ehAnswers.bedrooms===parseInt(v)?' selected':''}"
+          onclick="ehAnswers.bedrooms=${v==='4+'?4:parseInt(v)};ehRefreshUI()">${v}</button>`).join('')}
+      </div>
+    </div>`;
+  el.innerHTML = html;
+}
+
+function ehPick(field, el) {
+  ehAnswers[field] = el.dataset.val;
+  ehRefreshUI();
+}
+
+function ehTogglePet(opt) {
+  if (!Array.isArray(ehAnswers.pets)) ehAnswers.pets = [];
+  if (opt === 'No pets') {
+    ehAnswers.pets = ehAnswers.pets.includes('No pets') ? [] : ['No pets'];
+  } else {
+    ehAnswers.pets = ehAnswers.pets.filter(p => p !== 'No pets');
+    if (ehAnswers.pets.includes(opt)) ehAnswers.pets = ehAnswers.pets.filter(p => p !== opt);
+    else ehAnswers.pets.push(opt);
+  }
+  ehRefreshUI();
+}
+
+function ehToggleRoom(r) {
+  if (!Array.isArray(ehAnswers.rooms)) ehAnswers.rooms = [];
+  if (ehAnswers.rooms.includes(r)) {
+    ehAnswers.rooms = ehAnswers.rooms.filter(x => x !== r);
+    if (r === 'Kitchen')    ehAnswers.hasDishwasher = null;
+    if (r === 'Bathroom(s)') ehAnswers.bathrooms = 1;
+    if (r === 'Bedroom(s)')  ehAnswers.bedrooms = 1;
+  } else {
+    ehAnswers.rooms.push(r);
+  }
+  ehRefreshUI();
+}
+
+async function ehSave() {
+  const errEl = document.getElementById('eh-error');
+  if (!ehAnswers.size)             { errEl.textContent = 'Please select a home size.'; return; }
+  if (!ehAnswers.people)           { errEl.textContent = 'Please select household size.'; return; }
+  if (!ehAnswers.rooms.length)     { errEl.textContent = 'Please select at least one room.'; return; }
+  if (!ehAnswers.trashDay)         { errEl.textContent = 'Please select a trash pickup day.'; return; }
+  if (!ehAnswers.depth)            { errEl.textContent = 'Please select a cleaning schedule.'; return; }
+  errEl.textContent = '';
+
+  const btn = document.querySelector('#s-edit-household .at-submit');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+
+  const newName = document.getElementById('eh-nickname').value.trim() || householdName;
+  householdName = newName;
+  Object.assign(qzAnswers, ehAnswers);
+  await storageSave(`hw--settings--${householdCode}`, ehAnswers);
+
+  // Regenerate auto tasks, preserve manual + recurring
+  const newGen = generateTasks(ehAnswers);
+  for (let d = 0; d < 7; d++) {
+    const keep = (tasks[d] || []).filter(t => t.recurring || t.manual);
+    tasks[d] = [...(newGen[d] || []).map(t => ({ ...t, id: nextId++ })), ...keep];
+  }
+
+  await persistHouseholdToProfile();
+  await syncTasks();
+  const hh = await loadHousehold();
+  if (hh) { hh.name = householdName; await saveHousehold(hh); }
+
+  btn.textContent = 'Save Changes'; btn.disabled = false;
+  showToast('Household updated!');
+  goTo('profile');
+}
+
+
 const QUIZ_STEPS = ['size','people','pets','rooms','trash','depth'];
 let qzStep = 0;
 let qzAnswers = { size:'', people:'', pets:'', rooms:[], hasDishwasher:null, bathrooms:1, bedrooms:1, trashDay:'', depth:'' };
@@ -2086,7 +2830,6 @@ function qzStart() {
   qzStep = 0;
   qzAnswers = { size:'', people:'', pets:[], rooms:[], hasDishwasher:null, bathrooms:1, bedrooms:1, trashDay:'', depth:'' };
   goTo('setup');
-  qzRender();
 }
 
 function qzRender() {
@@ -2262,8 +3005,10 @@ async function qzNext() {
     // Final step — generate tasks and finish
     tasks = generateTasks(qzAnswers);
     initProjects(qzAnswers.rooms);
+    await storageSave(`hw--settings--${householdCode}`, qzAnswers);
     await syncTasks();
     await saveScore();
+    document.getElementById('created-nickname').textContent = householdName;
     document.getElementById('created-code').textContent = householdCode;
     goTo('created');
   }
@@ -2283,7 +3028,6 @@ function generateTasks(a) {
   const hasGarage  = a.rooms.includes('Garage');
   const hasBasement= a.rooms.includes('Basement');
   const hasOutdoor = a.rooms.includes('Outdoor / Yard');
-  const hasLaundry = a.rooms.includes('Laundry Room');
   const hasDW      = a.hasDishwasher === true;
   const baths      = a.bathrooms || 1;
   const beds       = a.bedrooms || 1;
@@ -2293,15 +3037,49 @@ function generateTasks(a) {
   const isLight    = depth === 'Light';
   const isThoro    = depth === 'Thorough';
 
-  // Trash: night before pickup
+  // ── DISHES: every single day ──
+  if (hasKit) {
+    [0,1,2,3,4,5,6].forEach(d => {
+      add(d, hasDW ? 'Run and empty dishwasher' : 'Wash dishes', 'Kitchen', hasDW ? 1 : 2);
+    });
+  }
+
+  // ── LAUNDRY: frequency based on household size ──
+  // Just me: 1x per week (Wednesday)
+  // 2 people: 2x per week (Mon + Thu)
+  // 3–4 people: 3x per week (Mon, Wed, Fri) with fold tasks
+  // 5+: every day
+  if (people === 'Just me') {
+    add(2, 'Wash and dry laundry', 'Laundry', 1);
+    if (!isLight) add(2, 'Fold and put away laundry', 'Laundry', 2);
+  } else if (people === '2 people') {
+    add(0, 'Wash and dry laundry', 'Laundry', 1);
+    if (!isLight) add(0, 'Fold and put away laundry', 'Laundry', 2);
+    add(3, 'Wash and dry laundry', 'Laundry', 1);
+    if (!isLight) add(3, 'Fold and put away laundry', 'Laundry', 2);
+  } else if (people === '3–4 people') {
+    add(0, 'Start a load of laundry', 'Laundry', 1);
+    add(1, 'Fold and put away laundry', 'Laundry', 2);
+    add(2, 'Start a load of laundry', 'Laundry', 1);
+    add(3, 'Fold and put away laundry', 'Laundry', 2);
+    add(4, 'Start a load of laundry', 'Laundry', 1);
+    add(5, 'Fold and put away laundry', 'Laundry', 2);
+  } else if (people === '5 or more') {
+    [0,1,2,3,4,5,6].forEach(d => {
+      add(d, 'Wash and dry a load of laundry', 'Laundry', 1);
+      add(d, 'Fold and put away laundry', 'Laundry', 2);
+    });
+  }
+
+  // ── TRASH: night before pickup ──
   const trashPickupDay = { Monday:0,Tuesday:1,Wednesday:2,Thursday:3,Friday:4,Saturday:5,Sunday:6,Varies:0 };
   const pickupIdx = trashPickupDay[a.trashDay] ?? 0;
   const trashNightIdx = pickupIdx === 0 ? 6 : pickupIdx - 1;
+  add(trashNightIdx, 'Take out trash and recycling', 'Outdoor', 1);
 
   // ── MONDAY: Kitchen reset ──
   if (hasKit) {
     add(0, 'Wipe down counters and stovetop', 'Kitchen', 1);
-    add(0, hasDW ? 'Run and empty dishwasher' : 'Wash dishes by hand', 'Kitchen', hasDW ? 1 : 2);
     if (!isLight) add(0, 'Clean microwave inside and out', 'Kitchen', 2);
     if (isThoro)  add(0, 'Wipe cabinet fronts', 'Kitchen', 1);
   }
@@ -2320,7 +3098,7 @@ function generateTasks(a) {
   }
   if (hasOffice && !isLight) add(1, 'Wipe down desk and keyboard', 'Office', 1);
 
-  // ── WEDNESDAY: Living spaces + vacuum + windows ──
+  // ── WEDNESDAY: Living spaces + vacuum ──
   if (hasLiving) {
     add(2, 'Vacuum living room', 'Living Room', 2);
     if (!isLight) add(2, 'Dust shelves and surfaces', 'Living Room', 2);
@@ -2343,9 +3121,7 @@ function generateTasks(a) {
   }
   if (hasOffice && isThoro) add(3, 'Organize office desk', 'Office', 1);
 
-  // ── FRIDAY: Laundry (first session) + kitchen ──
-  add(4, 'Wash and dry laundry', 'Laundry', 1);
-  if (!isLight) add(4, 'Fold and put away laundry', 'Laundry', 2);
+  // ── FRIDAY: Kitchen deep + bathroom restock ──
   if (hasKit && isThoro) add(4, 'Clean oven exterior and stovetop grates', 'Kitchen', 3);
   if (hasBath && isThoro) add(4, 'Restock soap and toilet paper', 'Bathroom', 1);
 
@@ -2368,31 +3144,6 @@ function generateTasks(a) {
   if (hasLiving) add(6, 'Tidy and reset living room', 'Living Room', 1);
   if (!isLight && (hasLiving || hasKit)) add(6, 'Sweep or mop main floors', 'General', 3);
 
-  // ── TRASH: night before pickup ──
-  add(trashNightIdx, 'Take out trash and recycling', 'Outdoor', 1);
-
-  // ── LAUNDRY: frequency based on people ──
-  if (people === 'Just me') {
-    add(2, 'Wash and dry laundry', 'Laundry', 1);
-  } else if (people === '2 people') {
-    add(0, 'Wash and dry laundry', 'Laundry', 1);
-    add(2, 'Wash and dry laundry', 'Laundry', 1);
-  } else if (people === '3–4 people') {
-    add(0, 'Start a load of laundry', 'Laundry', 1);
-    add(1, 'Fold and put away laundry', 'Laundry', 2);
-    add(2, 'Start a load of laundry', 'Laundry', 1);
-    add(3, 'Fold and put away laundry', 'Laundry', 2);
-    add(5, 'Fold and put away laundry', 'Laundry', 2);
-  } else if (people === '5 or more') {
-    add(0, 'Wash and dry laundry', 'Laundry', 1);
-    add(1, 'Fold and put away laundry', 'Laundry', 2);
-    add(2, 'Wash and dry laundry', 'Laundry', 1);
-    add(3, 'Fold and put away laundry', 'Laundry', 2);
-    add(6, 'Wash and dry laundry', 'Laundry', 1);
-    add(6, 'Fold and put away laundry', 'Laundry', 2);
-    [0,1,2,3,4,5,6].forEach(d => add(d, 'Switch or check laundry load', 'Laundry', 1));
-  }
-
   return result;
 }
 
@@ -2402,16 +3153,23 @@ function generateTasks(a) {
 <!-- ══ SCREEN: PROFILE ══ -->
 <div id="s-profile" class="screen">
   
-  <div class="screen-wm">PRO<span>FILE</span></div>
-  <div class="screen-stripe st-sandy"></div>
+  <div class="screen-wm wm-magenta">PROFILE</div>
+  <div class="screen-stripe st-magenta"></div>
   <div id="profile-content"></div>
+</div>
+
+<!-- ══ SCREEN: EDIT HOUSEHOLD ══ -->
+<div id="s-edit-household" class="screen">
+  <div class="screen-wm wm-magenta">EDIT HOUSEHOLD</div>
+  <div class="screen-stripe st-magenta"></div>
+  <div id="eh-content"></div>
 </div>
 
 <!-- ══ SCREEN: HISTORY ══ -->
 <div id="s-history" class="screen">
   
-  <div class="screen-wm">HIS<span>TORY</span></div>
-  <div class="screen-stripe st-tele"></div>
+  <div class="screen-wm wm-emerald">HISTORY</div>
+  <div class="screen-stripe st-emerald"></div>
   <div class="hist-tabs">
     <button class="hist-tab active" id="htab-tasks" onclick="switchHistTab('tasks')">Tasks</button>
     <button class="hist-tab" id="htab-lb" onclick="switchHistTab('lb')">Leaderboard</button>
